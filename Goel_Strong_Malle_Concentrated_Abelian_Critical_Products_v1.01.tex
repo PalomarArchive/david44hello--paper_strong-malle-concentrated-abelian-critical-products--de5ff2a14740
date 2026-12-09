@@ -1,0 +1,1389 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{
+  pdftitle={Strong Malle Asymptotics Hold with Power Savings for Concentrated Abelian-Kernel Extensions and Critical Products},
+  pdfauthor={Dave Goel}
+}
+
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sur}{Sur}
+\DeclareMathOperator{\Lift}{Lift}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Inf}{Inf}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\inv}{inv}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Ram}{Ram}
+\DeclareMathOperator{\tower}{tower}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\cyc}{cyc}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\infl}{inf}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\AAdel}{\mathbb{A}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fd}{\mathfrak{d}}
+\newcommand{\fD}{\mathfrak{D}}
+\newcommand{\ff}{\mathfrak{f}}
+\newcommand{\fm}{\mathfrak{m}}
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{mcy}{"58}
+\newcommand{\bOne}{\mathbf{1}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\N}{\mathrm{N}}
+
+\title[Strong Malle asymptotics hold with power savings]{Strong Malle Asymptotics Hold with Power Savings for Concentrated Abelian-Kernel Extensions and Critical Products}
+
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 11R45, 11R29; Secondary 11R37, 11M41, 11N37, 14G05}
+\keywords{Malle's conjecture, power-saving error terms, wreath products, direct products, Poitou--Tate duality, Tamagawa constants, radical discriminant, Artin $L$-functions}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 8, 2026. This version: December 8, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Counting number fields of bounded discriminant with a given Galois group is governed by Malle's conjecture and its Loughran--Santens refinement. Building on Alp\"oge's (2026) theorems, we prove Strong Malle asymptotics with full logarithmic polynomials, explicit power-saving error terms, and arbitrary finite local conditions over every number field across two broad families. First, we resolve every concentrated group extension with finite abelian kernel without group-specific base-field counting axioms---including all wreath products, iterated wreath towers, trace-zero semidirect products, and concentrated solvable groups---for both unrestricted and accumulating-stratum-removed counts. Second, we resolve genuinely non-concentrated critical split direct products and determine the mixed-orbit logarithmic jump in critical transitive products. Finally, we derive an exact finite-Selmer Tamagawa leading-constant formula (matching Loughran--Santens on $C_2, C_3, D_4$) and prove square-root twisted-fiber and power-saving hybrid radical-discriminant asymptotics.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Counting number fields whose relative discriminant has norm at most $X$ and whose Galois closure realizes a faithful permutation group $G \subseteq S_n$ is a central problem of arithmetic statistics~\cite{VE10,Bha14,Woo22,EV05,Woo16,PTBW20,PTBW21}. Malle~\cite{Mal02,Mal04} predicted the asymptotic growth $c\, X^{1/a(G)} (\log X)^{b(k,G)-1}$ (proved for abelian groups by Wright~\cite{Wri89}); after Kl\"uners~\cite{Klu05} and Wang~\cite{Wan25} showed that accumulating cyclotomic subfields can raise the unrestricted log exponent above $b(k,G)$ and refuted T\"urkelli's modification~\cite{Tur15}, Loughran and Santens~\cite{LS24,LS26} formulated a stacky Brauer--Tamagawa framework governing both the exceptional thin set and the leading constant (verifying agreement for abelian conductor and fair heights and $D_4$, and sketching abelian discriminants in~\cite[\S 10.7]{LS24}).
+
+Building on three theorems of Alp\"oge~\cite{Alp26} on explicit field counts and class-group $\ell$-torsion, Artin holomorphy, and the Extended Riemann Hypothesis (recalled in Section~\ref{sec:foundation}), we prove Strong Malle asymptotics with full logarithmic polynomials $X^{1/a}P(\log X) + O(X^{1/a-\delta})$ and arbitrary finite local conditions over every number field $k$ across every concentrated extension with finite abelian kernel, requiring no additional group-specific counting axioms on the base group $H$ and relying only on Alp\"oge's general explicit field bounds. We also resolve genuinely non-concentrated critical direct products, derive an exact finite-Selmer Tamagawa leading-constant formula (verified against Loughran--Santens on $C_2, C_3, D_4$), and prove power-saving downstairs radical-discriminant asymptotics. Figure~\ref{fig:before-after} illustrates the advance across the abelian kernel exponent $e = \exp(A)$ and concentration ratio $a_{\mathrm{out}}/a$ (defined in Section~\ref{subsec:intro-notation}), and Table~\ref{tab:comparison} summarizes all five regimes.
+
+\newpage
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{./fig1_before_after.pdf}
+  \caption{Before-and-after landscape of power-saving Strong Malle asymptotics across the abelian kernel exponent $e = \exp(A)$ and the concentration ratio $a_{\mathrm{out}}/a \ge 1$. \textbf{Left (Before):} prior power savings on concentrated towers were limited to exponent-$2$ families ($D_4$~\cite{CDDO02}, $C_2 \wr S_4$~\cite{BMPWW25}, and $C_2 \wr H$ under $H$-counting input~\cite{Cha25}), fixed-base fibers~\cite{Alb24}, and nilpotent groups $G$~\cite{AB26}, while ALOWW~\cite{ALOWW25} gave leading-order asymptotics with $o(\cdot)$ error under base axioms on $H$, and power-saving non-nilpotent critical ties $a_{\mathrm{out}}/a = 1$ were open (with leading-order $D_6 \cong S_3 \times C_2 \subseteq S_{12}$ proved without power saving in~\cite{KLOST25}). \textbf{Right (After):} Theorem~\ref{thm:universal-concentrated} fills the entire concentrated half-plane $a_{\mathrm{out}}/a > 1$ for all $e \ge 2$ with full logarithmic polynomials $X^{1/a}P(\log X) + O(X^{1/a-\delta})$ and no group-specific counting axioms on $H$ (capturing $C_3 \wr C_2$, $C_5 \wr C_4$, and the sharp trace-zero boundary $a(B) = 2$ of Corollary~\ref{cor:trace-zero}, where $a_{\mathrm{out}}/a = p/(p-1) \to 1^+$). Along $a_{\mathrm{out}}/a = 1$, Theorem~\ref{thm:critical-split} resolves critical split direct products $H \times A$ for $H \in \cP(k)$, while non-direct ties (such as $W \rtimes S_m \subseteq C_2 \wr S_m$), transitive critical products with non-concentrated $H$, and split products with $H \notin \cP(k)$ remain open for power savings.}
+  \label{fig:before-after}
+\end{figure}
+
+Even after the inductive method of Alberts, Lemke Oliver, Wang, and Wood~\cite{ALOWW25} (hereafter ALOWW), three main obstacles had remained open:
+\begin{enumerate}
+  \item \emph{Power savings without group-specific base axioms for concentrated extensions.} A permutation group $G \subseteq S_n$ sitting in $1 \to A \to G \to H \to 1$ ($A$ finite abelian of exponent $e = \exp(A)$) is \emph{concentrated in $A$} if $a := a_G(A) < a_{\mathrm{out}} := a_G(G \setminus A)$, i.e., $a_{\mathrm{out}}/a > 1$. ALOWW~\cite{ALOWW25} gave leading-order asymptotics with $o(X^{1/a}(\log X)^{b-1})$ error under quantitative group-specific counting axioms on $H$, while power-saving remainders were limited to fixed-base abelian fibers~\cite{Alb24}, nilpotent groups $G$ via multiple Dirichlet series~\cite{AB26}, and specialized exponent-$2$ families ($D_4$~\cite{CDDO02}, $C_2 \wr S_4$~\cite{BMPWW25}, and $C_2 \wr H$ under base-field input~\cite{Cha25}).
+  \item \emph{Power-saving non-nilpotent critical direct products.} Prior direct-product asymptotics for $S_m \times A$ ($m = 3, 4, 5$~\cite{Wan21,MTTW20}) lay strictly in the subcritical regime, while Koymans--Lemke Oliver--Sofos--Thorne~\cite{KLOST25} obtained a leading-order asymptotic (without power saving) for Galois $D_6 \cong S_3 \times C_2 \subseteq S_{12}$; beyond nilpotent and semiconcentrated groups~\cite{AB26}, power-saving non-nilpotent critical direct-product ties $a_{\mathrm{out}}/a = 1$ remained open.
+  \item \emph{Analytic Tamagawa residue formulas and radical-discriminant asymptotics.} Explicit power-saving residue formulas for the leading constant across non-abelian towers, as well as uniform-in-base square-root twisted-fiber and weighted hybrid downstairs radical-discriminant asymptotics (related to the anticanonical stacky height~\cite{EV05,LS26}), remained open.
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+    \toprule
+    \textbf{Galois Family / Regime} & \textbf{Before (Prior Literature)} & \textbf{After (This Paper)} \\
+    \midrule
+    Concentrated abelian-by-$H$ towers ($A \wr H$, iterated wreaths, non-split) &
+    Leading-order asymptotics with $o(X^{1/a}(\log X)^{b-1})$ error under $H$-counting axioms~\cite{ALOWW25}; power savings only for fixed-base fibers~\cite{Alb24}, nilpotent $G$~\cite{AB26}, $D_4$~\cite{CDDO02}, $C_2 \wr S_4$~\cite{BMPWW25}, and $C_2 \wr H$ under $H$-input~\cite{Cha25}. &
+    Full polynomial $X^{1/a}P(\log X) + O(X^{1/a-\delta})$, arbitrary finite abelian $A$, no group-specific $H$-axioms, arbitrary $\cU_\Sigma$, both $N$ and accumulating-stratum-removed $N^\circ$ (Thm.~\ref{thm:universal-concentrated}, Cors.~\ref{cor:wreath}, \ref{cor:nonsplit}). \\
+    \addlinespace[3pt]
+    Trace-zero semidirect products $W \rtimes B \subseteq C_p \wr B$ &
+    Inductive leading-order asymptotics under $B$-counting axioms~\cite[\S 7.7]{ALOWW25}. &
+    Full power-saving Strong Malle asymptotics (both $N$ and $N^\circ$) down to the exact sharp threshold $a(B) \ge 2$ for every prime $p \ge 2$, no group-specific $B$-axioms (Cor.~\ref{cor:trace-zero}). \\
+    \addlinespace[3pt]
+    Critical direct products $H \times A$ (split and transitive actions) &
+    Subcritical transitive $S_m \times A$ ($m=3,4,5$)~\cite{Wan21,MTTW20}; leading-order $D_6 \cong S_3 \times C_2 \subseteq S_{12}$~\cite{KLOST25}; abelian~\cite{Wri89,Alb24} and nilpotent/semiconcentrated~\cite{AB26}; power-saving non-nilpotent critical ties open. &
+    Cauchy mixed-orbit dichotomy (Prop.~\ref{prop:cauchy}); genuinely non-concentrated critical split products on $\cP(k)$ (weighted $S_3,S_4,S_5 \times A/\QQ$, unweighted $S_m \times C_2$, arbitrary $\gcd(|H|,|A|)$, Thm.~\ref{thm:critical-split}); critical transitive products via $B \times A$ with mixed jump $b_{\mathrm{mix}} \ge 1$ (Thm.~\ref{thm:critical-transitive}). \\
+    \addlinespace[3pt]
+    Leading constant \& accumulating cyclotomic strata &
+    Stacky Brauer--Tamagawa framework~\cite{LS24,LS26} (verified for abelian conductor/fair heights and $D_4$ in~\cite{LS24}); Kl\"uners~\cite{Klu05}, Wang~\cite{Wan25}, and ALOWW~\cite{ALOWW25} strata. &
+    Exact finite-Selmer Tamagawa residue formula for all concentrated abelian-by-$H$ towers (verified on $C_2, C_3, D_4$) + finite $b^* = b_{\mathrm{Malle}}$ criterion + transparent $C_4$ and $C_2 \times C_2$ comparison (Prop.~\ref{prop:tamagawa}, Thm.~\ref{thm:tamagawa}, Rem.~\ref{rem:brauer-comparison}). \\
+    \addlinespace[3pt]
+    Downstairs radical-discriminant counts &
+    Fixed-fiber abelian power saving~\cite[Cor.~A.3]{Alb24} (square-root under GLH~\cite[Thm.~A.2]{Alb24}); unweighted nilpotency-class-$2$ power saving~\cite[Thm.~1.12(b)]{AB26}; general anticanonical heights open~\cite{EV05,LS26}. &
+    Universal $O(X^{1+\varepsilon})$ for all $G$ (from~\cite{Alp26}) + uniform-in-$\widetilde{K}$ square-root $O(|D_{\widetilde{K}}|^\varepsilon Y^{1/2+\varepsilon})$ for twisted abelian fibers + power-saving hybrid ($w > 1$, $a(H) \ge 2$) and split-radical transfer (Thm.~\ref{thm:radical}, Cor.~\ref{cor:hybrid-disc-rad}). \\
+    \bottomrule
+  \end{tabular}
+  \vspace{4pt}
+  \caption{Summary of prior state of the art versus the main results established in this paper (building on Alp\"oge~\cite{Alp26}).}
+  \label{tab:comparison}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Notation and counting conventions}\label{subsec:intro-notation}
+
+Throughout the paper, $k$ denotes a fixed number field of degree $d_0 := [k:\QQ]$ and absolute discriminant $D_k := D_{k/\QQ} := \disc(\cO_k/\ZZ)$, with algebraic closure $\overline{k}$ and absolute Galois group $G_k := \Gal(\overline{k}/k)$. For any ideal $\mathfrak{a} \subseteq \cO_k$, we write $N_{k/\QQ}(\mathfrak{a}) := |\cO_k/\mathfrak{a}|$, and for a finite place $v$ of $k$ we write $q_v := N_{k/\QQ}(v)$.
+
+Let $G \subseteq S_n$ be a faithful (not necessarily transitive) finite permutation group acting on $\Omega = \{1,\dots,n\}$, with index function $\ind_G(g) := n - \#(\langle g \rangle \backslash \Omega)$. Write $\Aut(G,\Omega) := \{\alpha \in \Aut(G) : \alpha \text{ is induced by conjugation in } S_n\}$ (for transitive $G$ with point stabilizer $G_1$, $\Aut(G,\Omega)$ is the subgroup of $\Aut(G)$ preserving the $G$-conjugacy class of $G_1$). Every continuous surjection $\pi \in \Sur(G_k,G)$ determines a degree-$n$ \'etale $k$-algebra $L_\pi$ (a field when $G$ is transitive) with relative discriminant ideal $\fd_G(\pi) := \fd_{L_\pi/k} \subseteq \cO_k$. Given a finite set of places $\Sigma$ of $k$ and an $\Aut(G,\Omega)$-invariant local specification $\cU_\Sigma = \prod_{v \in \Sigma} \cU_v$ inside $\prod_{v \in \Sigma} \Hom(G_{k_v}, G)$, we set
+\begin{align*}
+  N_{\mathrm{hom}}(k,G;\cU_\Sigma;X) &:= \#\bigl\{\pi \in \Sur(G_k,G) : \pi|_{G_{k_v}} \in \cU_v \;(\forall v \in \Sigma),\; N_{k/\QQ}(\fd_G(\pi)) \le X\bigr\}, \\
+  N(k,G;\cU_\Sigma;X) &:= \frac{1}{|\Aut(G,\Omega)|}\, N_{\mathrm{hom}}(k,G;\cU_\Sigma;X).
+\end{align*}
+
+Suppose $G$ sits in a short exact sequence $1 \to A \to G \xrightarrow{q} H \to 1$ with $A \trianglelefteq G$ a nontrivial finite abelian normal subgroup of exponent $e := \exp(A) \ge 2$ and quotient $H := G/A$. Set
+\begin{align*}
+  a &:= a_G(A) := \min_{1 \neq x \in A} \ind_G(x), \qquad
+  a_{\mathrm{out}} := a_G(G \setminus A) := \min_{g \in G \setminus A} \ind_G(g) \quad (\min\emptyset := \infty), \\
+  A_{\min} &:= \{x \in A \setminus \{1\} : \ind_G(x) = a\}.
+\end{align*}
+We say that $G$ is \emph{concentrated in $A$} if $a < a_{\mathrm{out}}$, with concentration gap $\Delta := \frac{1}{a} - \frac{1}{a_{\mathrm{out}}} > 0$. Let $\chi_{\cyc} : G_k \to (\ZZ/e\ZZ)^\times$ be the mod-$e$ cyclotomic character. For a base surjection $\bar\pi : G_k \twoheadrightarrow H$ with Galois closure $\widetilde{K} := \overline{k}^{\ker \bar\pi}$, we denote by $A_{\min}(-1)$ the set $A_{\min}$ equipped with the cyclotomic-twisted (Tate-twisted) action $\sigma \star x := (\bar\pi(\sigma) \cdot x)^{\chi_{\cyc}(\sigma)^{-1}}$, which factors through $\Gamma(\bar\pi) := \im(\bar\pi \times \chi_{\cyc} : G_k \to H \times \Gal(k(\zeta_e)/k))$ and defines the stratum invariant $b(\Gamma(\bar\pi)) := |A_{\min}(-1)/\Gamma(\bar\pi)| \ge 1$. Write $b_{\mathrm{Malle}}(k,G) := b(k,G)$ for Malle's original cyclotomic orbit count on minimal-index conjugacy classes of $G$. Let $\cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$ denote the set of $\bar\pi : G_k \twoheadrightarrow H$ admitting at least one global surjective lift $\pi \in \Sur(G_k,G)$ matching $\cU_\Sigma$. For each $\bar\pi \in \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$, write $F_{\bar\pi} := \widetilde{K} \cap k(\zeta_e)$ and $\theta_{\bar\pi} : H \twoheadrightarrow \Gal(F_{\bar\pi}/k)$, and let $\cS(k,G;\cU_\Sigma) := \{(F_{\bar\pi},\theta_{\bar\pi}) : \bar\pi \in \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)\}$ be the finite set of globally realizable labeled cyclotomic strata (writing $\cS(k,G) := \cS(k,G;\emptyset)$ when $\cU_\Sigma = \emptyset$). Whenever $\cF_k^{\mathrm{adm}}(H;\cU_\Sigma) \neq \emptyset$, define
+\[
+  b^*(k,G;\cU_\Sigma) := \max_{\bar\pi \in \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)} b(\Gamma(\bar\pi)), \qquad
+  b_{\mathrm{gen}}(k,G) := \bigl|A_{\min}(-1) / (H \times \Gal(k(\zeta_e)/k))\bigr|,
+\]
+and let $N^\circ(k,G;\cU_\Sigma;X)$ be the accumulating-stratum-removed count obtained by restricting the sum over $\bar\pi \in \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$ to the generic stratum $b(\Gamma(\bar\pi)) = b_{\mathrm{gen}}(k,G)$.
+
+\subsection{Universal concentrated abelian-by-\texorpdfstring{$H$}{H} towers}\label{subsec:intro-concentrated}
+
+Our first main theorem removes all three limitations of inductive counting simultaneously: it allows arbitrary (possibly non-split) finite abelian fibers $A$, requires no additional group-specific counting axioms on the base group $H$ (such as those of ALOWW, relying only on Alp\"oge's general explicit field bounds), and yields full logarithmic polynomials with explicit power savings for both $N$ and $N^\circ$.
+
+\begin{theorem}[Universal power-saving Strong Malle asymptotics]\label{thm:universal-concentrated}
+Let $k$ be a number field, let $G \subseteq S_n$ be any faithful (transitive or intransitive) permutation group, and let $A \trianglelefteq G$ be a nontrivial finite abelian normal subgroup such that $G$ is concentrated in $A$:
+\[
+  a := a_G(A) < a_{\mathrm{out}} := a_G(G \setminus A).
+\]
+Let $\Sigma$ be any finite set of places of $k$, and let $\cU_\Sigma = \prod_{v \in \Sigma} \cU_v$ be any $\Aut(G,\Omega)$-invariant local specification such that $\cF_k^{\mathrm{adm}}(H;\cU_\Sigma) \neq \emptyset$, where $H := G/A$. Set $b^* := b^*(k,G;\cU_\Sigma) \in \ZZ_{\ge 1}$.
+\begin{enumerate}
+  \item \emph{(Unrestricted count.)} There exist an explicit exponent $\delta = \delta(G,k) > 0$ (independent of $\Sigma$ and $\cU_\Sigma$) and a polynomial $P_{k,G;\cU_\Sigma}(u) \in \RR[u]$ of exact degree $b^* - 1$ with strictly positive leading coefficient $c^*(k,G;\cU_\Sigma) > 0$ such that, for all $X \ge 2$,
+  \[
+    N(k,G;\cU_\Sigma;X) \;=\; X^{1/a} P_{k,G;\cU_\Sigma}(\log X) + O_{G,k,\cU_\Sigma}\!\bigl(X^{1/a - \delta}\bigr),
+  \]
+  where the leading coefficient admits the absolutely convergent stratum expansion
+  \[
+    c^*(k,G;\cU_\Sigma) \;=\; \frac{1}{|\Aut(G,\Omega)|} \sum_{\substack{\bar\pi \in \cF_k^{\mathrm{adm}}(H;\cU_\Sigma) \\ b(\Gamma(\bar\pi)) = b^*}} \frac{c_{\bar\pi,G;\cU_\Sigma}}{D_{\mathrm{base}}(\bar\pi)^{1/a}} \;>\; 0,
+  \]
+  with $D_{\mathrm{base}}(\bar\pi)$ and $c_{\bar\pi,G;\cU_\Sigma} > 0$ defined in~\eqref{eq:Dbase} and Proposition~\ref{prop:fiber-rankin}.
+  \item \emph{(Accumulating-stratum-removed count.)} Whenever the generic stratum $\{\bar\pi \in \cF_k^{\mathrm{adm}}(H;\cU_\Sigma) : b(\Gamma(\bar\pi)) = b_{\mathrm{gen}}(k,G)\}$ is nonempty, the count $N^\circ(k,G;\cU_\Sigma;X)$ satisfies, with the exact same exponent $\delta = \delta(G,k) > 0$,
+  \[
+    N^\circ(k,G;\cU_\Sigma;X) \;=\; X^{1/a} P_{k,G;\cU_\Sigma}^\circ(\log X) + O_{G,k,\cU_\Sigma}\!\bigl(X^{1/a - \delta}\bigr),
+  \]
+  where $\deg P_{k,G;\cU_\Sigma}^\circ = b_{\mathrm{gen}}(k,G) - 1$ with strictly positive leading coefficient $c^\circ(k,G;\cU_\Sigma) > 0$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:universal-concentrated} yields three immediate corollaries removing all degree, parity, splitting, and base-counting restrictions from prior inductive results (compare ALOWW~\cite[Corollaries~1.3--1.4]{ALOWW25}):
+
+\begin{corollary}[Universal wreath products and iterated wreath towers]\label{cor:wreath}
+Let $k$ be a number field, let $A \neq 1$ be any finite abelian group (in its regular representation), and let $H \subseteq S_m$ ($m \ge 2$) be any faithful transitive permutation group realizable over $k$ (the case $m = 1$ is abelian $G = A$, covered directly by Corollary~\ref{cor:surjective}).
+\begin{enumerate}
+  \item The wreath product $G = A \wr H = A^m \rtimes H \subseteq S_{|A|m}$ is realizable over $k$, is concentrated in $A^m$ with $a_G(A^m) = |A|(1 - 1/p) < |A| a_H \le a_G(G \setminus A^m)$ ($p$ the smallest prime dividing $|A|$), and satisfies Theorem~\ref{thm:universal-concentrated} over $k$ with arbitrary admissible $\cU_\Sigma$. In particular, $C_\ell \wr S_m$ ($m \ge 2$), $C_\ell \wr A_m$ ($m \ge 3$), and realizable $A \wr \PSL_2(\FF_q)$ satisfy power-saving Strong Malle asymptotics (both $N$ and $N^\circ$) for all $\ell \ge 2$, automatically capturing Kl\"uners's $b^*(\QQ, C_3 \wr C_2) = 2$ and $b^*(\QQ, C_5 \wr C_4) = 4$ (cf.~\cite[Cor.~1.5]{ALOWW25} and~\cite{Wan25}; while $b^*(\QQ, C_3 \wr S_m) = 1$ for all $m \ge 3$).
+  \item For every sequence of nontrivial finite abelian groups $A_1, \dots, A_r$ ($r \ge 1$) and every realizable transitive $H \subseteq S_m$, the iterated wreath tower $G_r := A_1 \wr (A_2 \wr (\cdots \wr (A_r \wr H)\cdots))$ is realizable over $k$ and satisfies Theorem~\ref{thm:universal-concentrated} over $k$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Trace-zero semidirect products: exact sharp threshold $a(B) \ge 2$]\label{cor:trace-zero}
+Let $k$ be a number field, let $p \ge 2$ be any prime, let $m \ge 3$, and let $B \subseteq S_m$ be any faithful transitive permutation group realizable over $k$. Set $W := \{(x_1,\dots,x_m) \in \FF_p^m : \sum_{i=1}^m x_i = 0\} \cong \FF_p^{m-1}$ and $G := W \rtimes B \subseteq C_p \wr B \subseteq S_{pm}$. Then $G$ is concentrated in $W$ \emph{if and only if} $a(B) \ge 2$, in which case $a_G(W) = 2(p-1) < p \cdot a(B) = a_G(G \setminus W)$, $G$ is realizable over $k$, and $G$ satisfies Theorem~\ref{thm:universal-concentrated} over $k$ with arbitrary admissible $\cU_\Sigma$ (covering $A_m$ for $m \ge 3$, $C_m$ for $m \ge 3$, $D_m$ for $m \ge 5$, and all realizable non-abelian simple $B \subseteq S_m$).
+\end{corollary}
+
+\begin{corollary}[Non-split concentrated abelian extensions and solvable groups]\label{cor:nonsplit}
+Let $k$ be a number field, and let $1 \to A \to G \xrightarrow{q} H \to 1$ be any (possibly non-split) extension of a finite group $H$ by a nontrivial finite abelian group $A$, with faithful permutation representation $G \subseteq S_n$ concentrated in $A$. Whenever $G$ is realizable over $k$ (automatically so for every finite solvable group $G$ by Shafarevich's theorem~\cite{Sha54}) and $\cU_\Sigma$ is realized by at least one $G$-extension of $k$, $G$ satisfies Theorem~\ref{thm:universal-concentrated} over $k$. Any nontrivial Tate--Shafarevich obstruction $\Sha^2(k,A_{\bar\pi})$ affects only the admissibility set $\cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$ and never obstructs either the power-saving error or strict positivity.
+\end{corollary}
+
+\subsection{Critical non-concentrated direct products and the Cauchy mixed-orbit dichotomy}\label{subsec:intro-products}
+
+To step cleanly beyond concentrated groups, we analyze direct products $G = H \times A$ ($A$ finite abelian) at the exact critical tie where both factors achieve the minimal index. In Section~\ref{sec:products}, we introduce \emph{Abelian-Quotient-Stable Axiom~$(P_\delta)$} (Definition~\ref{def:P-delta}) for marked surjective homomorphisms $N_c^{\mathrm{sur}}(k,H,\cU_\Sigma;X)$ under an admissible counting function $c_H$, and prove in Proposition~\ref{prop:closure} that the class $\cP(k)$ of groups satisfying it contains: (i) all finite abelian groups over every $k$, (ii) $D_4$ and every realizable concentrated abelian-by-$H_0$ group of Theorem~\ref{thm:universal-concentrated} over every $k$, (iii) $S_3, S_4, S_5$ over $\QQ$~\cite{TT13,BST13,BBP10,ST14,ST25}, and is recursively closed under coprime critical split direct products.
+
+\begin{theorem}[Critical non-concentrated split direct products]\label{thm:critical-split}
+Let $k$ be a number field, let $(H,c_H) \in \cP(k)$, and let $A$ be any finite abelian group with admissible counting function $c_A$ (arbitrary $\gcd(|H|,|A|)$). Equip $G = H \times A$ with the split counting function $c(h,x) := w_1 c_H(h) + w_2 c_A(x)$ ($w_1, w_2 \in \ZZ_{>0}$) in the critical regime $a := w_1 a_{c_H}(H) = w_2 a_{c_A}(A)$. Let $\cU_\Sigma = \cU_\Sigma^{(H)} \times \cU_\Sigma^{(A)}$ be any factorizable, independently $(H \times A)$-conjugacy-invariant local specification at a finite set $\Sigma$ of places of $k$ such that $\cU_\Sigma^{(H)}$ is globally realized in a maximal stratum of $(H,c_H)$ and $\cU_\Sigma^{(A)}$ is globally realized in $\Sur(G_k,A)$. Then there exist $\delta' = \delta'(k,G,c) > 0$ and a polynomial $P_{k,G,c,\cU_\Sigma} \in \RR[u]$ of exact degree $b(k,H,c_H) + b(k,A,c_A) - 1$ with strictly positive leading coefficient such that, for all $X \ge 2$,
+\[
+  N_c^{\mathrm{sur}}(k, H \times A, \cU_\Sigma; X) \;=\; X^{1/a} P_{k,G,c,\cU_\Sigma}(\log X) + O_{k,G,c,\Sigma}\!\bigl(X^{1/a - \delta'}\bigr).
+\]
+In particular, $S_3 \times C_2$, $S_4 \times C_2$, and $S_5 \times C_2$ over $\QQ$ under $c(h,x) = \ind_{S_m}(h) + \ind_{C_2}(x)$ ($a = 1$) satisfy full power-saving Strong Malle, even though no abelian normal subgroup contains their minimal-index elements.
+\end{theorem}
+
+For the transitive product action $H \times A \subseteq S_{m_1 m_2}$ (with $m_2 := |A|$), Proposition~\ref{prop:cauchy} shows via Cauchy's theorem that criticality $m_2 a(H) = m_1 a(A)$ holds if and only if $a(H)/m_1 = (p_A - 1)/p_A$ ($p_A$ the smallest prime dividing $|A|$), which forces $p_A \mid m_1 \mid |H|$ and guarantees that the mixed minimal-index locus $\cM_{\mathrm{mix}}(G) = H_{\min}^{\mathrm{free},p_A} \times A[p_A]^\times$ is always nonempty (where $H_{\min}^{\mathrm{free},p_A} := \{h \in H : \ord(h) = p_A\}$ acts freely on $\{1,\dots,m_1\}$ and $A[p_A]^\times := \{x \in A : \ord(x) = p_A\}$). When $H$ is abelian or concentrated abelian-by-$H_0$, enlarging the abelian kernel to $B \times A$ reduces $H \times A \subseteq S_{m_1|A|}$ to Theorem~\ref{thm:universal-concentrated} and yields an exact mixed-orbit log-power jump:
+
+\begin{theorem}[Critical transitive product actions with mixed-orbit log jump]\label{thm:critical-transitive}
+Let $k$ be a number field, let $A \subseteq S_{|A|}$ ($|A| \ge 2$, smallest prime $p_A$) be finite abelian, and let $H \subseteq S_{m_1}$ be faithful transitive in the critical regime $a(H)/m_1 = (p_A - 1)/p_A$ (so $a := a(G) = |A|a(H) = m_1 a(A)$). Assume $H$ is either (i) finite abelian (setting $B := H$ and $H_0 := \{1\}$), or (ii) a realizable concentrated abelian-by-$H_0$ group $1 \to B \to H \to H_0 \to 1$ as in Theorem~\ref{thm:universal-concentrated} (for example, $H = \AGL_1(\FF_{2^r}) \subseteq S_{2^r}$ with $A = C_2$ for any $r \ge 3$). Let $\cS(k,G;\cU_\Sigma)$ be the set of realizable labeled $H_0$-cyclotomic strata for the concentrated extension $1 \to (B \times A) \to G \to H_0 \to 1$, and for each $(F,\theta) \in \cS(k,G;\cU_\Sigma)$ define
+\begin{align*}
+  b(F,\theta;B) &:= \#\bigl(\Gamma(F,\theta)\text{-orbits on } B_{\min}(-1)\bigr), \\
+  b_{\mathrm{mix}}(F,\theta;B,A) &:= \#\bigl(\Gamma(F,\theta)\text{-orbits on } (B_{\min}^{\mathrm{free},p_A} \times A[p_A]^\times)(-1)\bigr) \;\ge\; 1.
+\end{align*}
+Then for $G = H \times A \subseteq S_{m_1|A|}$ and any $\Aut(G,\Omega)$-invariant $\cU_\Sigma$ with $\cF_k^{\mathrm{adm}}(H_0;\cU_\Sigma) \neq \emptyset$, there exist $\delta' = \delta'(k,G) > 0$ and a polynomial $P^*_{k,G,\cU_\Sigma} \in \RR[u]$ of exact degree $b^*(k,G;\cU_\Sigma) - 1$, where
+\[
+  b^*(k,G;\cU_\Sigma) \;=\; \max_{(F,\theta) \in \cS(k,G;\cU_\Sigma)} \Bigl(b(k,A) + b(F,\theta; B) + b_{\mathrm{mix}}(F,\theta; B, A)\Bigr),
+\]
+with strictly positive leading coefficient matching Theorem~\ref{thm:tamagawa}(3), such that for all $X \ge 2$,
+\[
+  N(k, H \times A, \cU_\Sigma; X) \;=\; X^{1/a} P^*_{k,G,\cU_\Sigma}(\log X) + O_{k,G,\Sigma}\!\bigl(X^{1/a - \delta'}\bigr).
+\]
+\end{theorem}
+
+\subsection{Exact finite-Selmer Tamagawa constants and radical-discriminant asymptotics}\label{subsec:intro-tamagawa-rad}
+
+For any concentrated abelian-by-$H$ extension $1 \to A \to G \xrightarrow{q} H \to 1$, recall $\cS(k,G;\cU_\Sigma)$ from Section~\ref{subsec:intro-notation}. Let $\cT_{\bar\pi,G'}(\AAdel_k;\cU_\Sigma)$ be the restricted adelic lift space with local Tamagawa measure $\mu_v(\{x_v\}) = |H^0(k_v, A'_{\bar\pi})|^{-1}$ (Section~\ref{sec:tamagawa}), and let $\cA_{\max}(\bar\pi, A') \le H^1_{\mathrm{ur}, S_K}(G_k, (A'_{\bar\pi})^*)$ be the canonically finite maximal-pole dual Selmer subgroup of Lemma~\ref{lem:integrality}.
+
+\begin{theorem}[Cyclotomic-stratum classification and exact finite-Selmer Tamagawa constant]\label{thm:tamagawa}
+Under the hypotheses of Theorem~\ref{thm:universal-concentrated}:
+\begin{enumerate}
+  \item \emph{(Exact log-power exponents.)} The unrestricted count $N(k,G;\cU_\Sigma;X)$ has exact log-power $b^*(k,G;\cU_\Sigma) - 1 = \max_{(F,\theta)\in\cS(k,G;\cU_\Sigma)} b(F,\theta) - 1$, and whenever the generic stratum is nonempty, the accumulating-stratum-removed count $N^\circ(k,G;\cU_\Sigma;X)$ has exact log-power $b_{\mathrm{gen}}(k,G) - 1$.
+  \item \emph{(Finite orbit-splitting criterion.)} Given $\cS(k,G;\cU_\Sigma)$, one has $b^*(k,G;\cU_\Sigma) = b_{\mathrm{Malle}}(k,G) = b_{\mathrm{gen}}(k,G)$ if and only if for every $(F,\theta) \in \cS(k,G;\cU_\Sigma)$, every $(H \times \Gal(k(\zeta_e)/k))$-orbit on $A_{\min}(-1)$ remains a single orbit upon restriction to $\Gamma(F,\theta)$. For split extensions $G = A \rtimes H$ with $\cU_\Sigma = \emptyset$, $\cS(k,G;\emptyset)$ is simply the set of realizable $H$-strata.
+  \item \emph{(Exact finite-Selmer Tamagawa formula.)} For any nonempty subfamily $\cB \subseteq \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$ with maximum stratum invariant $b_\cB := \max_{\bar\pi \in \cB} b(\Gamma(\bar\pi))$ and maximizing locus $\cB_{\max} := \{\bar\pi \in \cB : b(\Gamma(\bar\pi)) = b_\cB\}$, the leading coefficient $c_\cB(k,G;\cU_\Sigma)$ of $X^{1/a}(\log X)^{b_\cB - 1}$ in $N_\cB(k,G;\cU_\Sigma;X)$ equals
+  \begin{equation}\label{eq:intro-tamagawa}
+  \begin{split}
+    c_\cB(k,G;\cU_\Sigma) &= \frac{a}{(b_\cB - 1)!\,|\Aut(G,\Omega)|} \sum_{\bar\pi \in \cB_{\max}} \sum_{\substack{G' \in \cL(G,H) \\ A_{\min} \subseteq A',\; [c_{\bar\pi,G'}]=0}} \mu_{\cL}(G',G)\, \frac{|A'|\,|\cA_{\max}(\bar\pi,A')|}{|H^0(k,(A'_{\bar\pi})^*)|} \\
+    &\qquad \times \tau_{\mathrm{Tam}, A_{\min}}^{(b_\cB)}\!\Bigl(\cT_{\bar\pi,G'}(\AAdel_k;\cU_\Sigma)^{\cA_{\max}(\bar\pi,A')}\Bigr),
+  \end{split}
+  \end{equation}
+  where $A' := G' \cap A$, $\cL(G,H) := \{G' \le G : q(G') = H\}$ with lattice M\"obius function $\mu_{\cL}$, $[c_{\bar\pi,G'}] \in H^2(G_k,A'_{\bar\pi})$ is the global lifting obstruction, and $\tau_{\mathrm{Tam}, A_{\min}}^{(b_\cB)}$ is the exact adelic Tamagawa residue~\eqref{eq:tamagawa-residue}. Whenever $\langle A_{\min} \rangle = A$ (all $C_p \wr H$, elementary abelian $A \wr H$, trace-zero $W \rtimes B$, $D_4$, $C_p$), only $G' = G$ survives and~\eqref{eq:intro-tamagawa} collapses to a single finite-Selmer Tamagawa term.
+\end{enumerate}
+\end{theorem}
+
+In Section~\ref{sec:tamagawa} we verify that~\eqref{eq:intro-tamagawa} reproduces the classical and Loughran--Santens constants factor-for-factor on $C_2/\QQ$, $C_3/\QQ$, and non-abelian $D_4/\QQ$~\cite{CDDO02,LS24}, while Remark~\ref{rem:brauer-comparison} explains transparently why the canonically finite analytic subgroup $\cA_{\max}$ differs in general from the full algebraic/geometric stacky Brauer group ($C_4/\QQ$ classes unramified only along $A_{\min}$ and the $C_2 \times C_2$ Schur multiplier).
+
+Finally, ordering extensions strictly \emph{downstairs} in $\cO_k$ by the squarefree radical discriminant ideal $\rad(\fd_G(\pi)) = R(\bar\pi) \cdot R_{\mathrm{new}}(\pi)$ (where $R(\bar\pi)$ is the product of primes of $\cO_k$ ramified in the base Galois closure $\widetilde{K}/k$ and $R_{\mathrm{new}}(\pi)$ is the coprime product of newly ramified primes of $\cO_k$; Section~\ref{sec:radical}), with norms $r(\bar\pi) := N_{k/\QQ}(R(\bar\pi))$ and $t(\pi) := N_{k/\QQ}(R_{\mathrm{new}}(\pi))$, we define for an abelian-by-$H$ extension $1 \to A \to G \to H \to 1$ the radical orbit invariants $b_{\mathrm{rad}}(\bar\pi,A) := \#(\Gal(\widetilde{K}(\zeta_e)/k)\text{-orbits on }(A\setminus\{1\})(-1))$ (writing $b_{\mathrm{rad}}(k,A)$ when $H = \{1\}$), $b_{\mathrm{rad}}^*(k,G) := \max_{\bar\pi \in \cF_k^{\mathrm{adm}}(H;\emptyset)} b_{\mathrm{rad}}(\bar\pi,A)$, and $b_{\mathrm{rad,gen}}(k,G) := |(A \setminus \{1\})(-1)/(H \times \Gal(k(\zeta_e)/k))|$ (and $b_{\mathrm{rad}}(k,H) := b(k,H,c_{\mathrm{rad}})$ when $(H,c_{\mathrm{rad}}) \in \cP(k)$). We obtain:
+
+\begin{theorem}[Power-saving downstairs radical-discriminant asymptotics]\label{thm:radical}
+Let $k$ be any number field.
+\begin{enumerate}
+  \item \emph{(Universal sharp upper bound.)} For every faithful finite permutation group $G \subseteq S_d$ and every $\varepsilon > 0$, $N_{\mathrm{rad}}(k,G;X) := \#\{\pi \in \Sur(G_k,G) : N_{k/\QQ}(\rad(\fd_G(\pi))) \le X\} \ll_{k,G,\varepsilon} X^{1+\varepsilon}$.
+  \item \emph{(Square-root saving for all abelian and twisted abelian fibers.)} For any abelian-by-$H$ extension $1 \to A \to G \to H \to 1$ and any globally liftable $\bar\pi : G_k \twoheadrightarrow H$ (with Galois closure $\widetilde{K}$), one has for every $\varepsilon > 0$ and $Y \ge 2$,
+  \[
+    \#\bigl\{\pi \in \Sur_{\bar\pi}(G_k,G) : t(\pi) \le Y\bigr\} \;=\; Y \cdot P_{\bar\pi,A}^{\mathrm{rad}}(\log Y) + O_{k,G,\varepsilon}\!\bigl(|D_{\widetilde{K}/\QQ}|^\varepsilon\, Y^{1/2 + \varepsilon}\bigr),
+  \]
+  where $\deg P_{\bar\pi,A}^{\mathrm{rad}} = b_{\mathrm{rad}}(\bar\pi,A) - 1$ with strictly positive leading coefficient whenever a surjective lift exists (and identically for $\Lift(G_k,\bar\pi)$). Setting $Y := X/r(\bar\pi)$ yields the full-radical count $r(\bar\pi)t(\pi) \le X$ for every fixed $\bar\pi$ and $X \ge 2 r(\bar\pi)$; in particular, for every finite abelian group $A$ ($H = \{1\}$), $N_{\mathrm{rad}}(k,A;X) = X P_{k,A}^{\mathrm{rad}}(\log X) + O_{k,A,\varepsilon}(X^{1/2+\varepsilon})$.
+  \item \emph{(Hybrid towers and marked split-radical direct products.)}
+  \begin{enumerate}
+    \item For every realizable abelian-by-$H$ extension $1 \to A \to G \to H \to 1$ and every real weight $w > 1$, there exists $\delta = \delta(k,G,w) > 0$ such that $\#\{\pi \in \Sur(G_k,G) : r(\bar\pi)^w t(\pi) \le X\} = X P_{k,G,w}^{\mathrm{rad}}(\log X) + O_{k,G,w}(X^{1-\delta})$, of exact degree $b_{\mathrm{rad}}^*(k,G) - 1$ (and $b_{\mathrm{rad,gen}}(k,G) - 1$ upon removing accumulating strata whenever the generic stratum is nonempty).
+    \item For every direct product $G = H \times A$ ($A$ finite abelian) where $(H,c_{\mathrm{rad}})$ satisfies Abelian-Quotient-Stable Axiom~$(P_\delta)$ over $k$ (for instance, finite abelian $H$ by~(2) and Proposition~\ref{prop:closure}(1), where the abelian specialization is also covered with square-root error by~\cite[Theorem~A.2]{Alb24} and~\cite{Alp26}), there exists $\delta' = \delta'(k,G) > 0$ such that $\#\{(\varphi_H,\varphi_A) \in \Sur(G_k,H\times A) : r(\varphi_H)r(\varphi_A) \le X\} = X P_{k,H\times A}^{\mathrm{rad}}(\log X) + O_{k,G}(X^{1-\delta'})$ of exact degree $b_{\mathrm{rad}}(k,H) + b_{\mathrm{rad}}(k,A) - 1$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Relation to prior literature and organization of the paper}\label{subsec:intro-lit}
+
+Our analytic engine (Sections~\ref{sec:foundation}--\ref{sec:perron}) builds upon the twisted-permutation Artin $L$-function method introduced by Alberts~\cite{Alb24} for a single fixed liftable abelian fiber (see also Alberts--Bucur~\cite{AB26} for multiple Dirichlet series on nilpotent and semiconcentrated groups). The key advance is making the twisted Poitou--Tate fiber expansion explicitly \emph{uniform in the varying base field $\widetilde{K}$}, achieving a subpolynomial dual-Selmer and Artin-conductor error $O_{k,G,\Sigma,\varepsilon}(D_{\widetilde{K}}^{\,3\varepsilon} Y^{1/a - \delta_0})$ (where $D_{\widetilde{K}} := |D_{\widetilde{K}/\QQ}|$) with zero extra bad primes beyond the ramified/bad set $S_K$ of Section~\ref{sec:perron} and zero branch cuts on $\RePart(s) > \frac{1}{2a}$. Combined with Alp\"oge's general explicit unramified-outside-$M$ bound (Theorem~A1(a)), this removes all group-specific base-field counting axioms from ALOWW~\cite{ALOWW25}: while combining Alp\"oge~\cite{Alp26} with ALOWW~\cite{ALOWW25} already yields axiom-free \emph{leading-order} $o(\cdot)$ asymptotics (including down to $a(B) \ge 2$ in Corollary~\ref{cor:trace-zero}), our uniform-in-$\widetilde{K}$ Perron engine upgrades the entire concentrated abelian-by-$H$ regime to full logarithmic polynomials with explicit power savings across arbitrary abelian exponents $e \ge 2$ and non-split extensions, extending the specialized $2$-group fiber results of~\cite{Cha25,BMPWW25}. In the direct-product regime, Proposition~\ref{prop:cauchy} clarifies the exact boundary separating prior subcritical results~\cite{Wan21,MTTW20} and the leading-order critical $D_6 \cong S_3 \times C_2$ asymptotic~\cite{KLOST25} from power-saving critical split and transitive actions, while Theorem~\ref{thm:tamagawa} and Remark~\ref{rem:brauer-comparison} complement the stacky leading-constant program of Loughran--Santens~\cite{LS24,LS26} and Miller--Santens~\cite{MS26}.
+
+\medskip\noindent\textbf{Organization.}
+Section~\ref{sec:foundation} records Alp\"oge's three prior theorems~\cite{Alp26}, states the base-field transfer, full Artin GRH Lindel\"of, and uniform conductor/dual-Selmer lemmas, and proves Theorem~\ref{thm:artin-grh}(1); the remaining proofs of Lemma~\ref{lem:base-transfer}, Theorem~\ref{thm:artin-grh}(2)--(3), and Lemma~\ref{lem:conductor-selmer} appear in Appendix~\ref{app:analytic}. Section~\ref{sec:perron} establishes the uniform-in-$K$ twisted Poitou--Tate and zero-branch-cut Perron engine (Theorem~\ref{thm:perron} and Corollary~\ref{cor:surjective}). Section~\ref{sec:concentrated} proves Theorem~\ref{thm:universal-concentrated} and Corollaries~\ref{cor:wreath}--\ref{cor:nonsplit}. Section~\ref{sec:products} proves Proposition~\ref{prop:closure}, Proposition~\ref{prop:cauchy}, and Theorems~\ref{thm:critical-split} and~\ref{thm:critical-transitive}, using the Dirichlet hyperbola convolution and Vandermonde decay lemmas proved in Appendix~\ref{app:convolution}. Section~\ref{sec:tamagawa} proves Proposition~\ref{prop:tamagawa} and Theorem~\ref{thm:tamagawa} and verifies the $C_2$, $C_3$, and $D_4$ benchmarks. Section~\ref{sec:radical} proves Theorem~\ref{thm:radical} and Corollary~\ref{cor:hybrid-disc-rad}, and Section~\ref{sec:discussion} discusses open directions.
+
+\section{Prior-Theorem Foundation, Base-Field Transfer, and Full Artin GRH}\label{sec:foundation}
+
+\subsection{Established prior theorems of Alp\"oge (2026)}\label{subsec:alpoge}
+
+Our proofs build directly on three theorems of Alp\"oge~\cite{Alp26} (posted in 2026 with Lean~4 formal statements), summarized in Table~\ref{tab:alpoge}. Let $\tower : \NN \times \NN \to \NN$ denote the binary exponential tower defined recursively by $\tower(0,x) = x$ and $\tower(h+1,x) = 2^{\tower(h,x)}$, and set
+\[
+  C_5(d,g) := \tower\!\bigl(5,\, 2^{7(d+4)^4}(g+1)^6\bigr), \qquad
+  C_6(g) := \tower\!\bigl(6,\, (g+2)^{27}\bigr).
+\]
+For a subfield $K \subset \overline{\QQ}$ of degree $d = [K:\QQ]$ and $\sigma \in \Gal(\overline{\QQ}/\QQ)$, its permutation index on $\Hom_{\QQ}(K,\overline{\QQ})$ is $\ind_{K/\QQ}(\sigma) := d - \#(\langle \sigma \rangle \backslash \Hom_{\QQ}(K,\overline{\QQ}))$.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+    \toprule
+    \textbf{Prior Theorem~\cite{Alp26}} & \textbf{Mathematical Statement} \\
+    \midrule
+    \textbf{Theorem A1} (Field counts and class-group $\ell$-torsion) &
+    For all integers $d,g \ge 0$, $a,\ell,m,D \ge 1$, and real $X \ge 1$:
+    \begin{enumerate}[label=(\alph*),leftmargin=1.4em,nosep]
+      \item $\#\{K \subset \overline{\QQ} : [K:\QQ]=d,\; \forall p \mid D_{K/\QQ},\; p \mid m\} \le C_5(d,g)\, m^{1/(g+1)}$.
+      \item $\#\{K \subset \overline{\QQ} : [K:\QQ]=d,\; |D_{K/\QQ}| = D\} \le C_5(d,g)\, D^{1/(g+1)}$.
+      \item $\#\{K \subset \overline{\QQ} : [K:\QQ]=d,\; |D_{K/\QQ}| \le X\} \le C_5(d,g)\, X^{1 + 1/(g+1)}$.
+      \item $\#\{K \subset \overline{\QQ} : [K:\QQ]=d,\; |D_{K/\QQ}| \le X,\; \forall \sigma \in G_{\QQ},\; \ind_{K/\QQ}(\sigma) \in \{0\} \cup [a,\infty)\} \le C_5(d,g)\, X^{1/a + 1/(g+1)}$.
+      \item For every $K$ with $[K:\QQ]=d$, $|\Cl(\cO_K)[\ell]| \le C_5((d+1)\ell, g)\, |D_{K/\QQ}|^{1/(g+1)}$.
+    \end{enumerate}
+    All five bounds also hold with $C_6(g)$ uniformly for $d,\ell \le g$. \\
+    \addlinespace[3pt]
+    \textbf{Theorem A2} (Artin holomorphy) &
+    For every finite Galois extension $L/K$ and every nontrivial irreducible complex representation $\rho : \Gal(L/K) \to \GL(V)$, the Artin $L$-function $L(s,\rho) = \prod_v \det(1 - q_v^{-s}\rho(\Frob_Q)|_{V^{I_Q}})^{-1}$ ($\RePart(s) > 1$) extends to an entire function on $\CC$. \\
+    \addlinespace[3pt]
+    \textbf{Theorem A3} (Extended Riemann Hypothesis) &
+    For every number field $F$, there exists an entire function $Z_F : \CC \to \CC$ with $Z_F(s) = (s-1)\zeta_F(s)$ for $\RePart(s) > 1$ such that every zero of $Z_F$ in $\RePart(s) > 0$ lies on $\RePart(s) = \frac{1}{2}$. \\
+    \bottomrule
+  \end{tabular}
+  \vspace{4pt}
+  \caption{The three established prior theorems of Alp\"oge~\cite{Alp26} invoked in this paper.}
+  \label{tab:alpoge}
+\end{table}
+
+Since $g \in \NN$ is universally quantified in Theorem~A1, any prescribed $\varepsilon > 0$ is achieved with $1/(g+1) < \varepsilon$ by choosing $g = \lceil 1/\varepsilon \rceil$, yielding an explicit effective constant $C_5(d,\lceil 1/\varepsilon \rceil)$.
+
+\subsection{Base-field transfer, full Artin GRH, and uniform conductor bounds}\label{subsec:analytic-lemmas}
+
+We next state the three foundational analytic ingredients deduced from Theorems~A1--A3. Theorem~\ref{thm:artin-grh}(1) is proved immediately below; the complete proofs of Lemma~\ref{lem:base-transfer}, Theorem~\ref{thm:artin-grh}(2)--(3), and Lemma~\ref{lem:conductor-selmer} appear in Appendix~\ref{app:analytic}.
+
+\begin{lemma}[Exact $\QQ \to k$ base-field transfer of field counts, $\ell$-torsion, and dual Selmer bounds]\label{lem:base-transfer}
+Let $k \subset \overline{\QQ}$ be a number field of degree $d_0 = [k:\QQ]$ and absolute discriminant $D_k = D_{k/\QQ}$. Fix integers $m \ge 1$, $g \ge 0$, and $\ell \ge 1$, and write $d := d_0 m$.
+\begin{enumerate}
+  \item \emph{(Relative Malle upper bound.)} If $m \ge 2$ and $a \in \{1,\dots,m-1\}$, let $\cF_{m,k}(a;X)$ be the set of degree-$m$ subfields $K \subset \overline{\QQ}$ over $k$ with $N_{k/\QQ}(\fd_{K/k}) \le X$ and $\ind_{K/k}(\tau) \in \{0\} \cup [a,\infty)$ for all $\tau \in G_k$. Then for all $X \ge 1$,
+  \[
+    \#\cF_{m,k}(a;X) \;\le\; C_5(d,g)\, |D_k|^{m(\frac{1}{a} + \frac{1}{g+1})}\, X^{\frac{1}{a} + \frac{1}{g+1}},
+  \]
+  and the same bound holds for $k$-isomorphism classes.
+  \item \emph{(Relative nearly-linear bound.)} For all $X \ge 1$, $\#\{K \subset \overline{\QQ} : [K:k]=m,\; N_{k/\QQ}(\fd_{K/k}) \le X\} \le C_5(d,g)\, |D_k|^{m(1 + \frac{1}{g+1})} X^{1 + \frac{1}{g+1}}$.
+  \item \emph{(Relative discriminant multiplicity bound.)} For all $D \ge 1$, $\#\{K \subset \overline{\QQ} : [K:k]=m,\; N_{k/\QQ}(\fd_{K/k}) = D\} \le C_5(d,g)\, |D_k|^{\frac{m}{g+1}} D^{\frac{1}{g+1}}$.
+  \item \emph{(Relative unramified-outside-$M$ bound.)} For every integer $M \ge 1$,
+  \[
+    \#\bigl\{K \subset \overline{\QQ} : [K:k] = m,\; \forall v \mid \fd_{K/k},\; v \mid M\cO_k\bigr\} \;\le\; C_5(d,g)\, |D_k|^{\frac{1}{g+1}} M^{\frac{1}{g+1}}.
+  \]
+  In particular, for any finite set $S$ of finite places of $k$, setting $M_S := \prod_{v \in S} p_v$ (where $p_v$ is the rational prime below $v$), the number of degree-$m$ extensions $K/k$ inside $\overline{\QQ}$ unramified outside $S \cup \infty$ is at most $C_5(d,g)\, |D_k|^{\frac{1}{g+1}} M_S^{\frac{1}{g+1}} \le C_5(d,g)\, |D_k|^{\frac{1}{g+1}} (\prod_{v \in S} q_v)^{\frac{1}{g+1}}$.
+  \item \emph{(Relative class-group $\ell$-torsion bound.)} For every degree-$m$ extension $K/k$, $|\Cl(\cO_K)[\ell]| \le C_5((d+1)\ell, g)\, |D_k|^{\frac{m}{g+1}} N_{k/\QQ}(\fd_{K/k})^{\frac{1}{g+1}}$.
+  \item \emph{(Dual Selmer size bound.)} Let $K/k$ have degree $m$, let $A$ be a finite $G_K$-module of order $|A| \ge 1$ and exponent $e \ge 1$ with Cartier dual $A^* := \Hom(A,\mu_e) \cong \prod_{j=1}^r \ZZ/e_j\ZZ$ ($\prod e_j = |A|$, $r \le \log_2|A|$ for $|A| \ge 2$), and let $L := K(A^*)$ be the splitting field of $A^*$. For any finite set $S$ of finite places of $K$, write $H^1_{\mathrm{ur},S}(G_K,A^*) := \ker(H^1(G_K,A^*) \to \prod_{v \notin S \cup \infty} H^1(I_v,A^*))$ and $S_L := \{w \text{ of } L : w \mid v \text{ for some } v \in S\}$. Then
+  \[
+    \bigl|H^1_{\mathrm{ur},S}(G_K,A^*)\bigr| \;\le\; |A|^{[L:K]}\, 2^{r[L:\QQ]}\, |A|^{[L:\QQ] + |S_L|} \prod_{j=1}^r \bigl|\Cl(\cO_L)[e_j]\bigr|.
+  \]
+  In particular, with $g' := \max(r(g+1)-1,0)$,
+  \[
+    \bigl|H^1_{\mathrm{ur},S}(G_K,A^*)\bigr| \;\le\; |A|^{[L:K] + [L:\QQ] + [L:K]|S|}\, 2^{r[L:\QQ]} \Bigl(\prod_{j=1}^r C_5\bigl(([L:\QQ]+1)e_j, g'\bigr)\Bigr)\, |D_{L/\QQ}|^{\frac{1}{g+1}}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Full Artin GRH and uniform-in-conductor Lindel\"of and $\log L$ bounds]\label{thm:artin-grh}
+Let $k$ be a number field of degree $d_0 = [k:\QQ]$, let $L/k$ be any finite Galois extension with Galois group $\Gamma = \Gal(L/k)$, and let $\rho : \Gamma \to \GL(V)$ be any nontrivial irreducible complex representation of dimension $n := \dim_\CC V \ge 1$. Write $N := n d_0$, let $\ff(\rho) \subseteq \cO_k$ be the Artin conductor ideal of $\rho$, and define its arithmetic and analytic conductors by
+\[
+  q(\rho) := |D_k|^n\, N_{k/\QQ}(\ff(\rho)) \in \ZZ_{\ge 1}, \qquad
+  Q(\rho, t) := q(\rho)\, (|t| + 2)^N \quad (t \in \RR).
+\]
+\begin{enumerate}
+  \item \emph{(Full Artin GRH and holomorphic logarithm.)} $L(s,\rho)$ is entire on $\CC$ and has no zeros in $\Omega_{1/2} := \{s \in \CC : \RePart(s) > \frac{1}{2}\}$ (every zero with $\RePart(s) > 0$ lies on $\RePart(s) = \frac{1}{2}$). Consequently, there is a unique holomorphic branch $\log L(s,\rho)$ on $\Omega_{1/2}$ agreeing with $\sum_v \sum_{m=1}^\infty \frac{\tr(\rho(\Frob_v)^m | V^{I_v})}{m\, q_v^{ms}}$ for $\RePart(s) > 1$, and $L(s,\rho)^\lambda := \exp(\lambda \log L(s,\rho))$ is single-valued and holomorphic on $\Omega_{1/2}$ for every $\lambda \in \CC$.
+  \item \emph{(Uniform-in-conductor $\log L$ and Lindel\"of bounds.)} Fix $\eta \in (0,\frac{1}{4})$ and $D_0 \ge 1$. For every nontrivial irreducible Artin representation $\rho$ of $G_k$ with $\dim \rho \le D_0$ and all $\sigma \ge \frac{1}{2} + \eta$, $t \in \RR$,
+  \begin{equation}\label{eq:logL-bound}
+    \bigl|\log L(\sigma + it, \rho)\bigr| \;\le\; C_1(\eta, D_0, d_0)\, \bigl(\log Q(\rho, t)\bigr)^{1 - \eta/5},
+  \end{equation}
+  where $C_1(\eta, D_0, d_0) > 0$ is independent of $L, \Gamma, \rho, q(\rho)$, and $t$. Consequently, for every $\varepsilon > 0$ and $\Lambda_0 > 0$, there exists an effective constant $C_2(\eta, \varepsilon, \Lambda_0, D_0, d_0) > 0$ such that for all $|\lambda| \le \Lambda_0$, $\sigma \ge \frac{1}{2} + \eta$, and $t \in \RR$,
+  \begin{equation}\label{eq:lindelof-bound}
+    \bigl|L(\sigma + it, \rho)^\lambda\bigr| \;\le\; C_2(\eta, \varepsilon, \Lambda_0, D_0, d_0)\, \bigl(q(\rho)(|t|+2)\bigr)^{\varepsilon}.
+  \end{equation}
+  \item \emph{(Matching Dedekind zeta bound.)} $Z_k(s) = (s-1)\zeta_k(s)$ is entire and zero-free on $\Omega_{1/2}$; $\log \zeta_k(s)$ is single-valued holomorphic on $\Omega_{1/2} \setminus (\frac{1}{2}, 1]$, and $\zeta_k(s)^b$ ($b \in \ZZ_{\ge 0}$) is single-valued meromorphic on $\Omega_{1/2}$ with sole pole at $s = 1$. For every $\eta \in (0,\frac{1}{4})$, $\varepsilon > 0$, $\Lambda_0 > 0$, and all $s = \sigma + it \in \Omega_{1/2} \setminus (\frac{1}{2}, 1]$ with $\sigma \ge \frac{1}{2} + \eta$ and $|s-1| \ge \frac{\eta}{2}$,
+  \begin{equation}\label{eq:zeta-bound}
+    \bigl|\log \zeta_k(\sigma + it)\bigr| \;\le\; C_3(\eta, k)\, \bigl(\log(|t|+2)\bigr)^{1 - \eta/5}, \qquad
+    \bigl|\zeta_k(\sigma + it)^\lambda\bigr| \;\le\; C_4(\eta, \varepsilon, \Lambda_0, k)\, (|t|+2)^{\varepsilon} \quad (|\lambda| \le \Lambda_0).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:artin-grh}(1)]
+By Maschke's theorem, $\CC[\Gamma] \cong \bOne \oplus \bigoplus_{\rho \in \Irr(\Gamma)\setminus\{\bOne\}} \rho^{\oplus \dim\rho}$. Comparing Euler factors at every finite place $v$ of $k$ gives $\zeta_L(s) = \zeta_k(s)\prod_{\rho \neq \bOne} L(s,\rho)^{\dim\rho}$ for $\RePart(s) > 1$, hence
+\begin{equation}\label{eq:artin-factor}
+  Z_L(s) \;=\; Z_k(s) \prod_{\rho \in \Irr(\Gamma)\setminus\{\bOne\}} L(s,\rho)^{\dim\rho}
+\end{equation}
+on all of $\CC$ by analytic continuation, since $Z_L, Z_k$ are entire by Theorem~A3 and every $L(s,\rho)$ ($\rho \neq \bOne$) is entire by Theorem~A2. If $L(s_0,\rho_0) = 0$ with $\RePart(s_0) > 0$, then no factor in~\eqref{eq:artin-factor} has a pole at $s_0$, so $Z_L(s_0) = 0$ and hence $\RePart(s_0) = \frac{1}{2}$ by Theorem~A3. Thus $L(s,\rho)$ is zero-free on the simply connected domain $\Omega_{1/2}$, yielding single-valued holomorphic $\log L(s,\rho)$ and $L(s,\rho)^\lambda$. Parts~(2)--(3) are proved in Appendix~\ref{app:analytic}.
+\end{proof}
+
+\begin{lemma}[Polynomial conductor bound and subpolynomial cardinality for dual Selmer twists]\label{lem:conductor-selmer}
+Let $k$ be a number field of degree $d_0 = [k:\QQ]$, let $K/k$ be a degree-$m$ extension with Galois closure $\widetilde{K}/k$ of degree $h := [\widetilde{K}:k] \le m!$, and let $A$ be a finite $G_k$-module of order $|A| \ge 1$ and exponent $e \ge 1$ whose action factors through $\Gal(\widetilde{K}/k)$. Let $A^* := \Hom(A,\mu_e)$, let $\Sigma$ be a fixed finite set of finite places of $k$, and set $S_K := \{v \text{ finite of } k : v \mid e \cdot \fd_{K/k} \cdot D_k\} \cup \Sigma$. For any $\alpha \in H^1_{\mathrm{ur},S_K}(G_k,A^*)$, let $M := \widetilde{K}(\zeta_e)$, $E_\alpha := \overline{k}^{\ker(\alpha|_{G_M})}$, and $D_1 := |A| \cdot h \cdot \varphi(e) \le |A| \cdot m! \cdot \varphi(e)$. Then:
+\begin{enumerate}
+  \item $E_\alpha/k$ is Galois of degree $[E_\alpha:k] \le D_1$, unramified outside $S_K \cup \infty$, and $\alpha$ factors through a $1$-cocycle $\bar\alpha \in Z^1(\Gal(E_\alpha/k), A^*)$.
+  \item \emph{(Hensel polynomial discriminant and radical bounds.)} For any finite extension $E/k$ of degree $r = [E:k]$ unramified outside a finite set of places $S$ of $k$ containing $\Sigma$, Hensel's local different bound gives $N_{k/\QQ}(\fd_{E/k}) \ll_{k,r,\Sigma} (\prod_{v \in S^{\mathrm{fin}} \setminus \Sigma} q_v)^{r - 1}$ and $|D_{E/\QQ}| \ll_{k,r,\Sigma} (\prod_{v \in S^{\mathrm{fin}} \setminus \Sigma} q_v)^{r - 1}$. In particular, there exists an effective constant $C_{\mathrm{disc}} = C_{\mathrm{disc}}(k,m,|A|,\Sigma) \ge 1$, independent of $K$ and $\alpha$, such that
+  \begin{equation}\label{eq:hensel-disc}
+    N_{k/\QQ}(\fd_{E_\alpha/k}) \;\le\; C_{\mathrm{disc}}\, N_{k/\QQ}(\fd_{K/k})^{D_1 - 1}, \qquad
+    |D_{E_\alpha/\QQ}| \;\le\; C_{\mathrm{disc}}\, |D_{K/\QQ}|^{D_1}.
+  \end{equation}
+  \item Every irreducible representation $\chi$ of $\Gal(E_\alpha/k)$ satisfies $q(\chi) \le C_{\mathrm{disc}}\, |D_{K/\QQ}|^{D_1}$, and every irreducible representation $\psi$ of $\Gal(E_\alpha/K)$ (or $\Gal(E_\alpha/\widetilde{K})$) satisfies $q(\psi) \le C_{\mathrm{disc}}\, |D_{K/\QQ}|^{D_1}$.
+  \item For every $\varepsilon > 0$, there exists $C_{\mathrm{Sel}} = C_{\mathrm{Sel}}(k,m,|A|,\Sigma,\varepsilon) > 0$, independent of $K$, such that
+  \begin{equation}\label{eq:selmer-eps}
+    \bigl|H^1_{\mathrm{ur},S_K}(G_k,A^*)\bigr| \;\le\; C_{\mathrm{Sel}}\, N_{k/\QQ}(\fd_{K/k})^{\varepsilon}, \qquad
+    \bigl|H^1_{\mathrm{ur},S_{K,K}}(G_K,A^*)\bigr| \;\le\; C_{\mathrm{Sel}}\, N_{k/\QQ}(\fd_{K/k})^{\varepsilon},
+  \end{equation}
+  where $S_{K,K} := \{w \text{ of } K : w \mid v \text{ for some } v \in S_K\}$.
+\end{enumerate}
+\end{lemma}
+
+\section{Uniform-in-\texorpdfstring{$K$}{K} Twisted Poitou--Tate Euler Product and Zero-Branch-Cut Perron Engine}\label{sec:perron}
+
+\subsection{Local lift spaces and unified base discriminant normalization}\label{subsec:perron-setup}
+
+Fix a number field $k$, a faithful (not necessarily transitive) permutation group $G \subseteq S_n$, and a short exact sequence $1 \to A \to G \xrightarrow{q} H \to 1$ with $A \trianglelefteq G$ nontrivial finite abelian of exponent $e := \exp(A) \ge 2$. Conjugation in $G$ induces an action $H \to \Aut(A)$.
+
+Fix a continuous surjection $\bar\pi : G_k \twoheadrightarrow H$ with Galois closure $\widetilde{K} := \overline{k}^{\ker\bar\pi}$, absolute discriminant $D_{\widetilde{K}} := |D_{\widetilde{K}/\QQ}|$, and splitting field $M := \widetilde{K}(\zeta_e)$ (so $[M:\QQ] \le d_0 |H| \varphi(e)$). Write $A_{\bar\pi}$ for $A$ with $G_k$-action via $\bar\pi$, and $A_{\bar\pi}^* := \Hom(A_{\bar\pi}, \mu_e)$ for its Cartier dual ($(\sigma \cdot f)(x) := \sigma(f(\sigma^{-1}\cdot x))$). Recall $a := a_G(A) = \min_{1\neq g \in A} \ind_G(g) \ge 1$, set
+\[
+  a' := a'_G(A) := \min\bigl(\{\infty\} \cup \{\ind_G(g) : g \in A,\; \ind_G(g) > a\}\bigr) \ge a + 1,
+\]
+and write $b(\bar\pi,A) := \#(A_{\min} / (\Gal(M/k), \star)) \ge 1$ for the number of cyclotomic-twisted orbits on $A_{\min}$.
+
+Let $\Sigma$ be any fixed finite set of places of $k$ containing all archimedean places and all finite places dividing $|G|\cdot D_k$, and set $S_K := \Sigma \cup \{v \text{ finite of } k : v \mid \fd_{\widetilde{K}/k}\}$. Define the global and local lift spaces
+\[
+  \Lift(G_k,\bar\pi) := \{\pi \in \Hom_{\mathrm{cts}}(G_k,G) : q \circ \pi = \bar\pi\}, \qquad
+  \Lift_v(\bar\pi) := \{\pi_v \in \Hom_{\mathrm{cts}}(G_{k_v},G) : q \circ \pi_v = \bar\pi_v\}.
+\]
+At each $v \in \Sigma$, fix an $A$-conjugacy-invariant subset $U_v \subseteq \Lift_v(\bar\pi)$, set $\cU_\Sigma := \prod_{v \in \Sigma} U_v$, and write $\Lift(G_k,\bar\pi;\cU_\Sigma) := \{\pi \in \Lift(G_k,\bar\pi) : \pi_v \in U_v \;\forall v \in \Sigma\}$.
+
+Define $w(h) := \min_{g \in q^{-1}(h)} \ind_G(g)$ ($h \in H$; $w(1) = 0$) and the \emph{unified induced base discriminant} (independent of $\Sigma$ and of subgroups $G' \le G$):
+\begin{equation}\label{eq:Dbase}
+  D_{\mathrm{base}}(\bar\pi) := \prod_{v \nmid |G|} q_v^{w(h_v)} \in \ZZ_{\ge 1},
+\end{equation}
+where $h_v \in H$ is a tame inertia generator of $\bar\pi$ at $v \nmid |G|$. Put $\Delta_v(\pi_v) := v(\fd_G(\pi_v)) - w(h_v) \ge 0$ for tame $v \in S_K^{\mathrm{fin}} \setminus \{v \mid |G|\}$ and $\Delta_v(\pi_v) := v(\fd_G(\pi_v)) \ge 0$ for wild $v \mid |G|$. Crucially, every local lift satisfies $\Delta_v(\pi_v) \ge 0$ at every $v \in S_K^{\mathrm{fin}}$ (our proofs require only $\Delta_v \ge 0$, never $\min \Delta_v = 0$). For $Y > 0$, define
+\begin{align*}
+  N_{\bar\pi,A}(Y;\cU_\Sigma) &:= \#\left\{\pi \in \Lift(G_k,\bar\pi;\cU_\Sigma) : \frac{N_{k/\QQ}(\fd_G(\pi))}{D_{\mathrm{base}}(\bar\pi)} \le Y\right\}, \\
+  \Phi_{\bar\pi,A}(s;\cU_\Sigma) &:= \sum_{\pi \in \Lift(G_k,\bar\pi;\cU_\Sigma)} \left(\frac{N_{k/\QQ}(\fd_G(\pi))}{D_{\mathrm{base}}(\bar\pi)}\right)^{-s}.
+\end{align*}
+Let $[c_{\bar\pi}] \in H^2(G_k, A_{\bar\pi})$ be the pullback along $\bar\pi$ of the extension class $[1 \to A \to G \to H \to 1] \in H^2(H,A)$. Then $\Lift(G_k,\bar\pi) \neq \emptyset$ if and only if $[c_{\bar\pi}] = 0$; no Hasse principle for $H^2(G_k,A_{\bar\pi})$ is assumed (when $[c_{\bar\pi}] \neq 0$, $N_{\bar\pi,A} \equiv 0$ and $\Phi_{\bar\pi,A} \equiv 0$). Throughout Sections~\ref{subsec:poitou-tate}--\ref{subsec:perron-main}, we assume $[c_{\bar\pi}] = 0$.
+
+\subsection{Poitou--Tate global duality without extra bad primes}\label{subsec:poitou-tate}
+
+Define complementary local Selmer conditions $\cL = (L_v)_v$ on $A_{\bar\pi}$ and $\cL^\perp = (L_v^\perp)_v$ on $A_{\bar\pi}^*$ by $L_v := \{0\}$, $L_v^\perp := H^1(k_v, A_{\bar\pi}^*)$ for $v \in S_K$, and $L_v := H^1_{\mathrm{ur}}(k_v, A_{\bar\pi})$, $L_v^\perp := H^1_{\mathrm{ur}}(k_v, A_{\bar\pi}^*)$ for $v \notin S_K$. Because $S_K$ contains all places dividing $|A|\infty$, local Tate duality ensures $L_v^\perp$ is the exact orthogonal complement of $L_v$ under the local Tate pairing $\langle \cdot,\cdot \rangle_v : H^1(k_v,A_{\bar\pi}^*) \times H^1(k_v,A_{\bar\pi}) \to \QQ/\ZZ$ at every place $v$~\cite[Theorem~I.2.6]{Mil06}. Write $H^1_{\cL}(k,A_{\bar\pi})$ and $H^1_{\cL^\perp}(k,A_{\bar\pi}^*) = H^1_{\mathrm{ur},S_K}(G_k,A_{\bar\pi}^*)$ for the finite global Selmer groups, and $e(x) := \exp(2\pi i x)$ for $x \in \QQ/\ZZ$.
+
+\begin{lemma}[Tame inertia identification and exact Poitou--Tate expansion]\label{lem:poitou-tate}
+Assume $[c_{\bar\pi}] = 0$, and fix any global lift $\pi_0 \in \Lift(G_k,\bar\pi)$ (which may ramify at a finite set $T_0$ disjoint from $S_K$).
+\begin{enumerate}
+  \item \emph{(Canonical tame inertia at $v \notin S_K$.)} For every $v \notin S_K$, fix a primitive $e$-th root of unity $\zeta_e \in \overline{k}_v$ (via the chosen embedding $\overline{k} \hookrightarrow \overline{k}_v$) and the compatible topological generator $\tau_v$ of $I_v^{\mathrm{tame}} \cong \widehat{\ZZ}^{(p_v')}(1)$ whose image under the Kummer isomorphism $I_v^{\mathrm{tame}}/(I_v^{\mathrm{tame}})^e \xrightarrow{\sim} \mu_e(\overline{k}_v)$ matches the sign convention of the local Hasse invariant $\inv_v : H^2(k_v,\mu_e) \xrightarrow{\sim} \frac{1}{e}\ZZ/\ZZ$~\cite[Proposition~I.2.2]{Mil06},~\cite[Ch.~XIV, \S 1]{Ser79}. Then $\pi_v \mapsto g_v := \pi_v(\tau_v)$ induces a canonical bijection
+  \[
+    \overline{\Lift}_v(\bar\pi) := \bigl(\Lift_v(\bar\pi)/A\bigr) \big/ H^1_{\mathrm{ur}}(k_v, A_{\bar\pi}) \;\xrightarrow{\;\sim\;}\; A_{\bar\pi}(-1)^{G_{k_v}} := \{g \in A : \Frob_v \star g = g\},
+  \]
+  with $v(\fd_G(\pi_v)) = \ind_G(g_v)$, and for every $\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$ and $x_v \in H^1(k_v,A_{\bar\pi})$ with $x_v(\tau_v) = g$,
+  \[
+    e\bigl(\langle \alpha_v, x_v \rangle_v\bigr) \;=\; \alpha_v(\Frob_v)(g) \in \mu_e
+  \]
+  holds with exact sign, independent of the cocycle representative of $\alpha_v \in H^1_{\mathrm{ur}}(k_v, A_{\bar\pi}^*)$.
+  \item \emph{(Exact Poitou--Tate global reciprocity with zero extra bad primes.)} Set
+  \[
+    \cC_{\bar\pi,A} := \frac{|A| \cdot |H^1_{\cL}(k,A_{\bar\pi})|}{|H^0(G_k,A_{\bar\pi})| \cdot |H^1_{\cL^\perp}(k,A_{\bar\pi}^*)|}
+    \;=\; \frac{|A|}{|H^0(G_k,A_{\bar\pi}^*)|} \prod_{v \in S_K} \frac{1}{|H^0(k_v,A_{\bar\pi})|}.
+  \]
+  For each $\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$, let $g_{0,v} := (\pi_0)_v(\tau_v)$ ($v \in T_0$), set $\eta_{\pi_0}(\alpha) := \prod_{v \in T_0} (\alpha_v(\Frob_v)(g_{0,v}))^{-1} \in \mu_e$, and define
+  \[
+    F_v(\alpha, s) := \begin{cases}
+      \displaystyle \sum_{[\pi_v] \in U_v/A} e\bigl(\langle \alpha_v,\, [\pi_v \cdot (\pi_0)_v^{-1}]\rangle_v\bigr)\, q_v^{-\Delta_v(\pi_v) s}, & v \in \Sigma^{\mathrm{fin}}, \\[10pt]
+      \displaystyle \sum_{[\pi_v] \in U_v/A} e\bigl(\langle \alpha_v,\, [\pi_v \cdot (\pi_0)_v^{-1}]\rangle_v\bigr), & v \in \Sigma^{\infty}, \\[10pt]
+      \displaystyle \sum_{[\pi_v] \in \Lift_v(\bar\pi)/A} e\bigl(\langle \alpha_v,\, [\pi_v \cdot (\pi_0)_v^{-1}]\rangle_v\bigr)\, q_v^{-\Delta_v(\pi_v) s}, & v \in S_K^{\mathrm{fin}} \setminus \Sigma, \\[10pt]
+      \displaystyle \sum_{g \in A_{\bar\pi}(-1)^{G_{k_v}}} \alpha_v(\Frob_v)(g)\, q_v^{-\ind_G(g) s}, & v \notin S_K.
+    \end{cases}
+  \]
+  Then for $\RePart(s) > \frac{1}{a}$,
+  \begin{align*}
+    \Phi_{\bar\pi,A}(s;\cU_\Sigma) &= \cC_{\bar\pi,A} \sum_{\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*)} \Phi_{\bar\pi,A,\alpha}(s;\cU_\Sigma), \\
+    \Phi_{\bar\pi,A,\alpha}(s;\cU_\Sigma) &:= \eta_{\pi_0}(\alpha) \prod_{v \in S_K} F_v(\alpha,s) \prod_{v \notin S_K} F_v(\alpha,s),
+  \end{align*}
+  and each summand $\Phi_{\bar\pi,A,\alpha}(s;\cU_\Sigma)$ is independent of the choice of global lift $\pi_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(1).} For $v \notin S_K$, $v \nmid |G|$ and $\bar\pi_v$ is unramified, so every $\pi_v \in \Lift_v(\bar\pi)$ factors through $G_{k_v}^{\mathrm{tame}} = \langle \Frob_v, \tau_v \mid \Frob_v \tau_v \Frob_v^{-1} = \tau_v^{q_v} \rangle$ with $\pi_v(\tau_v) \in A$. A pair $(\tilde{h}'_v, g_v) \in q^{-1}(\bar\pi_v(\Frob_v)) \times A$ defines a homomorphism if and only if $\bar\pi_v(\Frob_v) \cdot g_v = g_v^{q_v}$, i.e., $\Frob_v \star g_v = g_v$. Two local lifts modulo $A$-conjugation agree on $I_v$ if and only if they differ by $H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})$, giving $\overline{\Lift}_v(\bar\pi) \cong A_{\bar\pi}(-1)^{G_{k_v}}$, and the tame conductor--discriminant formula gives $v(\fd_G(\pi_v)) = \ind_G(g_v)$. Changing $\alpha_v \in Z^1(G_{k_v}/I_v, A_{\bar\pi}^*)$ by a coboundary $(\partial f)(\Frob_v) = \Frob_v \cdot f - f$ multiplies $\alpha_v(\Frob_v)(g)$ by
+\[
+  (\Frob_v \cdot f)(g)\, f(g)^{-1} \;=\; \Frob_v\bigl(f(g^{q_v^{-1}})\bigr)\, f(g)^{-1} \;=\; \bigl(f(g)^{q_v^{-1}}\bigr)^{q_v} f(g)^{-1} \;=\; 1,
+\]
+and with our Kummer-compatible choice of $\tau_v \in I_v^{\mathrm{tame}}$, the tame local cup product identification~\cite[Proposition~I.2.2]{Mil06},~\cite[Ch.~XIV, \S 1]{Ser79} yields $e(\langle \alpha_v, x_v \rangle_v) = \alpha_v(\Frob_v)(g)$ with exact sign.
+
+\emph{Part~(2).} Via $\pi = z \cdot \pi_0$, $\Lift(G_k,\bar\pi) \leftrightarrow Z^1(G_k,A_{\bar\pi})$, and passing to $H^1(G_k,A_{\bar\pi})$ multiplies counts by $|B^1(G_k,A_{\bar\pi})| = |A|/|H^0(G_k,A_{\bar\pi})|$. Consider
+\[
+  \loc_{\cL} : H^1(G_k,A_{\bar\pi}) \longrightarrow \cQ_{S_K}(A_{\bar\pi}) := \bigoplus_{v \in S_K} H^1(k_v,A_{\bar\pi}) \oplus \bigoplus_{v \notin S_K} \frac{H^1(k_v,A_{\bar\pi})}{H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})},
+\]
+whose kernel is $H^1_{\cL}(k,A_{\bar\pi})$. For any finite $T \supseteq S_K$ containing the support of $x \in \cQ_{S_K}(A_{\bar\pi})$, Poitou--Tate duality for $G_{k,T}$~\cite[Theorem~I.4.10]{Mil06},~\cite[Theorem~8.6.7]{NSW08} and Pontryagin duality identify $\im(\loc_T) + \bigoplus_{v \in T \setminus S_K} H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})$ as the exact annihilator of $H^1(G_{k,T},A_{\bar\pi}^*) \cap (\bigoplus_{v \in T \setminus S_K} H^1_{\mathrm{ur}}(k_v,A_{\bar\pi}))^\perp = H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$. Passing to the direct limit over $T$ and applying character orthogonality on the finite abelian group $H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$ yields
+\[
+  \bOne_{x \in \im(\loc_{\cL})} \;=\; \frac{1}{|H^1_{\cL^\perp}(k,A_{\bar\pi}^*)|} \sum_{\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*)} \prod_v e\bigl(\langle \alpha_v, x_v \rangle_v\bigr).
+\]
+Applying Part~(1) to write $\prod_{v \notin S_K} e(\langle \alpha_v, x_v \rangle_v) = \eta_{\pi_0}(\alpha)\prod_{v \notin S_K} \alpha_v(\Frob_v)(g_v)$ and summing over $x \in \cQ_{S_K}(A_{\bar\pi})$ (absolutely convergent for $\RePart(s) > 1/a$) yields the claimed expansion. Replacing $\pi_0$ by $w \cdot \pi_0$ ($w \in H^1(G_k,A_{\bar\pi})$) multiplies $\Phi_{\bar\pi,A,\alpha}$ by $\prod_{\text{all } v} e(\langle \alpha_v, w_v^{-1}\rangle_v) = 1$ by global Tate reciprocity. Finally, the Greenberg--Wiles Euler characteristic formula~\cite[Theorem~8.7.9]{NSW08} gives
+\[
+  \frac{|H^1_{\cL}(k,A_{\bar\pi})|}{|H^1_{\cL^\perp}(k,A_{\bar\pi}^*)|}
+  \;=\; \frac{|H^0(G_k,A_{\bar\pi})|}{|H^0(G_k,A_{\bar\pi}^*)|} \prod_v \frac{|L_v|}{|H^0(k_v,A_{\bar\pi})|}
+  \;=\; \frac{|H^0(G_k,A_{\bar\pi})|}{|H^0(G_k,A_{\bar\pi}^*)|} \prod_{v \in S_K} \frac{1}{|H^0(k_v,A_{\bar\pi})|}
+\]
+(since $|H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})| = |H^0(k_v,A_{\bar\pi})|$ for $v \notin S_K$ and $|L_v| = 1$ for $v \in S_K$), yielding the closed form of $\cC_{\bar\pi,A}$.
+\end{proof}
+
+Applying Lemma~\ref{lem:conductor-selmer} directly to the Galois extension $\widetilde{K}/k$ (with $m = h = |H|$ and $D_1 = |A||H|\varphi(e) \le |G|e$) yields:
+
+\begin{corollary}[Uniform dual-Selmer and conductor bounds]\label{cor:selmer-conductor}
+For every $\varepsilon > 0$:
+\begin{enumerate}
+  \item $|H^1_{\cL^\perp}(k,A_{\bar\pi}^*)| = |H^1_{\mathrm{ur},S_K}(G_k,A_{\bar\pi}^*)| \ll_{k,G,\Sigma,\varepsilon} D_{\widetilde{K}}^{\,\varepsilon}$.
+  \item For each $\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$, $E_\alpha := \overline{k}^{\ker(\alpha|_{G_M})}$ is Galois over $k$, unramified outside $S_K \cup \infty$, with Galois group $\cG_\alpha := \Gal(E_\alpha/k)$ of order $|\cG_\alpha| \le D_1 \le |G|e$, through which $\alpha$ factors as a $1$-cocycle $\bar\alpha \in Z^1(\cG_\alpha, A_{\bar\pi}^*)$.
+  \item Every $\chi \in \Irr(\cG_\alpha)$ satisfies $q(\chi) \le C_{\mathrm{disc}}(k,|H|,|A|,\Sigma)\, D_{\widetilde{K}}^{\,D_1}$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Exact integrality of pole orders and zero-branch-cut factorization}\label{subsec:integrality}
+
+For each $\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$, define $c_\alpha : \cG_\alpha \to \CC$ by
+\[
+  c_\alpha(\sigma) := \sum_{\substack{g \in A_{\min} \\ \sigma \star g = g}} \bar\alpha(\sigma)(g) \qquad (\sigma \in \cG_\alpha).
+\]
+By Lemma~\ref{lem:poitou-tate}(1), the coefficient of $q_v^{-as}$ in $F_v(\alpha,s)$ at every $v \notin S_K$ is $c_\alpha(\Frob_v)$.
+
+\begin{lemma}[Conjugation invariance, exact integrality of $\lambda_\alpha(\bOne)$, and maximal subgroup $\cA_{\max}(\bar\pi)$]\label{lem:integrality}
+For every $\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$:
+\begin{enumerate}
+  \item $c_\alpha$ is a class function on $\cG_\alpha$, hence decomposes uniquely as $c_\alpha = \sum_{\chi \in \Irr(\cG_\alpha)} \lambda_\alpha(\chi)\,\chi$, with $|\lambda_\alpha(\chi)| \le |A_{\min}|\chi(1) \le |G|^2 e$.
+  \item For each $g \in A_{\min}$, on $S_g := \Stab_{\cG_\alpha}^\star(g) = \{\sigma \in \cG_\alpha : \sigma \star g = g\}$, the map $\psi_g : S_g \to \mu_e$, $\psi_g(\sigma) := \bar\alpha(\sigma)(g)$, is a group homomorphism whose triviality depends only on the $(\cG_\alpha, \star)$-orbit of $g$.
+  \item The trivial-character multiplicity $\lambda_\alpha(\bOne)$ is always a non-negative integer:
+  \[
+    \lambda_\alpha(\bOne) \;=\; \#\bigl\{\mathcal{O} \in A_{\min}/(\Gal(M/k),\star) : \psi_g \equiv 1 \text{ on } S_g \text{ for } g \in \mathcal{O}\bigr\} \in \{0, 1, \dots, b(\bar\pi,A)\}.
+  \]
+  \item $\cA_{\max}(\bar\pi) := \cA_{\max}(\bar\pi,A) := \{\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*) : \lambda_\alpha(\bOne) = b(\bar\pi,A)\}$ is a subgroup of $H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$, and every $\alpha \in \cA_{\max}(\bar\pi)$ satisfies $c_\alpha(\sigma) = c_0(\sigma) := \#\{g \in A_{\min} : \sigma \star g = g\}$ for all $\sigma \in \cG_\alpha$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(1).} For $\sigma,\tau \in \cG_\alpha$, $g \mapsto g' := \tau \star g$ bijects $\{g \in A_{\min} : \sigma \star g = g\}$ onto $\{g' \in A_{\min} : (\tau\sigma\tau^{-1})\star g' = g'\}$. Writing the $1$-cocycle identity in multiplicative form ($\tau \cdot \bar\alpha(\tau^{-1}) = \bar\alpha(\tau)^{-1}$),
+\[
+  \bar\alpha(\tau\sigma\tau^{-1}) \;=\; (\tau \cdot \bar\alpha(\sigma)) \cdot \bar\alpha(\tau) \cdot \bigl((\tau\sigma\tau^{-1}) \cdot \bar\alpha(\tau)\bigr)^{-1}.
+\]
+Evaluating the coboundary factor on $g'$ yields $1$ by Tate-twist cancellation (Lemma~\ref{lem:poitou-tate}(1)), while $(\tau \cdot \bar\alpha(\sigma))(\tau(g)^{\chi_{\cyc}(\tau)^{-1}}) = (\bar\alpha(\sigma)(g)^{\chi_{\cyc}(\tau)^{-1}})^{\chi_{\cyc}(\tau)} = \bar\alpha(\sigma)(g)$, so $c_\alpha(\tau\sigma\tau^{-1}) = c_\alpha(\sigma)$.
+
+\emph{Part~(2).} For $\sigma,\tau \in S_g$, $\sigma^{-1}(g) = g^{\chi_{\cyc}(\sigma)^{-1}}$, whence
+\[
+  \psi_g(\sigma\tau) \;=\; \bar\alpha(\sigma)(g)\,\sigma\bigl(\bar\alpha(\tau)(g^{\chi_{\cyc}(\sigma)^{-1}})\bigr) \;=\; \bar\alpha(\sigma)(g)\,\bar\alpha(\tau)(g) \;=\; \psi_g(\sigma)\psi_g(\tau),
+\]
+and Part~(1) gives $\psi_{\tau \star g}(\tau\sigma\tau^{-1}) = \psi_g(\sigma)$.
+
+\emph{Part~(3).} Swapping sums and partitioning $A_{\min}$ into $(\Gal(M/k),\star)$-orbits,
+\[
+  \lambda_\alpha(\bOne) \;=\; \frac{1}{|\cG_\alpha|} \sum_{g \in A_{\min}} \sum_{\sigma \in S_g} \psi_g(\sigma)
+  \;=\; \sum_{\mathcal{O} \in A_{\min}/(\Gal(M/k),\star)} \frac{1}{|S_{g_{\mathcal{O}}}|} \sum_{\sigma \in S_{g_{\mathcal{O}}}} \psi_{g_{\mathcal{O}}}(\sigma) \in \{0, 1, \dots, b(\bar\pi,A)\}
+\]
+by character orthogonality on $S_{g_{\mathcal{O}}}$.
+
+\emph{Part~(4).} By Part~(3), $\lambda_\alpha(\bOne) = b(\bar\pi,A)$ if and only if $\bar\alpha(\sigma)(g) = 1$ for every $g \in A_{\min}$ and every $\sigma \in G_k$ with $\sigma \star g = g$, defining a subgroup $\cA_{\max}(\bar\pi) \le H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$ on which $c_\alpha \equiv c_0$.
+\end{proof}
+
+\begin{lemma}[Zero-branch-cut factorization and uniform remainder bound]\label{lem:factorization}
+Set $\eta := \frac{1}{4a(a+1)}$ and $\sigma_1 := \max(\frac{1}{2a}, \frac{1}{a'}) + \eta \le \frac{1}{a} - \frac{3}{4a(a+1)}$. For every $\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$:
+\begin{enumerate}
+  \item The function
+  \[
+    L_\alpha^{\neq 1}(s) := \prod_{\bOne \neq \chi \in \Irr(\cG_\alpha)} L(as,\chi)^{\lambda_\alpha(\chi)} := \exp\!\left(\sum_{\chi \neq \bOne} \lambda_\alpha(\chi) \log L(as,\chi)\right)
+  \]
+  is single-valued and holomorphic on $\RePart(s) > \frac{1}{2a}$, and satisfies for every $\varepsilon > 0$ uniformly on $\RePart(s) \ge \sigma_1$:
+  \[
+    \bigl|L_\alpha^{\neq 1}(\sigma + it)\bigr| \;\ll_{k,G,\Sigma,\varepsilon}\; \bigl(D_{\widetilde{K}}\,(|t|+2)\bigr)^\varepsilon.
+  \]
+  Likewise, $\zeta_k(as)^{\lambda_\alpha(\bOne)}$ is single-valued meromorphic on $\RePart(s) > \frac{1}{2a}$ with at most a pole of integer order $\lambda_\alpha(\bOne)$ at $s = 1/a$, and satisfies $|\zeta_k(a(\sigma+it))^{\lambda_\alpha(\bOne)}| \ll_{k,G,\varepsilon} (|t|+2)^\varepsilon$ uniformly on $\RePart(s) \ge \sigma_1$ with $|a(\sigma+it) - 1| \ge \frac{a\eta}{2}$.
+  \item On $\RePart(s) > \frac{1}{a}$, define $H_{\bar\pi,\alpha}(s) := \Phi_{\bar\pi,A,\alpha}(s;\cU_\Sigma) / (\zeta_k(as)^{\lambda_\alpha(\bOne)} L_\alpha^{\neq 1}(s))$. Then $H_{\bar\pi,\alpha}(s)$ extends holomorphically to $\RePart(s) \ge \sigma_1$ and satisfies $|H_{\bar\pi,\alpha}(s)| \ll_{k,G,\Sigma,\varepsilon} D_{\widetilde{K}}^{\,\varepsilon}$ uniformly in $\bar\pi$, $\alpha$, and $\RePart(s) \ge \sigma_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(1)} follows immediately from Theorem~\ref{thm:artin-grh}(1)--(3) (with $\eta_1 = a\eta \in (0,\frac{1}{4})$, $D_0 = |G|e$, $\Lambda_0 = |G|^2 e$) and Corollary~\ref{cor:selmer-conductor}(3) ($q(\chi) \ll_{k,G,\Sigma} D_{\widetilde{K}}^{\,D_1}$), summing over at most $|\cG_\alpha| \le |G|e$ characters $\chi \neq \bOne$ and rescaling $\varepsilon \mapsto \varepsilon / (|G|e(D_1 + 1))$.
+
+\emph{Part~(2).} Factor $H_{\bar\pi,\alpha}(s) = \eta_{\pi_0}(\alpha) \cdot H_{\mathrm{bad}}(s) \cdot H_{\mathrm{small}}(s) \cdot H_{\mathrm{tame}}(s)$:
+\begin{itemize}
+  \item \emph{Bad places $v \in S_K$:} At $v \in \Sigma$, $|F_v(\alpha,s)| \le |H^1(k_v,A_{\bar\pi})| = O_{k,G,\Sigma}(1)$ on $\RePart(s) \ge 0$ (since $\Delta_v \ge 0$). At tame $v \in S_K^{\mathrm{fin}} \setminus \Sigma$ ($v \nmid |G|D_k$), local Euler--Poincar\'e characteristic and duality give $|H^1(k_v,A_{\bar\pi})| = |H^0(k_v,A_{\bar\pi})|\cdot|H^0(k_v,A_{\bar\pi}^*)| \le |A|^2$, so $|F_v(\alpha,s)| \le |A|^2$ on $\RePart(s) \ge 0$. Every denominator factor $L_v(as,\chi)^{-\lambda_\alpha(\chi)}$ has eigenvalues on the unit circle and $q_v^{-a\sigma_1} \le 2^{-1/2 - a\eta} < 2^{-1/2}$, hence is holomorphic and bounded by $C_1(G)$ on $\RePart(s) \ge \sigma_1$. Since $|S_K^{\mathrm{fin}}| \le |\Sigma| + O(\log(D_{\widetilde{K}}+3)/\log\log(D_{\widetilde{K}}+9))$, we get $|H_{\mathrm{bad}}(s)| \ll_{k,G,\Sigma} (|A|^2 C_1(G))^{|S_K^{\mathrm{fin}}|} \ll_{k,G,\Sigma,\varepsilon} D_{\widetilde{K}}^{\,\varepsilon}$.
+  \item \emph{Small tame places $v \notin S_K$ with $q_v \le Q_0(G) := (4|G|^2 e)^2$:} At most $d_0 Q_0(G) = O_{k,G}(1)$ places, contributing $O_{k,G}(1)$ holomorphically on $\RePart(s) \ge \sigma_1$.
+  \item \emph{Large tame places $v \notin S_K$ with $q_v > Q_0(G)$:} Here $q_v^{-a\sigma_1} < (4|G|^2 e)^{-1}$, so $F_v(\alpha,s)$ and $L_v(as,\chi)$ stay bounded away from $0$, and by $c_\alpha(\Frob_v) = \sum_\chi \lambda_\alpha(\chi)\chi(\Frob_v)$ the $q_v^{-as}$ terms cancel identically:
+  \[
+    \log F_v(\alpha,s) - \sum_\chi \lambda_\alpha(\chi) \log L_v(as,\chi) \;=\; O_G\bigl(q_v^{-2a\sigma_1} + q_v^{-a'\sigma_1}\bigr).
+  \]
+  Since $2a\sigma_1 \ge 1 + 2a\eta > 1$ and $a'\sigma_1 \ge 1 + a'\eta > 1$, the sum converges absolutely and uniformly on $\RePart(s) \ge \sigma_1$ to $O_{k,G}(1)$, giving $|H_{\mathrm{tame}}(s)| \ll_{k,G} 1$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Uniform-in-\texorpdfstring{$K$}{K} power-saving Perron engine and surjective lifts}\label{subsec:perron-main}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{./fig2_contour_shift.pdf}
+  \caption{The zero-branch-cut Mellin contour shift in the complex $s$-plane (Theorem~\ref{thm:perron}). Because Theorem~\ref{thm:artin-grh} guarantees no zeros of $L(as,\chi)$ in $\RePart(s) > \frac{1}{2a}$ and Lemma~\ref{lem:integrality} proves $\lambda_\alpha(\bOne) \in \ZZ_{\ge 0}$, the smoothed Mellin contour shifts cleanly from $\RePart(s) = 2$ to $\sigma_1 = \max(\frac{1}{2a},\frac{1}{a'}) + \eta$ across the sole pole at $s = \frac{1}{a}$, delivering the full logarithmic polynomial $Y^{1/a}P_{\bar\pi,A}(\log Y)$ with uniform power saving $\delta_0 \ge \frac{1}{4a(a+1)}$.}
+  \label{fig:contour}
+\end{figure}
+
+\begin{theorem}[Uniform-in-$K$ twisted Poitou--Tate and zero-branch-cut Perron engine]\label{thm:perron}
+Let $k$, $1 \to A \to G \xrightarrow{q} H \to 1$, faithful $G \subseteq S_n$, $\Sigma$, $\cU_\Sigma$, and $\bar\pi : G_k \twoheadrightarrow H$ (with Galois closure $\widetilde{K}/k$) be as in Section~\ref{subsec:perron-setup}. Set
+\[
+  \eta := \frac{1}{4a(a+1)}, \qquad
+  \sigma_1 := \max\!\left(\frac{1}{2a},\, \frac{1}{a'}\right) + \eta, \qquad
+  \delta_0 := \frac{1}{2}\!\left(\frac{1}{a} - \sigma_1\right) \;\ge\; \frac{1}{4a(a+1)} > 0.
+\]
+Note that $\delta_0$ depends solely on $(a,a')$ and is independent of $\widetilde{K}$, $k$, and $\Sigma$. Then for every $\varepsilon > 0$ and every $Y \ge 2$,
+\[
+  N_{\bar\pi,A}(Y;\cU_\Sigma) \;=\; Y^{1/a}\, P_{\bar\pi,A,\cU_\Sigma}(\log Y) + O_{k,G,\Sigma,\varepsilon}\!\left(D_{\widetilde{K}}^{\,3\varepsilon}\, Y^{1/a - \delta_0}\right),
+\]
+where:
+\begin{enumerate}
+  \item $P_{\bar\pi,A,\cU_\Sigma}(T) = \sum_{j=0}^{b(\bar\pi,A)-1} c_j(\bar\pi,A,\cU_\Sigma)\, T^j \in \RR[T]$ is determined by
+  \[
+    Y^{1/a} P_{\bar\pi,A,\cU_\Sigma}(\log Y) \;=\; \Res_{s=1/a}\!\left(\Phi_{\bar\pi,A}(s;\cU_\Sigma)\, \frac{Y^s}{s}\right),
+  \]
+  with $|c_j(\bar\pi,A,\cU_\Sigma)| \ll_{k,G,\Sigma,\varepsilon} D_{\widetilde{K}}^{\,3\varepsilon}$.
+  \item The leading coefficient $c_{\mathrm{lead}} := c_{b(\bar\pi,A)-1}(\bar\pi,A,\cU_\Sigma)$ equals
+  \[
+    c_{\mathrm{lead}} \;=\; \frac{\cC_{\bar\pi,A}\, a}{(b(\bar\pi,A)-1)!} \left(\frac{\Res_{w=1}\zeta_k(w)}{a}\right)^{b(\bar\pi,A)} \sum_{\alpha \in \cA_{\max}(\bar\pi)} L_\alpha^{\neq 1}(1/a)\, H_{\bar\pi,\alpha}(1/a).
+  \]
+  \item One has $c_{\mathrm{lead}} \ge 0$, and $c_{\mathrm{lead}} > 0$ if and only if $\Lift(G_k,\bar\pi;\cU_\Sigma) \neq \emptyset$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $\Lift(G_k,\bar\pi;\cU_\Sigma) = \emptyset$, all terms vanish identically. Assume $\Lift(G_k,\bar\pi;\cU_\Sigma) \neq \emptyset$ (so $[c_{\bar\pi}] = 0$).
+
+\emph{Step 1 (Uniform meromorphic bound).} Combining Lemma~\ref{lem:poitou-tate}(2) ($\cC_{\bar\pi,A} \le |A|$), Corollary~\ref{cor:selmer-conductor}(1) ($|H^1_{\cL^\perp}(k,A_{\bar\pi}^*)| \ll D_{\widetilde{K}}^{\,\varepsilon}$), Lemma~\ref{lem:integrality}(3), and Lemma~\ref{lem:factorization}(1)--(2), $\Phi_{\bar\pi,A}(s;\cU_\Sigma)$ extends meromorphically to $\RePart(s) \ge \sigma_1$ with no branch points, at most a pole of order $b(\bar\pi,A)$ at $s = 1/a$, and
+\[
+  \bigl|\Phi_{\bar\pi,A}(\sigma + it;\cU_\Sigma)\bigr| \;\ll_{k,G,\Sigma,\varepsilon}\; D_{\widetilde{K}}^{\,3\varepsilon}\, (|t|+2)^{2\varepsilon} \qquad \left(\sigma \ge \sigma_1,\; |s - 1/a| \ge \frac{\eta}{2}\right).
+\]
+Cauchy's integral formula on $|s - 1/a| = \frac{\eta}{2}$ bounds all Laurent coefficients by $O_{k,G,\Sigma,\varepsilon}(D_{\widetilde{K}}^{\,3\varepsilon})$.
+
+\emph{Step 2 (Smooth Mellin sandwich and contour shift).} Because the Dirichlet coefficients $a_m$ of $\Phi_{\bar\pi,A}(s;\cU_\Sigma) = \sum_{m \ge 1} a_m m^{-s}$ are non-negative integers, fix $\Delta \in (0,\frac{1}{4}]$ and smooth functions $\psi_{-,\Delta}, \psi_{+,\Delta} \in C^\infty([0,\infty))$ satisfying $0 \le \psi_{-,\Delta} \le \bOne_{[0,1]} \le \psi_{+,\Delta} \le 1$, $\psi_{-,\Delta} \equiv 1$ on $[0,1-\Delta]$ supported in $[0,1]$, $\psi_{+,\Delta} \equiv 1$ on $[0,1]$ supported in $[0,1+\Delta]$, and $|\psi_{\pm,\Delta}^{(j)}| \ll_j \Delta^{-j}$. Setting $S_\pm(Y) := \sum_{m \ge 1} a_m \psi_{\pm,\Delta}(m/Y)$ gives $S_-(Y) \le N_{\bar\pi,A}(Y;\cU_\Sigma) \le S_+(Y)$. Integrating by parts $1$ and $3$ times yields $|\widetilde{\psi}_{\pm,\Delta}(\sigma + it)| \ll_a (|t|+1)^{-1}(1 + \Delta|t|)^{-2}$ uniformly on $\sigma \in [\sigma_1, 2]$, and $\frac{d^j}{ds^j}|_{s=1/a}(\widetilde{\psi}_{\pm,\Delta}(s) - \frac{1}{s}) = O_{a,j}(\Delta)$. Shifting the contour in $S_\pm(Y) = \frac{1}{2\pi i}\int_{(2)} \Phi_{\bar\pi,A}(s;\cU_\Sigma) Y^s \widetilde{\psi}_{\pm,\Delta}(s)\,ds$ to $\RePart(s) = \sigma_1$ (Figure~\ref{fig:contour}) yields
+\[
+  S_\pm(Y) \;=\; Y^{1/a} P_{\bar\pi,A,\cU_\Sigma}(\log Y) + O_{k,G,\Sigma,\varepsilon}\!\left(\Delta\, D_{\widetilde{K}}^{\,3\varepsilon} Y^{1/a}(\log Y)^{b(\bar\pi,A)-1} + D_{\widetilde{K}}^{\,3\varepsilon} Y^{\sigma_1} \Delta^{-3\varepsilon}\right).
+\]
+Choosing $\Delta := \frac{1}{4} Y^{-\frac{2}{3}(\frac{1}{a} - \sigma_1)} \in (0,\frac{1}{4}]$ (with $\varepsilon \le \frac{1}{12}$ without loss of generality) makes both error terms $O_{k,G,\Sigma,\varepsilon}(D_{\widetilde{K}}^{\,3\varepsilon} Y^{1/a - \delta_0})$.
+
+\emph{Step 3 (Exact leading coefficient and strict positivity).} Only $\alpha \in \cA_{\max}(\bar\pi)$ has a pole of order $b(\bar\pi,A)$ at $s = 1/a$, yielding~(2). To prove $c_{\mathrm{lead}} > 0$ when $\Lift(G_k,\bar\pi;\cU_\Sigma) \neq \emptyset$, pick any $\pi_* \in \Lift(G_k,\bar\pi;\cU_\Sigma)$ (ramified outside $S_K$ at a finite set $T_*$ with tame inertia $g_v^*$), and let $\cF_* \subseteq \Lift(G_k,\bar\pi;\cU_\Sigma)$ be the subfamily agreeing with $\pi_*$ (up to $A$-conjugation) at $S_K$, having tame inertia $g_v = g_v^*$ at $T_*$, and $g_v \in \{1\} \cup A_{\min}$ outside $S_K \cup T_*$. By Lemma~\ref{lem:poitou-tate}(2) and global Tate reciprocity applied to $[\pi_* \cdot \pi_0^{-1}] \in H^1(G_k,A_{\bar\pi})$, the local phase product at $S_K \cup T_0 \cup T_*$ equals $1$ for every $\alpha \in H^1_{\cL^\perp}(k,A_{\bar\pi}^*)$, while by Lemma~\ref{lem:integrality}(4) every $\alpha \in \cA_{\max}(\bar\pi)$ has $c_\alpha(\Frob_v) = c_0(\Frob_v)$ for all $v \notin S_K \cup T_*$. Hence every $\alpha \in \cA_{\max}(\bar\pi)$ contributes the identical real Dirichlet series
+\[
+  \Phi_*^{(0)}(s) := \left(\prod_{v \in S_K^{\mathrm{fin}}} q_v^{-\Delta_v(\pi_*) s} \prod_{v \in T_*} q_v^{-\ind_G(g_v^*) s}\right) \prod_{v \notin S_K \cup T_*} \bigl(1 + c_0(\Frob_v) q_v^{-as}\bigr),
+\]
+whose leading Laurent coefficient $\lim_{s \to 1/a} (s - 1/a)^{b(\bar\pi,A)}\Phi_*^{(0)}(s)$ is strictly positive: $L_0^{\neq 1}(1/a) = \exp(\sum_{\chi \neq \bOne} \lambda_0(\chi) \log L(1,\chi)) > 0$ (since $L(1,\chi) \neq 0$ by Theorem~\ref{thm:artin-grh}(1) and $\lambda_0(\bar\chi) = \overline{\lambda_0(\chi)}$ as $c_0$ is real-valued), the finite bad-prime ratio $\prod_{v \in S_K^{\mathrm{fin}}\cup T_*} \prod_\chi L_v(1,\chi)^{-\lambda_0(\chi)}$ is strictly positive real (as $q_v^{-1} \le \frac{1}{2} < 1$), and every remaining tame Euler factor is strictly positive real with convergent product $\prod_{q_v > Q_0}(1 + O_G(q_v^{-2})) > 0$. Since $\cC_{\bar\pi,A}|\cA_{\max}(\bar\pi)| > 0$, we obtain $c_{\mathrm{lead}} \ge c_* > 0$.
+\end{proof}
+
+\begin{corollary}[Surjective lifts via subgroup M\"obius inversion and Jordan's lemma]\label{cor:surjective}
+Let
+\[
+  \Sur_{\bar\pi}(G_k,G;\cU_\Sigma) := \bigl\{\pi \in \Lift(G_k,\bar\pi;\cU_\Sigma) : \pi(G_k) = G\bigr\},
+\]
+and let $N_{\bar\pi,G}^{\mathrm{sur}}(Y;\cU_\Sigma)$ count lifts $\pi \in \Sur_{\bar\pi}(G_k,G;\cU_\Sigma)$ with $N_{k/\QQ}(\fd_G(\pi)) \le Y \cdot D_{\mathrm{base}}(\bar\pi)$. With the exact same $\delta_0 \ge \frac{1}{4a(a+1)} > 0$ as in Theorem~\ref{thm:perron}, for every $\varepsilon > 0$ and $Y \ge 2$,
+\[
+  N_{\bar\pi,G}^{\mathrm{sur}}(Y;\cU_\Sigma) \;=\; Y^{1/a}\, P_{\bar\pi,G,\cU_\Sigma}^{\mathrm{sur}}(\log Y) + O_{k,G,\Sigma,\varepsilon}\!\left(D_{\widetilde{K}}^{\,3\varepsilon}\, Y^{1/a - \delta_0}\right),
+\]
+where $\deg P_{\bar\pi,G,\cU_\Sigma}^{\mathrm{sur}} \le b(\bar\pi,A) - 1$, all coefficients are $O_{k,G,\Sigma,\varepsilon}(D_{\widetilde{K}}^{\,3\varepsilon})$, and the coefficient of $(\log Y)^{b(\bar\pi,A)-1}$ satisfies $c_{\mathrm{lead}}^{\mathrm{sur}}(\bar\pi,G,\cU_\Sigma) > 0 \iff \Sur_{\bar\pi}(G_k,G;\cU_\Sigma) \neq \emptyset$. Moreover, if $\langle A_{\min} \rangle = A$, then $c_{\mathrm{lead}}^{\mathrm{sur}}(\bar\pi,G,\cU_\Sigma) = c_{\mathrm{lead}}(\bar\pi,A,\cU_\Sigma)$ identically.
+\end{corollary}
+
+\begin{proof}
+Apply M\"obius inversion on the finite poset $\cL(G,H) := \{G' \le G : q(G') = H\}$:
+\[
+  N_{\bar\pi,G}^{\mathrm{sur}}(Y;\cU_\Sigma) \;=\; \sum_{G' \in \cL(G,H)} \mu_{\cL}(G',G)\, N_{\bar\pi,G'}(Y;\cU_\Sigma \cap \Lift_\Sigma(G')).
+\]
+Because Theorem~\ref{thm:perron} requires only faithfulness (not transitivity) of $G' \subseteq S_n$ and $\Delta_v \ge 0$ at $v \in S_K^{\mathrm{fin}}$, we retain the exact same $D_{\mathrm{base}}(\bar\pi)$ for every $G' \in \cL(G,H)$. Putting $A' := G' \cap A$: if $A' = \{1\}$, $N_{\bar\pi,G'} \le 1$; if $a_G(A') \ge a'$, Theorem~\ref{thm:perron} gives $O(D_{\widetilde{K}}^{\,3\varepsilon} Y^{1/a'}(\log Y)^{|A|}) = O(D_{\widetilde{K}}^{\,3\varepsilon} Y^{1/a - \delta_0})$; if $a_G(A') = a$, Theorem~\ref{thm:perron} applies with $\delta_0(G') \ge \delta_0$. When $\langle A_{\min} \rangle = A$, every proper $G' < G$ omits at least one $(\Gal(M/k),\star)$-orbit in $A_{\min}$, so $b(\bar\pi,A') \le b(\bar\pi,A) - 1$ and $c_{\mathrm{lead}}^{\mathrm{sur}} = c_{\mathrm{lead}}$.
+
+For general $A$, given $\pi_* \in \Sur_{\bar\pi}(G_k,G;\cU_\Sigma)$, Chebotarev picks for each conjugacy class $C$ of $G$ a prime $v_C \notin S_K \cup \Ram(\pi_*)$ with $\pi_*(\Frob_{v_C}) \in C$. Enlarging $\Sigma$ to $\Sigma' := \Sigma \cup \{v_C\}$ and requiring lifts at $v_C$ to be unramified with Frobenius $A$-conjugate to $\pi_*(\Frob_{v_C})$ forces $\im(\pi)$ to meet every conjugacy class of $G$, hence $\im(\pi) = G$ by Jordan's lemma, while leaving $D_{\mathrm{base}}(\bar\pi)$ unchanged. Theorem~\ref{thm:perron}(3) on $(\Sigma',\cU_{\Sigma'})$ then yields $c_{\mathrm{lead}}^{\mathrm{sur}} \ge c' > 0$.
+\end{proof}
+
+\begin{remark}[Admissible local weights]\label{rem:admissible-weights}
+The proofs of Lemma~\ref{lem:poitou-tate}, Corollary~\ref{cor:selmer-conductor}, Lemmas~\ref{lem:integrality}--\ref{lem:factorization}, Theorem~\ref{thm:perron}, and Corollary~\ref{cor:surjective} use only $w(g) \in \ZZ_{\ge 1}$ for $g \in A \setminus \{1\}$ ($w(1) = 0$) and $\star$-invariance of $w$. Hence Theorem~\ref{thm:perron} and Corollary~\ref{cor:surjective} hold verbatim for any admissible local counting invariant $I(\pi) = \prod_v q_v^{w_v(\pi_v)}$ with $a_w := \min_{g \neq 1} w(g)$ and $\delta_{0,w} := \frac{1}{2}(\frac{1}{a_w} - \max(\frac{1}{2a_w},\frac{1}{a'_w}) - \frac{1}{4a_w(a_w+1)})$. For the radical discriminant ($w_{\mathrm{rad}}(g) = 1$ for $g \neq 1$), $a_{\mathrm{rad}} = 1$, $a'_{\mathrm{rad}} = \infty$, $\sigma_{1,\mathrm{rad}} = \frac{5}{8}$, and $\delta_{0,\mathrm{rad}} = \frac{3}{16}$ (sharpened to square-root saving $\frac{1}{2} - \varepsilon$ in Theorem~\ref{thm:radical}(2)).
+\end{remark}
+
+\section{Universal Concentrated Abelian-by-\texorpdfstring{$H$}{H} Towers}\label{sec:concentrated}
+
+We now prove Theorem~\ref{thm:universal-concentrated} and Corollaries~\ref{cor:wreath}--\ref{cor:nonsplit}. Assume $H = G/A \neq 1$ (the case $H = 1$ reduces immediately to Corollary~\ref{cor:surjective}).
+
+\subsection{Block-action comparison, universal base counts, and split-prime surjectivity}\label{subsec:concentrated-lemmas}
+
+When $G \subseteq S_n$ is transitive on $\Omega = \{1,\dots,n\}$ with point stabilizer $G_1$, the $A$-orbits form a $G$-invariant block system $\cB := A \backslash \Omega$ of $r := n/m_A$ blocks of uniform size $m_A := [A : A \cap G_1] \ge 2$.
+
+\begin{lemma}[Block-action index comparison]\label{lem:block-index}
+Suppose $G \subseteq S_n$ is transitive and $H = G/A$ acts faithfully on $\cB = A \backslash \Omega$ with minimal index $a_H := \min_{1 \neq h \in H} \ind_{\cB}(h)$. Then for every $g \in G \setminus A$, $\ind_G(g) \ge m_A \cdot \ind_{\cB}(q(g)) \ge m_A \cdot a_H$. In particular, $a_G(A) < m_A \cdot a_H$ implies that $G$ is concentrated in $A$.
+\end{lemma}
+
+\begin{proof}
+Let $h = q(g) \neq 1$ have $t$ cycles of lengths $\ell_1,\dots,\ell_t$ on $\cB$ ($\sum \ell_j = r$, $\ind_{\cB}(h) = r - t \ge a_H$). On the $\ell_j m_A$ points above the $j$-th cycle, every $\langle g \rangle$-orbit meets each block equally and has size a multiple of $\ell_j$, giving at most $m_A$ orbits. Summing over $j$ gives $|\Omega/\langle g \rangle| \le t m_A$, whence $\ind_G(g) = r m_A - |\Omega/\langle g \rangle| \ge m_A(r - t) = m_A \ind_{\cB}(h) \ge m_A a_H$.
+\end{proof}
+
+\begin{lemma}[Exact discriminant factorization and universal base-field bounds]\label{lem:base-bounds}
+Let $\bar\pi : G_k \twoheadrightarrow H$ have Galois closure $\widetilde{K} = \overline{k}^{\ker \bar\pi}$ and unified base discriminant $D := D_{\mathrm{base}}(\bar\pi)$ as in~\eqref{eq:Dbase}.
+\begin{enumerate}
+  \item \emph{(Exact integral factorization.)} For every lift $\pi \in \Lift(G_k,\bar\pi)$, $N_{k/\QQ}(\fd_G(\pi)) = D \cdot \widetilde{D}_{\bar\pi}(\pi)$ with $\widetilde{D}_{\bar\pi}(\pi) \in \ZZ_{\ge 1}$ having local valuation $v(\fd_G(\pi)) \ge 0$ at $v \mid |G|$, $\ind_G(g_v) - w(h_v) \ge 0$ at tame $v \mid \fd_{\widetilde{K}/k}$, and $\ind_G(g_v) \in \{0\} \cup \ZZ_{\ge a}$ at tame $v \nmid |G|\fd_{\widetilde{K}/k}$.
+  \item \emph{(Polynomial absolute-discriminant control.)} There exists $C_0 = C_0(G,k) \ge 1$ such that $|D_{\widetilde{K}/\QQ}| \le C_0 \cdot D^{\kappa_H}$ where $\kappa_H := (|H|-1)/a_{\mathrm{out}}$, and for every $B \ge 1$ and $\varepsilon > 0$, $B^{\omega_k(\fd_{\widetilde{K}/k})} \ll_{G,k,B,\varepsilon} D^\varepsilon$.
+  \item \emph{(Universal base-field count.)} For every $\varepsilon > 0$ and $T \ge 1$,
+  \[
+    \#\bigl\{\bar\pi : G_k \twoheadrightarrow H \mid D_{\mathrm{base}}(\bar\pi) \le T\bigr\} \;\ll_{G,k,\varepsilon}\; T^{\frac{1}{a_{\mathrm{out}}} + \varepsilon}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Immediate from $v(\fd_G(\pi)) = \ind_G(g_v) \ge w(h_v)$ at tame $v \nmid |G|$ and $v(D) = 0$ at $v \mid |G|$.
+
+(2) By the tower law $|D_{\widetilde{K}/\QQ}| = |D_k|^{|H|} N_{k/\QQ}(\fd_{\widetilde{K}/k})$, at tame $v \mid \fd_{\widetilde{K}/k}$ we have $v(\fd_{\widetilde{K}/k}) = |H|(1 - 1/e_v) \le |H| - 1 \le \kappa_H w(h_v)$, while at wild $v \mid |G|$ Hensel's bound (Lemma~\ref{lem:conductor-selmer}(2)) gives $v(\fd_{\widetilde{K}/k}) \le |H|(1 + d_0 \log_2|H|) = O_{G,k}(1)$. Since every tame ramified $v$ has $q_v \mid D$, $\omega_k(\fd_{\widetilde{K}/k}) \ll_{G,k} \frac{\log(D+2)}{\log\log(D+10)}$, giving $B^{\omega_k(\fd_{\widetilde{K}/k})} \ll D^\varepsilon$.
+
+(3) Set $r_0(\bar\pi) := \rad(\prod_{v \nmid |G|,\, v \mid \fd_{\widetilde{K}/k}} q_v) \le D^{1/a_{\mathrm{out}}} \le T^{1/a_{\mathrm{out}}}$. Every rational prime dividing $D_{\widetilde{K}/\QQ}$ divides $M_0 r_0(\bar\pi)$ where $M_0 := \rad(|G|\cdot |D_k|)$. By Lemma~\ref{lem:base-transfer}(4) (Theorem~A1(a)) at degree $|H| d_0$, each fixed $r_0$ yields $\ll_{G,k,\varepsilon} r_0^\varepsilon$ Galois $H$-fields $\widetilde{K}/k$, each supporting at most $|H|!$ surjections $\bar\pi$. Summing over $1 \le r_0 \le T^{1/a_{\mathrm{out}}}$ yields $O_{G,k,\varepsilon}(T^{1/a_{\mathrm{out}} + \varepsilon})$.
+\end{proof}
+
+\begin{lemma}[Split-prime localization surjectivity]\label{lem:split-prime}
+Let $A$ be a finite $G_k$-module of exponent $e$, let $\widetilde{K}/k$ be a finite Galois extension over which $G_{\widetilde{K}}$ acts trivially on $A$, and let $S_1$ be any finite set of finite places of $k$ splitting completely in $M := \widetilde{K}(\zeta_e)$ over $k$. Then $\loc_{S_1} : H^1(G_k,A) \to \prod_{v \in S_1} H^1(k_v,A)$ is surjective.
+\end{lemma}
+
+\begin{proof}
+Let $S_0$ consist of all archimedean places of $k$, all primes dividing $e$, and all primes ramified in $\widetilde{K}/k$. For every finite $T \supseteq S_1 \cup S_0$, Poitou--Tate global duality for $G_{k,T}$ and Pontryagin duality identify the annihilator of $\im(H^1(G_{k,T},A) \to \prod_{v \in S_1} H^1(k_v,A))$ with the image in $\prod_{v \in S_1} H^1(k_v,A^*)$ of
+\[
+  \cK_{S_1,T} := \ker\!\left(H^1(G_{k,T}, A^*) \longrightarrow \prod_{v \in T \setminus S_1} H^1(k_v, A^*)\right).
+\]
+For $T' \supseteq T \supseteq S_1 \cup S_0$, every $\alpha \in \cK_{S_1,T'}$ vanishes locally at $v \in T' \setminus T$, so $\cK_{S_1,T'} \subseteq \cK_{S_1,T} \subseteq H^1(G_{k,S_1 \cup S_0}, A^*)$. By finiteness of $H^1(G_{k,S_1 \cup S_0}, A^*)$, the chain stabilizes at some finite $T_0$ to $\cK_{S_1} := \ker(H^1(G_k,A^*) \to \prod_{v \notin S_1} H^1(k_v,A^*))$. For any $\alpha \in \cK_{S_1}$, $G_M$ acts trivially on $A^*$, so $\alpha|_{G_M} \in \Hom(G_M,A^*)$ vanishes on $D_w$ for all $w \nmid S_1$ and hence $\alpha|_{G_M} = 0$ by Chebotarev. Thus $\alpha \in \Inf(H^1(\Gal(M/k),A^*))$. Because every $v \in S_1$ splits completely in $M/k$, $G_{k_v} \subseteq G_M$, whence $\alpha|_{G_{k_v}} = 0$ for all $v \in S_1$. The annihilator is $\{0\}$, proving surjectivity.
+\end{proof}
+
+\begin{proposition}[Uniform fiber asymptotic and self-contained Rankin tail bound]\label{prop:fiber-rankin}
+Let $G \subseteq S_n$ be concentrated in $A \trianglelefteq G$ ($a < a_{\mathrm{out}}$), and let $\cU_\Sigma$ be finite $\Aut(G,\Omega)$-invariant local conditions at $\Sigma$. Let $\delta_0 \ge \frac{1}{4a(a+1)} > 0$ be as in Theorem~\ref{thm:perron}, and set $C_1 := \max(3\kappa_H, 1)$ (Lemma~\ref{lem:base-bounds}(2)). Write $N_{\bar\pi}(k,G;\cU_\Sigma;X)$ for the fiber count of surjective lifts $\pi \in \Sur_{\bar\pi}(G_k,G;\cU_\Sigma)$ with $N_{k/\QQ}(\fd_G(\pi)) \le X$. For every $\bar\pi : G_k \twoheadrightarrow H$ with $D := D_{\mathrm{base}}(\bar\pi)$ and every $\varepsilon > 0$:
+\begin{enumerate}
+  \item \emph{(Main-range fiber asymptotic.)} For all $X \ge 2D$,
+  \[
+    N_{\bar\pi}(k,G;\cU_\Sigma;X) \;=\; \left(\frac{X}{D}\right)^{1/a} Q_{\bar\pi,G;\cU_\Sigma}\!\left(\log\frac{X}{D}\right) + O_{G,k,\cU_\Sigma,\varepsilon}\!\left(D^{C_1\varepsilon}\left(\frac{X}{D}\right)^{1/a - \delta_0}\right),
+  \]
+  where $Q_{\bar\pi,G;\cU_\Sigma}(u) = \sum_{j=0}^{b_{\bar\pi}-1} c_{\bar\pi,j} u^j$ vanishes identically if $\bar\pi \notin \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$, has exact degree $b_{\bar\pi} - 1$ ($b_{\bar\pi} := b(\Gamma(\bar\pi))$) with strictly positive leading coefficient $c_{\bar\pi,G;\cU_\Sigma} := c_{\bar\pi, b_{\bar\pi}-1} > 0$ if $\bar\pi \in \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$, and satisfies $|c_{\bar\pi,j}| \ll_{G,k,\cU_\Sigma,\varepsilon} D^{C_1\varepsilon}$ for all $j$.
+  \item \emph{(Uniform tail upper bound.)} For all $X \ge D$, $N_{\bar\pi}(k,G;\cU_\Sigma;X) \ll_{G,k,\varepsilon} X^{\frac{1}{a} + \varepsilon} D^{-\frac{1}{a}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Enlarging $\Sigma$ to include all $v \mid |G|D_k\infty$ (finitely many choices of local conditions), Corollary~\ref{cor:surjective} applied at $Y = X/D \ge 2$, together with Lemma~\ref{lem:base-bounds}(1)--(2) ($D_{\widetilde{K}}^{\,3\varepsilon} \ll D^{3\kappa_H\varepsilon} \le D^{C_1\varepsilon}$), yields the asymptotic, coefficient bound, and exact positivity criterion $c_{\bar\pi,b_{\bar\pi}-1} > 0 \iff \bar\pi \in \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$.
+
+(2) If $\bar\pi$ has no global lift, $N_{\bar\pi} = 0$. Otherwise fix any global lift $\pi_0 : G_k \to G$, so $\pi \mapsto \psi := \pi \cdot \pi_0^{-1} \in Z^1(G_k,A_{\bar\pi})$ bijects lifts with $Z^1(G_k,A_{\bar\pi})$ (at most $|A|$ cocycles per cohomology class). Map $[\psi] \in H^1(G_k,A_{\bar\pi})$ to the lift inertia tuple $(\pi|_{I_v})_{v \nmid \infty}$ modulo $A$-conjugation, whose kernel is $H^1_{\mathrm{unr}}(G_k,A_{\bar\pi}) := \ker(H^1(G_k,A_{\bar\pi}) \to \bigoplus_{v \nmid \infty} H^1(I_v,A_{\bar\pi}))$:
+\begin{itemize}
+  \item \emph{Unramified kernel:} Inflation--restriction to $\widetilde{K} = \overline{k}^{\ker\bar\pi}$ gives an exact sequence
+  \[
+    0 \longrightarrow H^1(H,A) \cap \infl^{-1}\!\bigl(H^1_{\mathrm{unr}}(G_k,A_{\bar\pi})\bigr) \xrightarrow{\;\infl\;} H^1_{\mathrm{unr}}(G_k,A_{\bar\pi}) \xrightarrow{\;\res\;} \Hom\bigl(\Cl^+(\widetilde{K}), A\bigr),
+  \]
+  where $|H^1(H,A)| \le |A|^{|H|} = O_G(1)$ and $\Cl^+(\widetilde{K})$ is the narrow class group of $\widetilde{K}$. Since $|\Cl^+(\widetilde{K})/\Cl(\widetilde{K})| \le 2^{r_1(\widetilde{K})} \le 2^{[\widetilde{K}:\QQ]}$, we have $|\Hom(\Cl^+(\widetilde{K}),A)| \le 2^{[\widetilde{K}:\QQ]\rk(A)} |\Cl(\widetilde{K})[e]|^{\rk(A)}$. By Lemma~\ref{lem:base-transfer}(5) and Lemma~\ref{lem:base-bounds}(2), $|H^1_{\mathrm{unr}}(G_k,A_{\bar\pi})| \ll_{G,k,\varepsilon} D^{\varepsilon/2}$.
+  \item \emph{Ramification tuples via Rankin's trick:} Writing $v_{\mathrm{rel}}(\tau_v) \ge 0$ for the local valuation of $\widetilde{D}_{\bar\pi}(\pi)$ at $v$ (given by Lemma~\ref{lem:base-bounds}(1): $v(\fd_G(\pi))$ at $v \mid |G|$, $\ind_G(g_v) - w(h_v)$ at tame $v \mid \fd_{\widetilde{K}/k}$, and $\ind_G(g_v)$ at tame $v \nmid |G|\fd_{\widetilde{K}/k}$), at $\sigma := \frac{1}{a} + \varepsilon$ (indexing directly by lift inertia classes $(\pi|_{I_v})_{v \nmid \infty}$ so primes where $\pi_0$ ramifies outside $\widetilde{K}$ do not perturb $v_{\mathrm{rel}}$) we obtain:
+  \[
+    \#\Bigl\{(\pi|_{I_v})_{v \nmid \infty} : \widetilde{D}_{\bar\pi}(\pi) \le \frac{X}{D}\Bigr\} \;\le\; \left(\frac{X}{D}\right)^{\frac{1}{a}+\varepsilon} \prod_{v \nmid \infty} \Biggl(\sum_{\tau_v} q_v^{-v_{\mathrm{rel}}(\tau_v)(\frac{1}{a}+\varepsilon)}\Biggr).
+  \]
+  Wild primes $v \mid |G|$ contribute $O_{G,k}(1)$ (each factoring through $H^1(k_v,A_{\bar\pi})$ with $v_{\mathrm{rel}} \ge 0$); tame primes $v \mid \fd_{\widetilde{K}/k}$ ($v \nmid |G|$) have at most $|A|$ cyclic tame inertia lifts with $v_{\mathrm{rel}} \ge 0$, contributing $\le |A|^{\omega_k(\fd_{\widetilde{K}/k})} \ll_{G,k,\varepsilon} D^{\varepsilon/2}$ by Lemma~\ref{lem:base-bounds}(2); and tame unramified primes $v \nmid |G|\fd_{\widetilde{K}/k}$ contribute $\le \prod_v (1 + (|A|-1)q_v^{-1 - a\varepsilon}) \le \zeta_k(1 + a\varepsilon)^{|A|-1} = O_{G,k,\varepsilon}(1)$. Multiplying gives $N_{\bar\pi}(k,G;\cU_\Sigma;X) \ll_{G,k,\varepsilon} X^{\frac{1}{a}+\varepsilon} D^{-\frac{1}{a}}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:universal-concentrated} and Corollaries~\ref{cor:wreath}--\ref{cor:nonsplit}}\label{subsec:proof-concentrated}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal-concentrated}]
+Let $\Delta := \frac{1}{a} - \frac{1}{a_{\mathrm{out}}} > 0$, and let $\delta_0 \in (0,\frac{1}{2a})$ and $C_1 \ge 1$ be as in Proposition~\ref{prop:fiber-rankin}. Fix
+\[
+  \eta := \frac{\delta_0}{3(\delta_0 + 1)} \in \left(0, \frac{1}{3}\right), \qquad
+  \varepsilon := \min\!\left(\frac{\delta_0}{4(C_1 + 2)},\; \frac{\eta\Delta}{4(C_1 + 2)}\right) > 0, \qquad
+  Y := X^\eta.
+\]
+(Absorb $2 \le X < 8$ into $O(1)$; for $X \ge 8$, every $D \le Y = X^\eta$ satisfies $X/D \ge X^{2/3} \ge 4 > 2$.) For any nonempty subset $\cS \subseteq \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$ (taking $\cS = \cF_k^{\mathrm{adm}}(H;\cU_\Sigma)$ for Part~(1), or $\cS = \{\bar\pi \in \cF_k^{\mathrm{adm}}(H;\cU_\Sigma) : b(\Gamma(\bar\pi)) = b_{\mathrm{gen}}(k,G)\}$ for Part~(2)), set $b_{\cS} := \max_{\bar\pi \in \cS} b(\Gamma(\bar\pi))$ and split $\sum_{\bar\pi \in \cS} N_{\bar\pi} = \Sigma_{\le Y} + \Sigma_{> Y}$ at $D_{\mathrm{base}}(\bar\pi) = Y$:
+\begin{itemize}
+  \item \emph{Tail range $\Sigma_{>Y}$:} By Proposition~\ref{prop:fiber-rankin}(2) and dyadic summation via Lemma~\ref{lem:base-bounds}(3),
+  \[
+    \Sigma_{>Y} \;\ll_{G,k,\varepsilon}\; X^{\frac{1}{a}+\varepsilon} \sum_{j \ge 0} (2^j Y)^{-(\Delta - \varepsilon)} \;\ll\; X^{\frac{1}{a} - \eta\Delta + (1+\eta)\varepsilon} \;\le\; X^{\frac{1}{a} - \frac{2\eta\Delta}{3}},
+  \]
+  since $\varepsilon < \Delta/2$ and $(1+\eta)\varepsilon < \frac{4}{3}\cdot\frac{\eta\Delta}{4} = \frac{\eta\Delta}{3}$.
+  \item \emph{Main-range error sum:} Applying Proposition~\ref{prop:fiber-rankin}(1) to each $\bar\pi \in \cS$ with $D \le Y$ splits $\Sigma_{\le Y} = M_{\le Y} + E_{\le Y}$, where by dyadic summation and Lemma~\ref{lem:base-bounds}(3),
+  \[
+    |E_{\le Y}| \;\ll_{G,k,\cU_\Sigma,\varepsilon}\; X^{\frac{1}{a}-\delta_0} \sum_{D \le Y} D^{C_1\varepsilon - \frac{1}{a} + \delta_0} \;\ll\; X^{\frac{1}{a}-\delta_0} Y^{\max(0,\,\delta_0 + (C_1+1)\varepsilon - \Delta) + \varepsilon} \;\le\; X^{\frac{1}{a}-\delta_0} Y^{\delta_0 + (C_1+2)\varepsilon}.
+  \]
+  Since $\delta_0 + (C_1+2)\varepsilon \le \frac{5}{4}\delta_0$ and $\eta < \frac{1}{3}$, we obtain $\eta(\delta_0 + (C_1+2)\varepsilon) < \frac{5}{12}\delta_0 < \frac{\delta_0}{2}$, giving $|E_{\le Y}| \ll X^{\frac{1}{a} - \frac{\delta_0}{2}}$.
+  \item \emph{Main-term convergence and truncation tail:} Expanding $(\log X - \log D)^j$ in $M_{\le Y}$ gives
+  \[
+    M_{\le Y} \;=\; X^{1/a} \sum_{m=0}^{b_{\cS}-1} (\log X)^m \sum_{\substack{\bar\pi \in \cS \\ D_{\mathrm{base}}(\bar\pi) \le Y}} D_{\mathrm{base}}(\bar\pi)^{-1/a} \sum_{j=m}^{b_{\cS}-1} \binom{j}{m}(-1)^{j-m}(\log D_{\mathrm{base}}(\bar\pi))^{j-m} c_{\bar\pi,j}.
+  \]
+  Since $|c_{\bar\pi,j}| \ll D^{C_1\varepsilon}$ and $(\log D)^{b_{\cS}} \ll_\varepsilon D^\varepsilon$, Lemma~\ref{lem:base-bounds}(3) bounds the tail over $D > T$ by $\sum_{D > T} D^{-1/a + (C_1+1)\varepsilon} \ll T^{-(\Delta - (C_1+2)\varepsilon)} \le T^{-3\Delta/4}$. Hence every coefficient series converges absolutely with truncation tail $O(X^{1/a}(\log X)^{b_{\cS}-1} Y^{-3\Delta/4}) = O(X^{\frac{1}{a} - \frac{2\eta\Delta}{3}})$, and the top coefficient
+  \[
+    c_{\cS} \;=\; \frac{1}{|\Aut(G,\Omega)|} \sum_{\substack{\bar\pi \in \cS \\ b(\Gamma(\bar\pi)) = b_{\cS}}} \frac{c_{\bar\pi,b_{\cS}-1}}{D_{\mathrm{base}}(\bar\pi)^{1/a}}
+  \]
+  is a nonempty sum of strictly positive numbers (Proposition~\ref{prop:fiber-rankin}(1)), hence strictly positive.
+\end{itemize}
+Dividing by $|\Aut(G,\Omega)|$ and setting $\delta := \min(\frac{\delta_0}{2}, \frac{2\eta\Delta}{3}) > 0$ completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:wreath}, \ref{cor:trace-zero}, and~\ref{cor:nonsplit}]
+\emph{Corollary~\ref{cor:wreath}.} Concentration follows from Lemma~\ref{lem:block-index}, since $a_G(A^m) = |A|(1 - 1/p)$ is strictly smaller than $|A| \le |A| a_H \le a_G(G \setminus A^m)$. For realizability, given $\bar\pi : G_k \twoheadrightarrow H$ with fixed field $\widetilde{K}/k$, Chebotarev selects $|A|^m$ distinct primes $S_1 = \{v_x : x \in A^m\}$ splitting completely in $\widetilde{K}(\zeta_e)/k$; Lemma~\ref{lem:split-prime} produces $\psi \in H^1(G_k,A_{\bar\pi}^m)$ unramified at each $v_x$ with $\psi(\Frob_{v_x}) = x$, so the split lift $\pi := \psi \cdot \bar\pi : G_k \to A^m \rtimes H$ satisfies $\pi(\Frob_{v_x}) = (x,1)$ for all $x \in A^m$, forcing $\im(\pi) = G$. Realizability of $S_m$ ($m \ge 2$) and $A_m$ ($m \ge 3$) over $k$ follows from Hilbert's Irreducibility Theorem. For $C_5 \wr C_4$ over $\QQ$, the stratum $F = \QQ(\zeta_5)$ has $\Gamma \cong C_4$ splitting the $16$ minimal-index elements into $4$ orbits of size $4$, giving $b^*(\QQ, C_5 \wr C_4) = 4 > 1 = b_{\mathrm{gen}}$; for $C_3 \wr S_m$ ($m \ge 3$), even when $\widetilde{K} \supseteq \QQ(\zeta_3)$ the odd transposition $(2,3) \in S_m$ fixes coordinate $1$ while acting by $-1$ via $\chi_{\cyc}$ (sending $e_1 \mapsto -e_1$) and $A_m$ acts transitively on $\{1,\dots,m\}$, so every $S_m$-stratum keeps the minimal-index elements in one orbit ($b^* = 1$). Part~(2) follows immediately from Part~(1) by induction on $r$.
+
+\emph{Corollary~\ref{cor:trace-zero}.} Every $w \in W \setminus \{0\}$ has at least two nonzero coordinates, giving $a_G(W) = 2(p-1)$ (attained at $e_1 - e_2$). By Lemma~\ref{lem:block-index} (with $m_W = p$), $a_G(G \setminus W) = p \cdot a(B)$ (attained at $(0,b)$ for $b \in B_{\min}$), and $2(p-1) < p \cdot a(B) \iff a(B) > 2 - 2/p \iff a(B) \ge 2$ for every prime $p \ge 2$ (Figure~\ref{fig:thresholds-cauchy}(a)). Realizability follows identically from Lemma~\ref{lem:split-prime} on $W$.
+
+\emph{Corollary~\ref{cor:nonsplit}.} Immediate from Theorem~\ref{thm:universal-concentrated} (which makes no splitting assumption) and Shafarevich's theorem~\cite{Sha54}.
+\end{proof}
+
+\section{Critical Non-Concentrated Direct Products and the Cauchy Mixed-Orbit Dichotomy}\label{sec:products}
+
+\subsection{Marked extensions, Axiom~\texorpdfstring{$(P_\delta)$}{(P\_delta)}, and infinite recursive closure}\label{subsec:axiom-Pdelta}
+
+Let $G \subseteq S_m$ be a faithful (transitive or intransitive) permutation group equipped with an admissible counting function $c : G \setminus \{1\} \to \ZZ_{>0}$ (constant on $G$-conjugacy classes and prime-to-order powers, with $c(1) = 0$). Write $a_c(G) := \min_{g \in G \setminus \{1\}} c(g)$ and $G_{\min}(c) := \{g \in G \setminus \{1\} : c(g) = a_c(G)\}$.
+
+To avoid height ambiguities under non-factor-preserving automorphisms of a direct product (for example, on $C_2 \times C_2$ with split height $c(h,x) = \ind_{C_2}(h) + \ind_{C_2}(x)$ over $\QQ$, the shearing automorphism $(h,x) \mapsto (h,hx)$ pairs $\QQ(\sqrt{5},\sqrt{13})$ with two different split heights $5 \cdot 13 = 65$ and $5 \cdot 65 = 325$), we work on \emph{marked surjective homomorphisms} $\varphi = (\varphi_H, \varphi_A) \in \Sur(G_k, H \times A)$ (equivalently, $\overline{k}^{\ker\varphi_H}$ and $\overline{k}^{\ker\varphi_A}$ are linearly disjoint over $k$), whose split discriminant ideal $D_c(\varphi_H, \varphi_A)$ is unambiguously given by $v(D_c(\varphi_H,\varphi_A)) := w_1 v(D_{c_H}(\varphi_H)) + w_2 v(D_{c_A}(\varphi_A))$ at every finite place $v$ of $k$. Passing to marked isomorphism classes divides by $|\Aut_{\mathrm{split}}(H \times A, c, \cU_\Sigma)|$, where $\Aut_{\mathrm{split}}(H \times A, c, \cU_\Sigma) := \{\alpha = (\alpha_H,\alpha_A) \in \Aut(H) \times \Aut(A) : c \circ \alpha = c,\; \alpha(\cU_\Sigma) = \cU_\Sigma\}$. For a single group $(H,c_H)$, write $N_{c_H}^{\mathrm{sur}}(k,H,\cU_\Sigma;X) := \#\{\varphi \in \Sur(G_k,H) : \varphi|_{G_{k_v}} \in \cU_v \;(\forall v \in \Sigma),\; N_{k/\QQ}(D_{c_H}(\varphi)) \le X\}$.
+
+\begin{definition}[Abelian-Quotient-Stable Axiom~$(P_\delta)$]\label{def:P-delta}
+Let $(H,c_H)$ be a faithful permutation group with minimal index $a_H := a_{c_H}(H)$, maximal log-power invariant $b(k,H,c_H) \in \ZZ_{\ge 1}$, and a distinguished nonempty subset $\cM(k,H,c_H) \subseteq \Sur(G_k,H)$ (its \emph{maximal-stratum locus}), and let $\delta > 0$.
+\begin{enumerate}
+  \item $(H,c_H)$ satisfies \emph{Axiom~$(P_\delta)$ over $k$} if for every finite set $\Sigma$ of places of $k$ and every independently $H$-conjugacy-invariant local specification $\cU_\Sigma = \prod_{v \in \Sigma} \cU_v$ (each $\cU_v$ a union of $H$-conjugacy classes in $\Hom(G_{k_v},H)$), there exists $P_{H,\cU_\Sigma} \in \RR[u]$ of degree at most $b(k,H,c_H) - 1$ (with exact degree $b(k,H,c_H) - 1$ and strictly positive leading coefficient whenever $\cU_\Sigma$ is realized by some $\varphi \in \cM(k,H,c_H)$) such that, for all $X \ge 2$,
+  \[
+    N_{c_H}^{\mathrm{sur}}(k,H,\cU_\Sigma;X) \;=\; X^{1/a_H} P_{H,\cU_\Sigma}(\log X) + O_{k,H,c_H,\Sigma}\!\bigl(X^{1/a_H - \delta}\bigr).
+  \]
+  \item $(H,c_H)$ satisfies \emph{Abelian-Quotient-Stable Axiom~$(P_\delta)$ over $k$} if it satisfies Axiom~$(P_\delta)$ and there exist $C = C(k,H,c_H) \ge 0$ and $\delta = \delta(k,H,c_H) > 0$ such that for every nontrivial abelian quotient $\rho : H \twoheadrightarrow Q$ whose kernel $H' := \ker(\rho)$ satisfies $a_{c_H}(H') = a_H$, every finite $\Sigma$, every independently $H$-conjugacy-invariant $\cU_\Sigma$, and every surjection $\varphi_Q : G_k \twoheadrightarrow Q$ (with fixed field $K_Q := \overline{k}^{\ker \varphi_Q}$ and $D_Q := |D_{K_Q/\QQ}|$), there exists $P_{H,\varphi_Q,\cU_\Sigma} \in \RR[u]$ of uniformly bounded degree $\deg P_{H,\varphi_Q,\cU_\Sigma} \le b(k,H,c_H) - 1$ (independent of $\varphi_Q$) such that, for all $X \ge 2$,
+  \begin{align*}
+    \#\bigl\{\varphi \in \Sur(G_k,H) : \rho \circ \varphi = \varphi_Q,\; \varphi|_{G_{k_v}} \in \cU_v \;(\forall v \in \Sigma),\; N_{k/\QQ}(D_{c_H}(\varphi)) \le X\bigr\} \\
+    = X^{1/a_H} P_{H,\varphi_Q,\cU_\Sigma}(\log X) + O_{k,H,c_H,\Sigma}\!\bigl(D_Q^C X^{1/a_H - \delta}\bigr),
+  \end{align*}
+  with implied constant independent of $\varphi_Q$ and $X$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Infinite recursive closure of $\cP(k)$]\label{prop:closure}
+Let $\cP(k)$ be the class of faithful permutation groups $(H,c_H)$ (with an admissible counting function $c_H$) satisfying Abelian-Quotient-Stable Axiom~$(P_\delta)$ over $k$ for some $\delta > 0$.
+\begin{enumerate}
+  \item Over every number field $k$, all finite abelian groups $(A,c_A)$ belong to $\cP(k)$.
+  \item Over every number field $k$, $D_4 = C_2 \wr C_2 \subseteq S_4$ belongs to $\cP(k)$. Over $k = \QQ$, the symmetric groups $S_3 \subseteq S_3$, $S_4 \subseteq S_4$, and $S_5 \subseteq S_5$ belong to $\cP(\QQ)$.
+  \item Over every number field $k$, every realizable concentrated abelian-by-$H_0$ group $1 \to B \to H \xrightarrow{q} H_0 \to 1$ ($a_H(B) < a_H(H \setminus B)$, Theorem~\ref{thm:universal-concentrated}) belongs to $\cP(k)$.
+  \item \emph{(Coprime recursive product closure.)} Whenever $(H,c_H) \in \cP(k)$ and $(A,c_A)$ is finite abelian with $\gcd(|H^{\mathrm{ab}}|, |A|) = 1$ forming a critical split direct product $(H \times A, c)$ as in Theorem~\ref{thm:critical-split}, we have $(H \times A, c) \in \cP(k)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Immediate from Corollary~\ref{cor:surjective} and Remark~\ref{rem:admissible-weights} with $\cM(k,A,c_A) := \Sur(G_k,A)$: for any quotient $\rho : A \twoheadrightarrow Q$ with $a_{c_A}(\ker\rho) = a_{c_A}(A)$ and fixed $\varphi_Q : G_k \twoheadrightarrow Q$, apply Corollary~\ref{cor:surjective} to $1 \to \ker\rho \to A \to Q \to 1$ for $X \ge 2 D_{\mathrm{base}}(\varphi_Q)$ (absorbing $2 \le X < 2 D_{\mathrm{base}}(\varphi_Q) \ll D_Q^{\max c_A}$ into $O(D_Q^C X^{1/a_A - \delta_0})$); since $A$ is abelian, $G_k$ acts on $(\ker\rho)_{\min}(-1)$ solely via $\chi_{\cyc}$, so $\deg P_{A,\varphi_Q,\cU_\Sigma} \le b(k,A,c_A) - 1$.
+
+(2) $D_4 \in \cP(k)$ is a special case of~(3). Over $k = \QQ$, we take $\cM(\QQ,S_m,\ind_{S_m}) := \Sur(G_\QQ,S_m)$ for $m \in \{3,4,5\}$. Because any finite local specification $\cU_\Sigma$ (including wild primes $p \in \{2,3,5\}$) is cut out by a finite union of congruence conditions modulo $\prod_{p \in \Sigma^{\mathrm{fin}}} p^{k_p}$ in Bhargava's lattice parametrizations of cubic, quartic, and quintic rings (with fixed archimedean signature), restricting the lattice-point counts in Taniguchi--Thorne~\cite{TT13} and Bhargava--Shankar--Tsimerman~\cite{BST13} (for $S_3$), Belabas--Bhargava--Pomerance~\cite{BBP10} and Shankar--Tsimerman~\cite{ST25} (for $S_4$), and Shankar--Tsimerman~\cite{ST14} (for $S_5$) preserves the sharp-cutoff power-saving error terms (multiplying by $|\Aut(S_m)| = m!$ for marked surjections $N^{\mathrm{sur}}$). For $S_4$, we subtract the positive-density family of $D_4$-quartic fields matching the induced local conditions via Theorem~\ref{thm:universal-concentrated} or~\cite{CDDO02} and absorb the $O(X^{1/2+\varepsilon})$ contribution of $A_4, C_4, V_4$ quartic fields via Lemma~\ref{lem:base-transfer}(1); imposing splitting type $(3,1)$ at one auxiliary prime $q \notin \Sigma \cup \{2,3\}$ excludes $D_4$ while preserving positive local density, certifying a strictly positive $S_4$ leading coefficient whenever $\cU_\Sigma$ is realizable. In $S_m$ ($m \in \{3,4,5\}$), the unique nontrivial abelian quotient is $\sgn : S_m \twoheadrightarrow C_2$, whose kernel $A_m$ satisfies $a(A_m) = 2 > 1 = a(S_m)$, so Definition~\ref{def:P-delta}(2) holds vacuously.
+
+(3) Let $1 \to B \to H \xrightarrow{q} H_0 \to 1$ be concentrated in $B$ ($a_H := a_H(B) < a_{\mathrm{out}} := a_H(H \setminus B)$, $\Delta := \frac{1}{a_H} - \frac{1}{a_{\mathrm{out}}} > 0$), taking $\cM(k,H,\ind_H) := \{\varphi \in \Sur(G_k,H) : b(\Gamma(q \circ \varphi)) = b^*(k,H;\emptyset)\}$. Let $M_H := \max_{h \in H} c_H(h)$ (for $H \subseteq S_m$ with $c_H = \ind_H$, $M_H \le m$), let $\rho : H \twoheadrightarrow Q$ be a nontrivial abelian quotient with $a_H(\ker\rho) = a_H$, and fix $\varphi_Q : G_k \twoheadrightarrow Q$ (fixed field $K_Q$, $D_Q = |D_{K_Q/\QQ}|$) and independently $H$-conjugacy-invariant $\cU_\Sigma$. Sections~\ref{sec:perron}--\ref{sec:concentrated} (before dividing by $|\Aut(H,\Omega)|$) apply verbatim to marked surjections under independently $H$-conjugacy-invariant local conditions, giving Axiom~$(P_\delta)$ directly by Theorem~\ref{thm:universal-concentrated}. For Definition~\ref{def:P-delta}(2), set $B' := B \cap \ker\rho \trianglelefteq H$. Because $a_H(\ker\rho) = a_H < a_{\mathrm{out}}$, every minimal-index element of $\ker\rho$ lies in $B'$, so $B' \neq \{1\}$ and $a_H(B') = a_H$. In the exact sequence $1 \to B' \to H \xrightarrow{q'} H/B' \to 1$, $(q,\rho)$ embeds $H/B' \hookrightarrow H_0 \times Q$. Every $\varphi \in \Sur(G_k,H)$ with $\rho \circ \varphi = \varphi_Q$ projects via $q'$ to a surjection $\bar\pi' := (\bar\pi,\varphi_Q) : G_k \twoheadrightarrow H/B'$, where $\bar\pi := q \circ \varphi : G_k \twoheadrightarrow H_0$ has fixed field $\widetilde{K}$ and $\bar\pi'$ has fixed field $\widetilde{K}' := \widetilde{K} \cdot K_Q$. Put $D := D_{\mathrm{base}}(\bar\pi)$ and $D' := D_{\mathrm{base}}(\bar\pi')$. Since $B' \subseteq B$, we have $D \le D' \le D_Q^{M_H} D^{M_H}$ (using $w_{H/B'}(h'_v) \le M_H$), and the compositum bound with Lemma~\ref{lem:base-bounds}(2) yields
+\[
+  |D_{\widetilde{K}'/\QQ}| \;\le\; D_Q^{|H_0|} |D_{\widetilde{K}/\QQ}|^{|Q|} \;\ll_{H,k}\; D_Q^{|H_0|} D^{|Q|\kappa_{H_0}}.
+\]
+Let $\delta_0 \in (0,\frac{1}{2a_H})$ be the uniform single-fiber exponent of Theorem~\ref{thm:perron} and Corollary~\ref{cor:surjective} applied directly to $1 \to B' \to H \xrightarrow{q'} H/B' \to 1$ (which requires no concentration of $B'$ in $H$). Fix $\eta := \min(\frac{1}{3 M_H}, \frac{\delta_0}{3(\delta_0+1)}) > 0$, choose $\varepsilon > 0$ so that $(3|Q|\kappa_{H_0} + 2)\varepsilon \le \min(\frac{\delta_0}{4}, \frac{\eta\Delta}{4})$, and set $Y := X^\eta$. For $X < 4 D_Q^{2 M_H}$, both the count and the convergent main polynomial are trivially $O(D_Q^C X^{1/a_H - \delta})$. For $X \ge 4 D_Q^{2 M_H}$, the tail $D > Y$ is bounded by $O(X^{1/a_H - 2\eta\Delta/3})$ via Proposition~\ref{prop:fiber-rankin}(2) (applied to the concentrated kernel $B \trianglelefteq H$) and Lemma~\ref{lem:base-bounds}(3), while for $D \le Y$ we have $D' \le D_Q^{M_H} X^{1/3} \le X/2$ ($X/D' \ge 2$). Applying Corollary~\ref{cor:surjective} directly to $B' \trianglelefteq H$ over each $\bar\pi'$ with $D \le Y$ (with $D_{\widetilde{K}'}^{\,3\varepsilon} \ll D_Q^{3|H_0|\varepsilon} D^{3|Q|\kappa_{H_0}\varepsilon}$) gives
+\[
+  N_{\bar\pi'}(k,H;\cU_\Sigma;X) \;=\; \left(\frac{X}{D'}\right)^{1/a_H} Q_{\bar\pi'}\!\left(\log\frac{X}{D'}\right) + O_{H,k,\cU_\Sigma,\varepsilon}\!\left(D_Q^{3|H_0|\varepsilon} D^{3|Q|\kappa_{H_0}\varepsilon}\left(\frac{X}{D'}\right)^{1/a_H - \delta_0}\right),
+\]
+with $|c_j(Q_{\bar\pi'})| \ll D_Q^{3|H_0|\varepsilon} D^{3|Q|\kappa_{H_0}\varepsilon}$. Because $B$ is abelian, conjugation by $H$ on $B' \subseteq B$ factors through $H_0$, so the $G_k$-action on $B'_{\min}(-1)$ depends only on $\bar\pi$ and $\chi_{\cyc}$ (independent of $\varphi_Q$); hence $\deg Q_{\bar\pi'} \le |B'_{\min}(-1)/\Gamma(\bar\pi)| - 1 \le |B_{\min}(-1)/\Gamma(\bar\pi)| - 1 \le b^*(k,H) - 1$ uniformly in $\varphi_Q$. Using $D' \ge D$ and $\log D' \le M_H(\log D_Q + \log D)$, the error sum over $D \le Y$ is $O(D_Q^{3|H_0|\varepsilon} X^{1/a_H - \delta_0/2})$ and the main-term series converges absolutely with tail $O(D_Q^{C_2} X^{1/a_H - 2\eta\Delta/3})$, establishing Definition~\ref{def:P-delta}(2).
+
+(4) Suppose $(H,c_H) \in \cP(k)$, $\gcd(|H^{\mathrm{ab}}|,|A|) = 1$, and $(H \times A, c)$ is a critical split direct product ($a = w_1 a_{c_H}(H) = w_2 a_{c_A}(A)$), taking $\cM(k,H\times A,c) := \{(\varphi_H,\varphi_A) \in \Sur(G_k,H\times A) : \varphi_H \in \cM(k,H,c_H)\}$. Any independently $(H \times A)$-conjugacy-invariant local specification $\cU_\Sigma$ partitions into finitely many factorizable products of local conjugacy classes at $\Sigma_0 := \{v \mid |G|\infty\} \cup \Sigma$, so Axiom~$(P_\delta)$ holds by Theorem~\ref{thm:critical-split} (proved below without using Part~(4), with Steps~2--3 covering non-maximal strata as well). For Definition~\ref{def:P-delta}(2), let $\rho : H \times A \twoheadrightarrow Q$ be any nontrivial abelian quotient with $a_c(\ker\rho) = a$ and fix $\varphi_Q : G_k \twoheadrightarrow Q$. Because $\gcd(|H^{\mathrm{ab}}|,|A|) = 1$, $Q$ splits uniquely as $Q_H \times Q_A$ with $\rho = \rho_H \times \rho_A$ and $\ker\rho = H' \times A'$, so $\varphi_Q = (\varphi_{Q_H}, \varphi_{Q_A})$ with $D_{Q_H}, D_{Q_A} \le D_Q$, and $\im(\varphi_H \times \varphi_A) = H \times A$ holds automatically for every $(\varphi_H,\varphi_A) \in \Sur(G_k,H) \times \Sur(G_k,A)$. Partitioning $\cU_{\Sigma_0}$ into finitely many products of local conjugacy classes at $\Sigma_0 := \{v \mid |G|\infty\} \cup \Sigma$ as in Theorem~\ref{thm:critical-split} Step~1, the count becomes an exact Dirichlet convolution of the $\varphi_H$-fiber over $\varphi_{Q_H}$ and the $\varphi_A$-fiber over $\varphi_{Q_A}$. Since $a_c(H' \times A') = a$, at least one factor retains minimal index $a$; applying Lemma~\ref{lem:hyperbola}(a) (using Lemma~\ref{lem:vandermonde} to bound polynomial norms uniformly by $O(1)$) or Lemma~\ref{lem:hyperbola}(b) yields a polynomial of degree $\le b(k,H,c_H) + b(k,A,c_A) - 1$ plus error $O(D_Q^{C''} X^{1/a - \delta'})$.
+\end{proof}
+
+\subsection{The Cauchy mixed-orbit dichotomy}\label{subsec:cauchy}
+
+\begin{proposition}[Exact product-action index formula and Cauchy mixed-orbit theorem]\label{prop:cauchy}
+Let $H \subseteq S_{m_1}$ ($m_1 \ge 2$) be a faithful transitive permutation group and $A \subseteq S_{m_2}$ ($m_2 \ge 2$) a faithful transitive abelian permutation group, acting on $\Omega := \{1,\dots,m_1\} \times \{1,\dots,m_2\}$ via $G = H \times A \subseteq S_{m_1 m_2}$.
+\begin{enumerate}
+  \item $A$ acts regularly ($m_2 = |A|$), with $a(A) = |A|(1 - 1/p_A)$ and $A_{\min} = A[p_A]^\times := \{x \in A : \ord(x) = p_A\}$, where $p_A$ is the smallest prime dividing $|A|$.
+  \item For $(h,x) \in H \times A$ where $h$ has cycle lengths $\ell_1,\dots,\ell_{c_1}$ and $d = \ord(x)$,
+  \[
+    \ind_G(h,x) \;=\; m_1 m_2 - \frac{m_2}{d} \sum_{i=1}^{c_1} \gcd(\ell_i, d) \;\ge\; \max\bigl(m_2 \ind_H(h),\, m_1 \ind_A(x)\bigr),
+  \]
+  with equality on the left if and only if $d \mid \ell_i$ for all $i$, and equality on the right if and only if $\ell_i \mid d$ for all $i$.
+  \item \emph{(Exact criticality and Cauchy obstruction.)} The critical tie $a_G(H) := m_2 a(H) = m_1 a(A) =: a_G(A) =: a(G)$ holds if and only if $\frac{a(H)}{m_1} = \frac{p_A - 1}{p_A}$. Whenever this holds, $p_A \mid m_1 \mid |H|$, Cauchy's theorem guarantees elements of order $p_A$ in $H$, and every element $h \in H$ of order $p_A$ acts freely on $\{1,\dots,m_1\}$ and lies in $H_{\min}$. Consequently,
+  \[
+    \cM_{\mathrm{mix}}(G) := \bigl\{(h,x) \in H \times A : h \neq 1,\; x \neq 1,\; \ind_G(h,x) = a(G)\bigr\} \;=\; H_{\min}^{\mathrm{free},p_A} \times A[p_A]^\times \neq \emptyset
+  \]
+  is always nonempty (where $H_{\min}^{\mathrm{free},p_A} = \{h \in H : \ord(h) = p_A\}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) A faithful transitive abelian permutation group is regular.
+
+(2) The product of an $\ell_i$-cycle and a $d$-cycle decomposes into $\gcd(\ell_i,d)$ cycles of length $\lcm(\ell_i,d)$, yielding $c_G(h,x) = \frac{m_2}{d}\sum_i \gcd(\ell_i,d)$ cycles and both inequalities via $\gcd(\ell_i,d) \le \min(\ell_i,d)$.
+
+(3) $m_2 a(H) = m_1 |A|(1 - 1/p_A) \iff a(H)/m_1 = (p_A - 1)/p_A$, forcing $p_A \mid m_1 \mid |H|$. By Cauchy's theorem, there exists $h \in H$ of order $p_A$; if $h$ has $f \ge 0$ fixed points and $r$ $p_A$-cycles ($f + r p_A = m_1$), then $a(H) \le \ind_H(h) = r(p_A - 1) = a(H) - f(p_A - 1)/p_A$, forcing $f = 0$ and $h \in H_{\min}$. Part~(2) then gives $\cM_{\mathrm{mix}}(G) = H_{\min}^{\mathrm{free},p_A} \times A[p_A]^\times \neq \emptyset$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{./fig3_thresholds_cauchy.pdf}
+  \caption{\textbf{(a)} Trace-zero semidirect products $W \rtimes B \subseteq C_p \wr B$ (Corollary~\ref{cor:trace-zero}): the concentration boundary $a(B) = 2 - 2/p$ lies in $[1, 2)$ for every prime $p \ge 2$ (attaining $1$ at $p = 2$ and lying strictly between $1$ and $2$ for every odd prime), making $a(B) \ge 2$ the exact sharp integer threshold across all primes. \textbf{(b)} Transitive product-action criticality plane $(a(H)/m_1,\,(p_A-1)/p_A)$ (Proposition~\ref{prop:cauchy} and Theorem~\ref{thm:critical-transitive}): prior results for $S_m \times A$ ($m=3,4,5$)~\cite{Wan21,MTTW20} sit strictly in the subcritical $H$-dominated region, whereas the critical diagonal forces $\cM_{\mathrm{mix}}(G) \neq \emptyset$ by Cauchy's theorem (exemplified by $\AGL_1(\FF_{2^r}) \times C_2$ at $(1/2, 1/2)$ with $b^* = 3$).}
+  \label{fig:thresholds-cauchy}
+\end{figure}
+
+\begin{remark}[Structural dichotomy and examples]\label{rem:product-examples}
+Proposition~\ref{prop:cauchy} pinpoints the exact boundary between permutation actions (Figure~\ref{fig:thresholds-cauchy}(b)):
+\begin{itemize}
+  \item For $S_m \times A \subseteq S_{m|A|}$ ($m \in \{3,4,5\}$), $a(S_m)/m = 1/m \neq (p_A - 1)/p_A$, so the transitive product action is strictly subcritical~\cite{Wan21,MTTW20}.
+  \item In the critical split-product action $H \times A \hookrightarrow S_{m_1 + m_2}$ (Theorem~\ref{thm:critical-split}), the factors tie with no mixed minimal-index elements. In particular, $S_3 \times C_2, S_4 \times C_2, S_5 \times C_2$ over $\QQ$ ($a = 1$) are genuinely non-concentrated.
+  \item In the critical transitive product action $H \times A \subseteq S_{m_1|A|}$ (Theorem~\ref{thm:critical-transitive}), $\cM_{\mathrm{mix}} \neq \emptyset$ boosts the log-power by $b_{\mathrm{mix}} \ge 1$. A canonical non-abelian solvable infinite family over every number field $k$ is $G_r := \AGL_1(\FF_{2^r}) \times C_2 = (\FF_{2^r} \rtimes C_{2^r-1}) \times C_2 \subseteq S_{2^{r+1}}$ ($r \ge 3$): here $H = \AGL_1(\FF_{2^r}) \subseteq S_{2^r}$ has $a_H(\FF_{2^r}) = 2^{r-1}$, every $h \in H \setminus \FF_{2^r}$ has odd order $d \ge 3$ dividing $2^r - 1$ with one fixed point and index $(2^r - 1)(1 - 1/d) \ge \frac{2}{3}(2^r - 1) > 2^{r-1}$ (strictly concentrated in $\FF_{2^r}$), and $a(H)/2^r = 1/2 = (2-1)/2$, giving $b^*(k,G_r) = 1 + 1 + 1 = 3$.
+\end{itemize}
+\end{remark}
+
+\subsection{Proof of Theorems~\ref{thm:critical-split} and~\ref{thm:critical-transitive}}\label{subsec:proof-products}
+
+The proof of Theorem~\ref{thm:critical-split} uses two self-contained analytic tools proved in Appendix~\ref{app:convolution}: power-saving Dirichlet hyperbola convolution (Lemma~\ref{lem:hyperbola}, equal and asymmetric exponents) and the Vandermonde coefficient decay lemma (Lemma~\ref{lem:vandermonde}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical-split}]
+\emph{Step 1 (Wild-prime partition into local conjugacy classes).} Let $\Sigma_0 := \{v : v \mid |G|\infty\} \cup \Sigma$ and $M_{\Sigma_0} := \prod_{v \in \Sigma_0^{\mathrm{fin}}} p_v$. Partitioning $\cU_\Sigma$ (extended freely to $\Sigma_0 \setminus \Sigma$) into finitely many products of local conjugacy classes $\cU = \cU_{\Sigma_0}^{(H)} \times \cU_{\Sigma_0}^{(A)} = \prod_{v \in \Sigma_0}(\cC_v^{(H)} \times \{\psi_v^{(A)}\})$ fixes the bad-prime factor $C_{\cU} := \prod_{v \in \Sigma_0^{\mathrm{fin}}} q_v^{w_1 v(D_{c_H}) + w_2 v(D_{c_A})}$, giving
+\[
+  N_{k/\QQ}(D_c(\varphi_H,\varphi_A)) \;=\; C_{\cU} \cdot N_{\mathrm{tame}}(D_{c_H}(\varphi_H))^{w_1} \cdot N_{\mathrm{tame}}(D_{c_A}(\varphi_A))^{w_2},
+\]
+where $N_{\mathrm{tame}}(\cdot)$ runs over finite places $v \notin \Sigma_0$. It suffices to prove the asymptotic for each fixed $\cU$ (summing preserves strict positivity as soon as one $\cU$ has strictly positive leading coefficient).
+
+\emph{Step 2 (Unfiltered product asymptotic).} Let $a_m$ count those $\varphi_H \in \Sur(G_k,H)$ in $\cU^{(H)}$ with $N_{\mathrm{tame}}(D_{c_H}(\varphi_H))^{w_1} = m$, and let $b_n$ count those $\varphi_A \in \Sur(G_k,A)$ in $\cU^{(A)}$ with $N_{\mathrm{tame}}(D_{c_A}(\varphi_A))^{w_2} = n$. Set
+\[
+  N_{\mathrm{pair}}(k,H\times A,\cU;X) := \sum_{mn \le X/C_{\cU}} a_m b_n.
+\]
+Applying Axiom~$(P_\delta)$ to $(H,c_H)$ and Corollary~\ref{cor:surjective} to $(A,c_A)$ in Lemma~\ref{lem:hyperbola}(a) ($\alpha = 1/a$, $\delta_1 = \delta/w_1$, $\delta_2 = \delta_A/w_2$) gives, for every $0 < \delta_0 < \frac{\delta_1\delta_2}{\delta_1+\delta_2}$,
+\[
+  N_{\mathrm{pair}}(k, H \times A, \cU; X) \;=\; X^{1/a} R_{\cU}(\log X) + O\bigl(X^{1/a - \delta_0}\bigr),
+\]
+with $\deg R_{\cU} \le b(k,H,c_H) + b(k,A,c_A) - 1$ (equality and strictly positive leading coefficient whenever $\cU^{(H)}$ is realized in a maximal stratum and $\cU^{(A)}$ is realized in $\Sur(G_k,A)$).
+
+\emph{Step 3 (Goursat--M\"obius disjointness sieve for arbitrary $\gcd(|H|,|A|)$).} By Goursat's lemma, every proper subdirect product $J \in \cL_{\mathrm{sub}}(H,A) \setminus \{H \times A\}$ corresponds uniquely to a nontrivial common abelian quotient $\rho_H : H \twoheadrightarrow Q$, $\rho_A : A \twoheadrightarrow Q$ ($|Q| \ge 2$) via $J = \{(h,x) : \rho_H(h) = \rho_A(x)\}$, with kernels $H' := \ker(\rho_H)$ and $A' := \ker(\rho_A)$. M\"obius inversion on $\cL_{\mathrm{sub}}(H,A)$ gives
+\[
+  N_c^{\mathrm{sur}}(k,H\times A,\cU;X) \;=\; N_{\mathrm{pair}}(k,H\times A,\cU;X) + \sum_{J \lneq H\times A} \mu_{\cL}(J, H\times A)\, N_{\mathrm{pair}}(k,J,\cU;X),
+\]
+where $N_{\mathrm{pair}}(k,J,\cU;X)$ counts pairs $(\varphi_H,\varphi_A)$ in $\cU$ factoring through a common $\varphi_Q : G_k \twoheadrightarrow Q$ ($\rho_H \circ \varphi_H = \varphi_Q = \rho_A \circ \varphi_A$) with $N_{k/\QQ}(D_c(\varphi_H,\varphi_A)) \le X$.
+
+Fix $J \lneq H \times A$ with quotient $Q$ and fixed field $K_Q := \overline{k}^{\ker\varphi_Q}$, $D_Q := |D_{K_Q/\QQ}|$. Every prime $v \notin \Sigma_0$ ramified in $K_Q$ is tame and ramifies in both $\varphi_H$ and $\varphi_A$, so $v(D_c(\varphi_H,\varphi_A)) \ge w_1 a_{c_H}(H) + w_2 a_{c_A}(A) = 2a$. Setting $r_Q := \prod_{v \notin \Sigma_0,\, v \mid \fd_{K_Q/k}} q_v \ge 1$, we have $r_Q^a \mid N_{\mathrm{tame}}(D_{c_H}(\varphi_H))^{w_1}$, $r_Q^a \mid N_{\mathrm{tame}}(D_{c_A}(\varphi_A))^{w_2}$, and $r_Q^{2a} \mid N_{\mathrm{tame}}(D_c(\varphi_H,\varphi_A))$.
+\begin{itemize}
+  \item \emph{Large-radical tail ($r_Q > X^\eta$):} For fixed $\varphi_Q$ and $Z_1 \ge r_Q^a$, put
+  \[
+    R_{\mathrm{new}}(\varphi_H) := \prod_{\substack{v \notin \Sigma_0,\; v \nmid \fd_{K_Q/k} \\ v \mid D_{c_H}(\varphi_H)}} q_v.
+  \]
+  Every $v \mid R_{\mathrm{new}}(\varphi_H)$ has inertia in $H' \setminus \{1\}$, so $R_{\mathrm{new}}(\varphi_H)^{w_1 a_{c_H}(H')} \le Z_1/r_Q^a$. Set $\alpha_1 := (w_1 a_{c_H}(H'))^{-1} \le 1/a$ ($\alpha_1 := 0$ if $H' = \{1\}$) and $\alpha_2 := (w_2 a_{c_A}(A'))^{-1} \le 1/a$ ($\alpha_2 := 0$ if $A' = \{1\}$). Summing Lemma~\ref{lem:base-transfer}(4) over $1 \le R_{\mathrm{new}} \le (Z_1/r_Q^a)^{\alpha_1}$ gives
+  \[
+    N_{H,\varphi_Q}(Z_1) \ll_\varepsilon r_Q^\varepsilon \left(\frac{Z_1}{r_Q^a}\right)^{\alpha_1+\varepsilon}, \qquad
+    N_{A,\varphi_Q}(Z_2) \ll_\varepsilon r_Q^\varepsilon \left(\frac{Z_2}{r_Q^a}\right)^{\alpha_2+\varepsilon}.
+  \]
+  Dyadic summation over $Z_1 Z_2 \asymp X$ gives, for every fixed $\varphi_Q$ and $X \ge r_Q^{2a}$,
+  \[
+    N_{J,\varphi_Q}(X) \;\ll_{k,G,\Sigma,\varepsilon}\; r_Q^{2\varepsilon}\left(\frac{X}{r_Q^{2a}}\right)^{1/a + \varepsilon}\log(2X) \;\ll_{k,G,\Sigma,\varepsilon}\; X^{1/a + 2\varepsilon} r_Q^{-2 + 2\varepsilon},
+  \]
+  where we note for later use that $\log(2X) \ll_\varepsilon r_Q^\varepsilon (X/r_Q^{2a})^\varepsilon$ for $X \ge r_Q^{2a}$, so $N_{J,\varphi_Q}(X) \ll_\varepsilon r_Q^{3\varepsilon}(X/r_Q^{2a})^{1/a + 2\varepsilon}$.
+  Summing over all $\varphi_Q : G_k \twoheadrightarrow Q$ with $r_Q > X^\eta$ via Lemma~\ref{lem:base-transfer}(4) ($\#\{\varphi_Q : r_Q = r\} \ll_\varepsilon r^\varepsilon$) yields $O_{k,G,\Sigma}(X^{1/a - \eta/2})$ upon choosing $\varepsilon = \eta/12$.
+  \item \emph{Small-radical range ($r_Q \le X^\eta$):} There are $\ll_\varepsilon X^{(1+\varepsilon)\eta}$ such $\varphi_Q$, each with $D_Q \ll_{k,G,\Sigma} r_Q^{|Q|} \le X^{|Q|\eta}$ by Lemma~\ref{lem:conductor-selmer}(2).
+  \begin{itemize}
+    \item \emph{Subcase (i) ($\alpha_1 < 1/a$ and $\alpha_2 < 1/a$):} Summing $N_{J,\varphi_Q}(X) \ll_\varepsilon r_Q^{2\varepsilon} X^{\max(\alpha_1,\alpha_2)+\varepsilon}$ over $r_Q \le X^\eta$ gives $O(X^{1/a - \delta_J})$ for $\eta$ small.
+    \item \emph{Subcase (ii) ($\alpha_1 = \alpha_2 = 1/a$):} By Definition~\ref{def:P-delta}(2) for $(H,c_H)$ and Corollary~\ref{cor:surjective} for $(A,c_A)$, both fiber counts admit power-saving asymptotics with uniformly bounded degrees and errors $O(D_Q^C Z_1^{1/a-\delta_1})$, $O(D_Q^{C_A} Z_2^{1/a-\delta_2})$ (holding trivially for $1 \le Z_i < 2$ by absorbing $O(1)$ into the error term). Lemma~\ref{lem:vandermonde} (with $\alpha = 1/a, \tau = a$) gives $\|P_{H,\varphi_Q}\|_\infty, \|Q_{A,\varphi_Q}\|_\infty \ll_{\varepsilon'} r_Q^{-1+\varepsilon'} \ll 1$, and Lemma~\ref{lem:hyperbola}(a) then yields $N_{J,\varphi_Q}(X) = X^{1/a} R_{J,\varphi_Q}(\log X) + O(D_Q^{C'} X^{1/a - \delta'_2})$ with $\deg R_{J,\varphi_Q} \le b(k,H,c_H) + b(k,A,c_A) - 1$ and $C' := C + C_A + 1$.
+    \item \emph{Subcase (iii) (Asymmetric: $\alpha_1 < 1/a = \alpha_2$, or symmetrically $\alpha_2 < 1/a = \alpha_1$):} Taking $\varepsilon_1 := \frac{1}{2}(\frac{1}{a} - \alpha_1) > 0$, we have $M_A \ll r_Q^{\varepsilon_1} \ll D_Q$ in Lemma~\ref{lem:hyperbola}(b), while Lemma~\ref{lem:vandermonde} gives $\|Q_{A,\varphi_Q}\|_\infty \ll 1$, and Lemma~\ref{lem:hyperbola}(b) yields $N_{J,\varphi_Q}(X) = X^{1/a} R_{J,\varphi_Q}(\log X) + O(D_Q^{C'} X^{1/a - \delta'_2})$ with $\deg R_{J,\varphi_Q} \le b(k,A,c_A) - 1$ (resp.\ $b(k,H,c_H) - 1$ in the symmetric case).
+  \end{itemize}
+  In both Subcases~(ii) and~(iii), $N_{J,\varphi_Q}(X)$ satisfies Lemma~\ref{lem:vandermonde} with $\alpha = 1/a$ and $\tau = 2a$ (via the $r_Q^{2a}$ upper bound above), yielding $\|R_{J,\varphi_Q}\|_\infty \ll_{\varepsilon'} r_Q^{-2 + \varepsilon'}$ for every $\varepsilon' > 0$. Choosing $\eta > 0$ so that $(|Q|C' + 2)\eta < \delta'_2/2$, the error sum over $r_Q \le X^\eta$ is $O(X^{1/a - \delta'_2/2})$ and $\sum_{r_Q \le X^\eta} R_{J,\varphi_Q}(\log X)$ converges absolutely to a polynomial $R_{J,\cU}(\log X)$ with truncation tail $O(X^{1/a - \eta/2})$.
+\end{itemize}
+
+\emph{Step 4 (Strict positivity via $\Sigma_0$-trivial Poitou--Tate local box).} Fix a global maximal-stratum $\varphi_{H,0} \in \Sur(G_k,H)$ in $\cU_{\Sigma_0}^{(H)}$ (Galois closure $\widetilde{K}_0$) and a global $\psi_0 \in \Sur(G_k,A)$ in $\cU_{\Sigma_0}^{(A)}$ (fixed field $M_0$). Let $K_{\mathrm{Sel}}$ be the compositum of the splitting fields of all classes in the finite Selmer group $H^1_{\mathrm{ur},\Sigma_0}(G_k,A^*)$. By Chebotarev, pick a set $S_1 := \{v_x : x \in A \setminus \{1\}\}$ of $|A| - 1$ distinct finite places $v_x \notin \Sigma_0 \cup \Ram(M_0)$ splitting completely in $\widetilde{K}_0(\zeta_{|A|}) \cdot K_{\mathrm{Sel}}/k$. Put $T := \Sigma_0 \cup S_1$ and consider
+\[
+  \Psi : \ker\!\left(H^1(G_{k,T},A) \longrightarrow \bigoplus_{v \in \Sigma_0} H^1(k_v,A)\right) \longrightarrow \bigoplus_{v \in S_1} H^1(k_v,A)/H^1_{\mathrm{ur}}(k_v,A).
+\]
+By Poitou--Tate duality on $T$, a coset $(0, \bar{y}_{S_1})$ lies in $\im(\Psi)$ if and only if it annihilates the image in $\bigoplus_{v \in S_1} H^1_{\mathrm{ur}}(k_v,A^*)$ of $H^1_{\mathrm{ur},\Sigma_0}(G_k,A^*)$. Because every $v_x \in S_1$ splits completely in $K_{\mathrm{Sel}}/k$, every $\alpha \in H^1_{\mathrm{ur},\Sigma_0}(G_k,A^*)$ vanishes at $v_x$, so $\Psi$ is surjective. Pick $\delta \in \ker(H^1(G_{k,T},A) \to \bigoplus_{v \in \Sigma_0} H^1(k_v,A))$ with tame inertia generator $x$ at each $v_x \in S_1$; then $\psi_1 := \psi_0 + \delta \in \Sur(G_k,A)$ matches $\cU_{\Sigma_0}^{(A)}$ at $\Sigma_0$ and has tame inertia $x$ at every $v_x \in S_1$.
+
+Tighten $\cU$ to $\cU' = \cU'^{(H)} \times \cU'^{(A)} \subseteq \cU$ at $T = \Sigma_0 \cup S_1$ by keeping $\cU_{\Sigma_0}$ at $\Sigma_0$ and requiring at each $v_x \in S_1$: (i) $\varphi_H|_{G_{k_{v_x}}} = 1$ (realized by $\varphi_{H,0}$), and (ii) $\varphi_A|_{I_{v_x}}$ has tame inertia generator $x$ (realized by $\psi_1$). For every proper subdirect product $J \lneq H \times A$ with quotient $\rho_A : A \twoheadrightarrow Q \neq 1$, choosing $x \in A \setminus \ker(\rho_A)$ gives $\rho_H(1) = 1 \neq \rho_A(x)$ at $v_x$, forcing $N_{\mathrm{pair}}(k,J,\cU';X) = 0$ simultaneously for all proper $J$. Therefore
+\[
+  N_c^{\mathrm{sur}}(k,H\times A,\cU;X) \;\ge\; N_{\mathrm{pair}}(k,H\times A,\cU';X) \;\sim\; c' X^{1/a}(\log X)^{b(k,H,c_H) + b(k,A,c_A) - 1}
+\]
+with $c' > 0$ by Step~2, certifying exact degree $b(k,H,c_H) + b(k,A,c_A) - 1$ and strictly positive leading coefficient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical-transitive}]
+Put $B = H$, $H_0 = \{1\}$ in case~(i), and $1 \to B \to H \to H_0 \to 1$ in case~(ii). Taking the direct product with $A$ embeds $G = H \times A \subseteq S_{m_1|A|}$ in $1 \to (B \times A) \to (H \times A) \to H_0 \to 1$ with finite abelian kernel $B \times A$ of exponent $e := \lcm(\exp(B),\exp(A))$. By Proposition~\ref{prop:cauchy}(2), every $(h,x) \in G \setminus (B \times A)$ has $h \in H \setminus B$, hence $\ind_G(h,x) \ge |A|\ind_H(h) \ge |A|a_H(H \setminus B) > |A|a_H(B) = a(G)$, so $G$ is concentrated in $B \times A$. By Proposition~\ref{prop:cauchy}(3), $G_{\min} = (\{1\} \times A[p_A]^\times) \sqcup (B_{\min} \times \{1\}) \sqcup (B_{\min}^{\mathrm{free},p_A} \times A[p_A]^\times)$ is a disjoint union of three $\Gamma(F,\theta)$-stable subsets whose orbit counts on $G_{\min}(-1)$ sum to $b(k,A) + b(F,\theta;B) + b_{\mathrm{mix}}(F,\theta;B,A)$, where $b_{\mathrm{mix}} \ge 1$ because $B_{\min} = H_{\min} \implies B_{\min}^{\mathrm{free},p_A} = H_{\min}^{\mathrm{free},p_A} \neq \emptyset$. Applying Theorem~\ref{thm:universal-concentrated} directly to $1 \to (B \times A) \to (H \times A) \to H_0 \to 1$ completes the proof.
+\end{proof}
+
+\section{Cyclotomic Strata and the Exact Finite-Selmer Tamagawa Constant}\label{sec:tamagawa}
+
+Let $1 \to A \to G \xrightarrow{q} H \to 1$ be a concentrated abelian-by-$H$ extension ($a = a_G(A) < a_G(G \setminus A)$, $e = \exp(A)$) with faithful permutation representation $G \subseteq S_n$ over $k$. For each $\bar\pi : G_k \twoheadrightarrow H$ (Galois closure $\widetilde{K} := \overline{k}^{\ker\bar\pi}$), recall $F_{\bar\pi} := \widetilde{K} \cap k(\zeta_e)$, $\theta_{\bar\pi} : H \twoheadrightarrow \Gal(F_{\bar\pi}/k)$, and
+\[
+  \Gamma(F,\theta) := \bigl\{(h,\tau) \in H \times \Gal(k(\zeta_e)/k) : \theta(h) = \tau|_F\bigr\}, \qquad
+  b(F,\theta) := \#\bigl(\Gamma(F,\theta)\text{-orbits on } A_{\min}(-1)\bigr).
+\]
+
+\begin{proposition}[Exact Tamagawa-measure reformulation of Lemma~\ref{lem:poitou-tate}(2)]\label{prop:tamagawa}
+Fix a globally liftable surjection $\bar\pi : G_k \twoheadrightarrow H$ ($[c_{\bar\pi}] = 0 \in H^2(G_k,A_{\bar\pi})$) and any global lift $\pi_0 \in \Lift(G_k,\bar\pi)$ (possibly ramified at a finite set $T_0$ disjoint from $S_K := \Sigma \cup \{v \text{ finite} : v \mid \fd_{\widetilde{K}/k}\}$, where $\Sigma$ contains all places dividing $|G|\cdot D_k \cdot \infty$). For every place $v$ of $k$, equip the finite discrete local lift space $\cT_{\bar\pi}(k_v) := \Lift_v(\bar\pi)/A$ with the local Tamagawa measure
+\[
+  \mu_v(\{x_v\}) := \frac{1}{|H^0(k_v, A_{\bar\pi})|},
+\]
+so that at every $v \notin S_K$, the unramified lift set $\cT_{\bar\pi}^{\mathrm{ur}}(k_v) := \Lift_v^{\mathrm{ur}}(\bar\pi)/A$ (an $H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})$-torsor of cardinality $|H^0(k_v,A_{\bar\pi})|$) satisfies $\mu_v(\cT_{\bar\pi}^{\mathrm{ur}}(k_v)) = 1$. Let $\mu := \prod_v \mu_v$ be the restricted product measure on $\cT_{\bar\pi}(\AAdel_k) := \prod'_v \cT_{\bar\pi}(k_v)$.
+
+Let $\Phi = \prod_v \Phi_v$ be any factorizable $A$-conjugacy-invariant weight on $\cT_{\bar\pi}(\AAdel_k)$ such that at every $v \notin S_K$, $\Phi_v$ is $H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})$-invariant with $\Phi_v \equiv 1$ on $\cT_{\bar\pi}^{\mathrm{ur}}(k_v)$, and $\prod_{v \notin S_K} \sum_{g \in A_{\bar\pi}(-1)^{G_{k_v}}} |\Phi_v(g)| < \infty$. For $\alpha \in H^1(G_k,A_{\bar\pi}^*)$, set
+\[
+  \widehat{\Phi}_v(\alpha_v) := \int_{\cT_{\bar\pi}(k_v)} \Phi_v(x_v)\, e\bigl(\langle \alpha_v,\, x_v - [\pi_{0,v}]\rangle_v\bigr)\, d\mu_v(x_v).
+\]
+Then:
+\begin{enumerate}
+  \item At every $v \notin S_K$, if $\alpha_v \notin H^1_{\mathrm{ur}}(k_v,A_{\bar\pi}^*)$, then $\widehat{\Phi}_v(\alpha_v) = 0$; hence $\prod_v \widehat{\Phi}_v(\alpha_v) = 0$ outside $H^1_{\mathrm{ur},S_K}(G_k,A_{\bar\pi}^*)$.
+  \item One has the exact identity (with each $\alpha$-summand independent of $\pi_0$):
+  \[
+    \sum_{\pi \in \Lift(G_k,\bar\pi)} \Phi(\pi)
+    \;=\; \frac{|A|}{|H^0(G_k,A_{\bar\pi}^*)|} \sum_{\alpha \in H^1_{\mathrm{ur},S_K}(G_k,A_{\bar\pi}^*)} \prod_v \widehat{\Phi}_v(\alpha_v)
+    \;=\; \frac{|A|}{|H^0(G_k,A_{\bar\pi}^*)|} \sum_{\alpha \in H^1(G_k,A_{\bar\pi}^*)} \prod_v \widehat{\Phi}_v(\alpha_v).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Partition $\cT_{\bar\pi}(k_v)$ into $H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})$-cosets indexed by $g \in A_{\bar\pi}(-1)^{G_{k_v}}$ with representatives $x_v^{(g)}$. Since $\Phi_v$ is $H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})$-invariant,
+\[
+  \widehat{\Phi}_v(\alpha_v) \;=\; \frac{1}{|H^0(k_v,A_{\bar\pi})|} \sum_{g \in A_{\bar\pi}(-1)^{G_{k_v}}} \Phi_v(g)\, e\bigl(\langle \alpha_v, x_v^{(g)} - [\pi_{0,v}]\rangle_v\bigr) \sum_{u_v \in H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})} e\bigl(\langle \alpha_v, u_v \rangle_v\bigr).
+\]
+Because $v \notin S_K$, $H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})^\perp = H^1_{\mathrm{ur}}(k_v,A_{\bar\pi}^*)$; if $\alpha_v \notin H^1_{\mathrm{ur}}(k_v,A_{\bar\pi}^*)$, the inner character sum vanishes.
+
+(2) When $\alpha \in H^1_{\mathrm{ur},S_K}(G_k,A_{\bar\pi}^*)$, the inner sum at $v \notin S_K$ equals $|H^0(k_v,A_{\bar\pi})|$, canceling the measure denominator. By Lemma~\ref{lem:poitou-tate}(1), $e(\langle \alpha_v, x_v^{(g)} - [\pi_{0,v}]\rangle_v) = (\alpha_v(\Frob_v)(g_{0,v}))^{-1} \alpha_v(\Frob_v)(g)$, so the $v \in T_0$ factors absorb $\eta_{\pi_0}(\alpha)$ while the $v \in S_K$ integrals supply $\prod_{v \in S_K} |H^0(k_v,A_{\bar\pi})|^{-1}$. Substituting into Lemma~\ref{lem:poitou-tate}(2) proves~(2), and independence from $\pi_0$ follows from global Tate reciprocity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tamagawa}]
+Parts~(1) and~(2) follow directly from Theorem~\ref{thm:universal-concentrated}, Lemma~\ref{lem:integrality}, and Lemma~\ref{lem:split-prime} (for split realizability with $\cU_\Sigma = \emptyset$). We note that while $N^\circ$ removes all higher-log-power cyclotomic-overlap accumulating strata in the spirit of Loughran--Santens~\cite{LS24}, we do not claim set-theoretic equality with their general geometric exceptional thin set, which may also exclude same-order or lower-order thin families.
+
+For Part~(3), fix $\bar\pi \in \cB_{\max}$ (so $b(\Gamma(\bar\pi)) = b_\cB$; every $\bar\pi \in \cB \setminus \cB_{\max}$ has pole order $\le b_\cB - 1$). By M\"obius inversion on $\cL(G,H)$ (Corollary~\ref{cor:surjective}), the unnormalized Dirichlet series of $\Sur_{\bar\pi}(G_k,G;\cU_\Sigma)$ weighted by $N_{k/\QQ}(\fd_G(\pi))^{-s}$ is $\Phi_{\bar\pi,G}^{\mathrm{sur}}(s;\cU_\Sigma) = \sum_{G' \in \cL(G,H),\, [c_{\bar\pi,G'}]=0} \mu_{\cL}(G',G)\, \Phi_{\bar\pi,G'}(s;\cU_\Sigma)$, where subgroups with $A_{\min} \not\subseteq A' := G' \cap A$ have pole order strictly below $b_\cB$ at $s = 1/a$. For each surviving $G'$, Proposition~\ref{prop:tamagawa} applied to $\Phi_v(x_v;s) := \bOne_{U_v}(x_v)\, q_v^{-v(\fd_G(x_v))s}$ gives, for $\RePart(s) > 1/a$,
+\[
+  \Phi_{\bar\pi,G'}(s;\cU_\Sigma) \;=\; \frac{|A'|}{|H^0(k,(A'_{\bar\pi})^*)|} \sum_{\alpha \in H^1_{\mathrm{ur},S_K}(G_k,(A'_{\bar\pi})^*)} \prod_v \widehat{\Phi}_{v,G'}(\alpha_v;s).
+\]
+By Lemma~\ref{lem:integrality}(3)--(4) and Lemma~\ref{lem:factorization}, only $\alpha \in \cA_{\max}(\bar\pi,A')$ has a pole of order $b_\cB$ at $s = 1/a$. Let
+\begin{align*}
+  \cT_{\bar\pi,G'}(\AAdel_k;\cU_\Sigma)^{\cA_{\max}(\bar\pi,A')} := \biggl\{&(x_v)_v \in \cT_{\bar\pi,G'}(\AAdel_k) \cap \cU_\Sigma : \\
+  &\prod_v e\bigl(\langle \alpha_v,\, x_v - [\pi_{0,G',v}]\rangle_v\bigr) = 1 \;\forall \alpha \in \cA_{\max}(\bar\pi,A')\biggr\},
+\end{align*}
+which is independent of the global reference lift $\pi_{0,G'}$ by global Tate reciprocity. By Fubini--Tonelli and character orthogonality on the finite abelian group $\cA_{\max}(\bar\pi,A')$,
+\[
+  \sum_{\alpha \in \cA_{\max}(\bar\pi,A')} \prod_v \widehat{\Phi}_{v,G'}(\alpha_v;s) \;=\; |\cA_{\max}(\bar\pi,A')| \int_{\cT_{\bar\pi,G'}(\AAdel_k;\cU_\Sigma)^{\cA_{\max}(\bar\pi,A')}} N_{k/\QQ}(\fd_G(x))^{-s}\, d\mu(x).
+\]
+Multiplying by $(s - 1/a)^{b_\cB}$ and letting $s \to (1/a)^+$ defines the finite Tamagawa residue
+\begin{equation}\label{eq:tamagawa-residue}
+  \tau_{\mathrm{Tam}, A_{\min}}^{(b_\cB)}\!\Bigl(\cT_{\bar\pi,G'}(\AAdel_k;\cU_\Sigma)^{\cA_{\max}(\bar\pi,A')}\Bigr)
+  := \lim_{s \to (1/a)^+} \left(s - \frac{1}{a}\right)^{b_\cB} \int_{\cT_{\bar\pi,G'}(\AAdel_k;\cU_\Sigma)^{\cA_{\max}(\bar\pi,A')}} N_{k/\QQ}(\fd_G(x))^{-s}\, d\mu(x).
+\end{equation}
+Extracting the $(\log X)^{b_\cB - 1}$ coefficient via $\Res_{s=1/a}(\frac{X^s}{s}\frac{R}{(s-1/a)^{b_\cB}}) = \frac{a R}{(b_\cB - 1)!} X^{1/a}(\log X)^{b_\cB - 1} + \cdots$, summing over $\bar\pi \in \cB_{\max}$ (absolutely convergent by Theorem~\ref{thm:universal-concentrated}), and dividing by $|\Aut(G,\Omega)|$ yields~\eqref{eq:intro-tamagawa}. When $\langle A_{\min} \rangle = A$, no proper $G' < G$ contains $A_{\min}$ and surjects onto $H$, so only $G' = G$ survives.
+\end{proof}
+
+\medskip\noindent\textbf{Verified Classical and Loughran--Santens Benchmarks.}
+\begin{enumerate}
+  \item \emph{$G = C_2$ over $\QQ$:} $a = 1$, $b^* = 1$, $|A| = 2$, $|\Aut(C_2)| = 1$, $|H^0(\QQ,\mu_2)| = 2$, $\cA_{\max} = \{0\}$; prefactor $\frac{1 \cdot 2}{0!\, 1 \cdot 2} = 1$, $\widehat{\Phi}_\infty(0) = 1$, $\widehat{\Phi}_2(0) = 1 + 4^{-s} + 2\cdot 8^{-s}$ (value $\frac{3}{2}$ at $s = 1$), $\prod_{p > 2}(1 + p^{-s}) = (1 + 2^{-s})^{-1}\zeta(s)/\zeta(2s)$, yielding $\frac{3}{2}\cdot\frac{2}{3}\cdot\frac{6}{\pi^2} = \frac{6}{\pi^2}$.
+  \item \emph{$G = C_3$ over $\QQ$:} $a = 2$, $b^* = 1$, $|A| = 3$, $|\Aut(C_3)| = 2$, $|H^0(\QQ,\mu_3)| = 1$, $\cA_{\max} = \{0\}$; prefactor $\frac{2 \cdot 3}{0!\, 2 \cdot 1} = 3$, $\widehat{\Phi}_\infty(0) = \frac{1}{3}$, $\widehat{\Phi}_3(0) = 1 + 2\cdot 3^{-4s}$, $\widehat{\Phi}_p(0) = 1 + 2p^{-2s}$ ($p \equiv 1 \pmod 3$) and $1$ ($p \equiv 2 \pmod 3$), matching Cohn's exact cubic constant~\cite{Coh54}.
+  \item \emph{Concentrated non-abelian $D_4 = C_2^2 \rtimes C_2 \subseteq S_4$ over $\QQ$:} $A = V_4 = \langle (13),(24)\rangle$, $a_G(V_4) = 1 < 2 = a_G(D_4 \setminus V_4)$, $\langle A_{\min} \rangle = V_4$, $b^* = 1$, $|A| = 4$, $|\Aut(D_4,\Omega)| = 4$. For every quadratic field $K/\QQ$ ($\bar\pi : G_\QQ \twoheadrightarrow C_2$, discriminant $D_K$, signature $(r_1(K),r_2(K))$), $A_{\bar\pi} \cong \Ind_{G_K}^{G_\QQ}\FF_2$ and $A_{\bar\pi}^* \cong \Ind_{G_K}^{G_\QQ}\mu_2$, so by Shapiro's lemma $|H^0(\QQ,A_{\bar\pi}^*)| = |H^0(K,\mu_2)| = 2$, $\cA_{\max}(\bar\pi,V_4) = \{0\}$ (as $\Stab_{G_\QQ}^\star((13)) = G_K$, forcing triviality in $H^1(G_K,\mu_2) \cong H^1(G_\QQ,A_{\bar\pi}^*)$), and $\cT_{\bar\pi}(\AAdel_\QQ) \cong H^1(\AAdel_K,\FF_2)$ with local measure $\mu_w^{(K)}(\{x_w\}) = \frac{1}{2}$. By the discriminant tower law $D_{L/\QQ} = D_K^2 N_{K/\QQ}(\fd_{L/K})$, each real place of $K$ contributes $\frac{2}{2} = 1$, each complex place contributes $\frac{1}{2}$ (product $2^{-r_2(K)}$), and at every finite place $w$ of $K$ of norm $N(w) := N_{K/\QQ}(w)$ (including wild places $w \mid 2$ by Serre's degree-$2$ local mass formula~\cite{Ser78}: $\sum_{\text{ram } E/K_w} N(w)^{-v_w(\fd_{E/K_w})} = 2 N(w)^{-1}$), $\widehat{\Phi}_w^{(K)}(0;1) = \frac{1}{2}(2 + 2 N(w)^{-1}) = 1 + N(w)^{-1}$. Hence $\tau_{\mathrm{Tam}}^{(1)} = |D_K|^{-2} 2^{-r_2(K)} \lim_{s \to 1^+}(s-1)\prod_w(1 + N(w)^{-s}) = \frac{2^{-r_2(K)}\Res_{s=1}\zeta_K(s)}{|D_K|^2\zeta_K(2)}$. Multiplying by the prefactor $\frac{1 \cdot 4}{0!\, 4 \cdot 2} = \frac{1}{2}$ and summing over all quadratic fields $K/\QQ$ recovers
+  \[
+    c^*(\QQ, D_4) \;=\; \frac{1}{2} \sum_{[K:\QQ]=2} \frac{2^{-r_2(K)} \Res_{s=1}\zeta_K(s)}{|D_K|^2 \zeta_K(2)},
+  \]
+  matching Cohen--Diaz y Diaz--Olivier~\cite[Corollary~1.2 \& Theorem~1.3]{CDDO02} and Loughran--Santens~\cite{LS24} factor for factor.
+\end{enumerate}
+
+\begin{remark}[Comparison with the stacky Brauer group of Loughran--Santens]\label{rem:brauer-comparison}
+Proposition~\ref{prop:tamagawa} and Theorem~\ref{thm:tamagawa}(3) express the exact leading residue via the \emph{finite} maximal-pole dual Selmer subgroup $\cA_{\max}(\bar\pi,A') \le H^1_{\mathrm{ur},S_K}(G_k,(A'_{\bar\pi})^*)$ rather than the full algebraic stacky unramified Brauer group $\Br_{\mathrm{unr},A_{\min}}(B A'_{\bar\pi})/\Br(k)$ of~\cite{LS24}. While both agree in the benchmarks above ($C_2, C_3, D_4$), they differ in general for two distinct structural reasons:
+\begin{enumerate}
+  \item \emph{(Classes unramified only along $A_{\min}$, e.g., $C_4/\QQ$.)} For $A = C_4$ over $\QQ$, $A_{\min} = 2C_4 \cong C_2$. For every odd prime $q$, the class $\alpha = [q^2] \in H^1(\QQ,\mu_4) \cong \QQ^\times/(\QQ^\times)^4$ satisfies $2\alpha = 1$, so it pairs trivially along $A_{\min}$ at $q$ (making the algebraic group of classes unramified along $A_{\min}$ infinite), yet $v_q(q^2) = 2 \not\equiv 0 \pmod 4$ means $\alpha_q \notin H^1_{\mathrm{ur}}(\QQ_q,\mu_4)$ and $\alpha_q$ pairs nontrivially with $H^1_{\mathrm{ur}}(\QQ_q,C_4)$; by Proposition~\ref{prop:tamagawa}(1), $\widehat{\Phi}_q(\alpha_q) = 0$, so such classes drop out of $H^1_{\mathrm{ur},S_K}$ and never enter $\cA_{\max}$.
+  \item \emph{(Geometric cup-product classes, e.g., $C_2 \times C_2$.)} For non-cyclic abelian $A$, the geometric stacky Brauer group $\Br(B A_{\overline{k}}) \cong H^2(A,\overline{k}^\times)$ (the Schur multiplier, cyclic of order $2$ for $C_2 \times C_2$ via $\Lambda^2 A^* \hookrightarrow H^2(A,\overline{k}^\times)$) contains nontrivial geometric classes beyond linear Pontryagin characters in $H^1(k,A^*)$ (note that for $C_2 \times C_2$ itself this geometric class vanishes in the unramified Brauer group $\Br_{\mathrm{unr}}(B(C_2 \times C_2))$ by~\cite[Lemma~10.21]{LS24}, whereas in general non-cyclic abelian towers Schur-multiplier classes require separate treatment).
+\end{enumerate}
+Thus $\cA_{\max}(\bar\pi,A')$ is the exact, canonically finite analytic group governing the leading residue of $\Phi_{\bar\pi,G'}(s)$ at $s = 1/a$.
+\end{remark}
+
+\section{Power-Saving Downstairs Radical-Discriminant Asymptotics}\label{sec:radical}
+
+To avoid upstairs-norm distortion across intermediate fields (for instance, an inert prime $p$ ramifying in a quadratic extension of a quadratic field contributes $p^2$ upstairs but only $p$ to the downstairs radical over $\QQ$), we define all radical-discriminant invariants strictly \emph{downstairs} in $\cO_k$.
+
+For a faithful permutation group $G \subseteq S_n$ in an abelian-by-$H$ sequence $1 \to A \to G \xrightarrow{q} H \to 1$ ($A$ finite abelian of exponent $e$) and $\pi \in \Sur(G_k,G)$ lifting $\bar\pi := q \circ \pi$, write $\widetilde{K} := \overline{k}^{\ker\bar\pi}$ and $E_\pi := \overline{k}^{\ker\pi}$. Because $G \subseteq S_n$ is faithful, a finite place $v$ of $k$ divides $\fd_G(\pi)$ if and only if $\pi(I_v) \neq \{1\}$, if and only if $v \mid \fd_{E_\pi/k}$. Define the coprime squarefree ideals in $\cO_k$:
+\[
+  R(\bar\pi) := \prod_{v \mid \fd_{\widetilde{K}/k}} v, \quad r(\bar\pi) := N_{k/\QQ}(R(\bar\pi)), \qquad
+  R_{\mathrm{new}}(\pi) := \prod_{\substack{v \nmid R(\bar\pi) \\ v \mid \fd_G(\pi)}} v, \quad t(\pi) := N_{k/\QQ}(R_{\mathrm{new}}(\pi)),
+\]
+so that $\rad(\fd_G(\pi)) = \rad(\fd_{E_\pi/k}) = R(\bar\pi) \cdot R_{\mathrm{new}}(\pi)$ and $N_{k/\QQ}(\rad(\fd_G(\pi))) = r(\bar\pi) \cdot t(\pi)$ identically. Figure~\ref{fig:radical} displays the resulting error-exponent spectrum across all regimes of Theorem~\ref{thm:radical} and Corollary~\ref{cor:hybrid-disc-rad}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{./fig4_radical_spectrum.pdf}
+  \caption{Downstairs radical-discriminant error exponents $\theta$ in $O(X^{\theta + \varepsilon})$ across Theorem~\ref{thm:radical} and Corollary~\ref{cor:hybrid-disc-rad}: from the universal sharp bound $X^{1+\varepsilon}$ for all faithful $G \subseteq S_d$, through power-saving hybrid towers ($w > 1$ or $a(H) \ge 2$) and marked split-radical direct products (where the positive savings $\delta(w), \delta' > 0$ are shown schematically), down to the exact square-root barrier $\theta = 1/2$ ($O(|D_{\widetilde{K}}|^\varepsilon Y^{1/2+\varepsilon})$) for all abelian groups and twisted abelian fibers.}
+  \label{fig:radical}
+\end{figure}
+
+\begin{corollary}[Hybrid base-discriminant and downstairs new-radical height for $a(H) \ge 2$]\label{cor:hybrid-disc-rad}
+Let $1 \to A \to G \to H \to 1$ be a realizable abelian-by-$H$ extension over $k$ where $H \subseteq S_m$ is faithful transitive with $a(H) \ge 2$, and let $K_{\bar\pi}/k$ be the degree-$m$ stem field of $\bar\pi$. Then $N_{k/\QQ}(\fd_{K_{\bar\pi}/k}) \gg_{k,H} r(\bar\pi)^{a(H)}$ with $w := a(H) \ge 2 > 1$, and there exist $\delta = \delta(k,G) > 0$ and a polynomial $P_{k,G}^{\mathrm{disc\text{-}rad}}$ of exact degree $b_{\mathrm{rad}}^*(k,G) - 1$ (and $b_{\mathrm{rad,gen}}(k,G) - 1$ upon removing accumulating strata whenever nonempty) such that
+\[
+  \#\bigl\{\pi \in \Sur(G_k,G) : N_{k/\QQ}(\fd_{K_{\bar\pi}/k}) \cdot t(\pi) \le X\bigr\} \;=\; X \cdot P_{k,G}^{\mathrm{disc\text{-}rad}}(\log X) + O_{k,G}\!\bigl(X^{1 - \delta}\bigr).
+\]
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:radical} and Corollary~\ref{cor:hybrid-disc-rad}]
+(1) For any $\pi \in \Sur(G_k,G)$, $E_\pi := \overline{k}^{\ker\pi}$ has degree $|G|$ over $k$ with $\rad(\fd_{E_\pi/k}) = \rad(\fd_G(\pi))$, and each Galois field supports at most $|G|!$ surjections. For any squarefree ideal $\fm \subseteq \cO_k$, Lemma~\ref{lem:base-transfer}(4) with $M := N_{k/\QQ}(\fm)$ gives $\#\{\pi \in \Sur(G_k,G) : \rad(\fd_G(\pi)) \mid \fm\} \ll_{k,G,\varepsilon} N_{k/\QQ}(\fm)^\varepsilon$. Summing over squarefree $\fm$ with $N_{k/\QQ}(\fm) \le X$ yields $N_{\mathrm{rad}}(k,G;X) \ll_{k,G,\varepsilon} X^{1+\varepsilon}$.
+
+(2) Fix a liftable $\bar\pi : G_k \twoheadrightarrow H$ and a reference lift $\pi_0 \in \Lift(G_k,\bar\pi)$ (ramified outside $S_K := \{v : v \mid e|G|\fd_{\widetilde{K}/k} D_k \infty\}$ at a finite set $T_0$ with tame inertia $g_{0,v}$), and apply Proposition~\ref{prop:tamagawa} to the factorizable weight $\Phi_v(x_v;s)$ of $t(\pi)^{-s}$:
+\begin{itemize}
+  \item At $v \mid \infty$, $\Phi_v \equiv 1$, so $|\widehat{\Phi}_v(\alpha_v;s)| \le |A|$.
+  \item At $v \in S_K^{\mathrm{fin}}$, $v \mid R(\bar\pi)$ implies $\Phi_v \equiv 1$, while wild $v \nmid R(\bar\pi)$ has $|\Phi_v| \le 1$ on $\RePart(s) \ge 0$; thus $|\widehat{\Phi}_v(\alpha_v;s)| \le |H^1(k_v,A_{\bar\pi})|/|H^0(k_v,A_{\bar\pi})| \le |A|\cdot |A_{\bar\pi}|_v^{-1}$. Multiplying over $S_K$ gives $\prod_{v \in S_K}|\widehat{\Phi}_v(\alpha_v;s)| \ll_{k,G,\varepsilon_1} r(\bar\pi)^{\varepsilon_1} \le D_{\widetilde{K}}^{\,\varepsilon_1}$ on $\RePart(s) \ge 0$.
+  \item At $v \notin S_K$, $\Phi_v = 1$ on $H^1_{\mathrm{ur}}(k_v,A_{\bar\pi})$ and $q_v^{-s}$ outside it. By Proposition~\ref{prop:tamagawa}(1)--(2), $\prod_v \widehat{\Phi}_v(\alpha_v;s)$ vanishes unless $\alpha \in H^1_{\mathrm{ur},S_K}(G_k,A_{\bar\pi}^*)$, in which case $\widehat{\Phi}_v(\alpha_v;s) = (\alpha_v(\Frob_v)(g_{0,v}))^{-1}(1 + f_\alpha(\Frob_v) q_v^{-s})$ with $f_\alpha(\Frob_v) := \sum_{g \in (A\setminus\{1\})(-1)^{\Frob_v}} \alpha_v(\Frob_v)(g)$.
+\end{itemize}
+Pulling out $\eta_{\pi_0}(\alpha) = \prod_{v \in T_0}(\alpha_v(\Frob_v)(g_{0,v}))^{-1} \in \mu_e$ and expanding $f_\alpha = b_{\mathrm{rad},\alpha}(\bar\pi,A)\bOne + \sum_{\chi \neq \bOne} \lambda_\alpha(\chi)\chi$ on $\cG_\alpha = \Gal(E_\alpha/k)$ ($b_{\mathrm{rad},\alpha} \in \ZZ_{\ge 0}$ by Lemma~\ref{lem:integrality}) yields
+\[
+  \widehat{\Phi}_{\bar\pi}(\alpha;s) \;=\; \eta_{\pi_0}(\alpha)\, \zeta_k(s)^{b_{\mathrm{rad},\alpha}(\bar\pi,A)} \Bigl(\prod_{\chi \neq \bOne} L(s,\chi)^{\lambda_\alpha(\chi)}\Bigr) E_{\alpha,\bar\pi}(s).
+\]
+Crucially, because $1 + f_\alpha(\Frob_v)q_v^{-s}$ has \emph{no} intermediate powers between $q_v^{-s}$ and $q_v^{-2s}$, the Euler factors of $E_{\alpha,\bar\pi}(s)$ at $q_v > (4|A|)^2$ are $1 + O_{k,G}(q_v^{-2\sigma})$, converging absolutely on $\RePart(s) > \frac{1}{2}$, with $|E_{\alpha,\bar\pi}(\sigma+it)| \ll_{\sigma,\varepsilon_1} D_{\widetilde{K}}^{\,2\varepsilon_1}$ uniformly for $\sigma \ge \frac{1}{2} + \varepsilon_1$. By Theorem~\ref{thm:artin-grh} and Lemma~\ref{lem:conductor-selmer}(3), $|L(\sigma+it,\chi)^{\lambda_\alpha(\chi)}| \ll_{\sigma,\varepsilon_1} D_{\widetilde{K}}^{\,C_1\varepsilon_1}(|t|+2)^{\varepsilon_1}$ on $\sigma \ge \frac{1}{2} + \varepsilon_1$.
+
+Applying the smooth Mellin sandwich $\psi_{\pm,\Delta}$ of Theorem~\ref{thm:perron} with $\Delta := \frac{1}{4} Y^{-1/2} \in (0, 1/4]$ ($Y \ge 2$) and shifting from $\RePart(s) = 2$ to $\sigma_0 := \frac{1}{2} + \varepsilon_1$, the residue at $s = 1$ gives $Y P_{\bar\pi,\alpha}^{\mathrm{rad}}(\log Y) + O(D_{\widetilde{K}}^{\,C'_2\varepsilon_1} Y^{1/2 + \varepsilon_1})$ while the shifted vertical integral is bounded by
+\[
+  \ll_{k,G,\varepsilon_1} D_{\widetilde{K}}^{\,(C_1+2)\varepsilon_1} Y^{1/2+\varepsilon_1} \int_{-\infty}^\infty (|t|+2)^{\varepsilon_1}(1+|t|)^{-1}(1 + Y^{-1/2}|t|)^{-2}\,dt
+  \;\ll\; D_{\widetilde{K}}^{\,(C_1+2)\varepsilon_1} Y^{1/2+2\varepsilon_1}.
+\]
+Summing over $\alpha \in H^1_{\mathrm{ur},S_K}(G_k,A_{\bar\pi}^*)$ (size $\ll D_{\widetilde{K}}^{\,\varepsilon_1}$ by Lemma~\ref{lem:conductor-selmer}(4)), applying $\cL(G,H)$ M\"obius inversion with Chebotarev + Jordan's lemma at auxiliary unramified primes (leaving $t(\pi)$ invariant), and rescaling $\varepsilon_1$ yields $O_{k,G,\varepsilon}(D_{\widetilde{K}}^{\,\varepsilon} Y^{1/2+\varepsilon})$.
+
+(3)(a) Fix $w > 1$ and $\eta := \min(\frac{1}{4(w+1)}, \frac{1}{8|H|}) > 0$. For $r(\bar\pi) > X^\eta$ ($r(\bar\pi)^w \le X$), setting $Y := X/r(\bar\pi)^w \ge 1$ and summing Lemma~\ref{lem:base-transfer}(4) over $1 \le t \le Y$ bounds each fiber by $\ll_{\varepsilon_0} r(\bar\pi)^{\varepsilon_0} Y^{1+\varepsilon_0}$; dyadic summation using Part~(1) ($\#\{\bar\pi : r(\bar\pi) \le 2R\} \ll R^{1+\varepsilon_0}$) with $\varepsilon_0 := (w-1)\eta/6$ bounds the tail by $O(X^{1 - (w-1)\eta/2})$. For $r(\bar\pi) \le X^\eta$ ($X \ge 16$), $Y \ge X^{3/4} \ge 2$, so Part~(2) applies verbatim; choosing a separate $\varepsilon_1 > 0$ with $(|H| + 2)\varepsilon_1 \le \min(\eta, (w-1)/4)$ and using $|D_{\widetilde{K}/\QQ}| \ll r(\bar\pi)^{|H|}$ (Lemma~\ref{lem:conductor-selmer}(2)), the error sum is $O(X^{1/2+2\eta}) = O(X^{7/8})$, and the main-term series converges absolutely with tail $O(X^{1 - (w-1)\eta/2})$. Taking $\delta := \min(\frac{(w-1)\eta}{2}, \frac{1}{8}) > 0$ proves (3)(a).
+
+For Corollary~\ref{cor:hybrid-disc-rad}, set $D_K(\bar\pi) := N_{k/\QQ}(\fd_{K_{\bar\pi}/k})$ and split the sum at $D_K(\bar\pi) \le X^\eta$ with $\eta := \min(\frac{1}{4}, \frac{1}{8|H|})$. Since $D_K(\bar\pi) \gg_{k,H} r(\bar\pi)^{a(H)}$ with $a(H) \ge 2$, Lemma~\ref{lem:base-transfer}(1) gives $\#\{\bar\pi : D_K(\bar\pi) \le R\} \ll_{\varepsilon_0} R^{1/a(H)+\varepsilon_0} \le R^{1/2+\varepsilon_0}$, so dyadic summation over the tail $D_K(\bar\pi) > X^\eta$ bounds its contribution by $O(X^{1 - \eta/4})$. For $D_K(\bar\pi) \le X^\eta$ ($X \ge 16$), $Y := X/D_K(\bar\pi) \ge X^{3/4} \ge 2$, so Part~(2) applies verbatim; using $|D_{\widetilde{K}/\QQ}| \ll r(\bar\pi)^{|H|} \ll D_K(\bar\pi)^{|H|/a(H)}$ (Lemma~\ref{lem:conductor-selmer}(2)) and a small $\varepsilon_1 > 0$, both the error sum and the main-term truncation tail are $O(X^{1 - \delta})$ for an explicit $\delta = \delta(k,G) > 0$.
+
+(3)(b) Follows verbatim from Theorem~\ref{thm:critical-split} with $c_H = c_A = c_{\mathrm{rad}}$ and $w_1 = w_2 = a = 1$: Proposition~\ref{prop:closure}(1) and Remark~\ref{rem:admissible-weights} place $(A,c_{\mathrm{rad}})$ (and $(H,c_{\mathrm{rad}})$ whenever $H$ is abelian) in $\cP(k)$ with arbitrary finite local conditions and abelian quotients, while Part~(2) sharpens the single-fiber saving to $\frac{1}{2} - \varepsilon$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+The uniform-in-$K$ Poitou--Tate and zero-branch-cut Perron framework developed in Sections~\ref{sec:foundation}--\ref{sec:perron} resolves power-saving Strong Malle--Loughran--Santens asymptotics across the entire concentrated abelian-by-$H$ landscape and into critical non-concentrated direct products. Three natural open frontiers stand out for future work:
+
+\begin{enumerate}
+  \item \emph{Non-abelian concentrated fibers and simple-by-simple towers.} Theorem~\ref{thm:universal-concentrated} relies on abelian Poitou--Tate duality for the kernel $A \trianglelefteq G$. Extending uniform power savings to non-abelian minimal-index kernels---such as $S_3^r \trianglelefteq G$ (where ALOWW~\cite{ALOWW25} obtained leading-order asymptotics), octic $D_8$ fields containing $\QQ(i)$ (where minimal-index reflections generate non-abelian $D_4 \trianglelefteq D_8$ and Alberts--Grundman--Mandal--Slamen--Tucker~\cite{AGMST26} obtained $O(X^{1/3}/\log X)$ savings and verified the Loughran--Santens constant), or simple-by-simple towers---will require uniform-in-$K$ geometric orbit-counting or automorphic base-change inputs over varying base fields $\widetilde{K}$.
+  \item \emph{Unweighted ($w = 1$) downstairs radical asymptotics for non-abelian towers.} Theorem~\ref{thm:radical}(3)(a) achieves power-saving asymptotics for $r(\bar\pi)^w t(\pi) \le X$ for every $w > 1$, while Alberts--Bucur~\cite[Theorem~1.12(b)]{AB26} (combined with~\cite{Alp26}) gives unweighted radical-discriminant power savings with ineffective $(b,c)$ for nilpotency class-$2$ groups. The general boundary $w = 1$ (ordering non-abelian extensions by the unweighted downstairs radical $r(\bar\pi) t(\pi) \le X$ with explicit polynomial degree and positive leading coefficient) sits at a critical tie between base and fiber radicals and connects directly to the anticanonical height conjecture on classifying stacks $BG$~\cite{LS26}. Motivated by the uniformity of Theorem~\ref{thm:radical}(2) and our critical convolution engine in Section~\ref{sec:products}, we expect:
+  \begin{conjecture}\label{conj:unweighted-radical}
+  Let $1 \to A \to G \to H \to 1$ be a realizable abelian-by-$H$ extension over a number field $k$ such that $(H, c_{\mathrm{rad}})$ satisfies Abelian-Quotient-Stable Axiom~$(P_\delta)$ over $k$ (for instance, when $H$ is finite abelian). Then there exist $\delta = \delta(k,G) > 0$ and a nonzero polynomial $P_{k,G}^{\mathrm{rad}} \in \RR[u]$ with positive leading coefficient such that $N_{\mathrm{rad}}(k,G;X) = X P_{k,G}^{\mathrm{rad}}(\log X) + O_{k,G}(X^{1-\delta})$.
+  \end{conjecture}
+  \item \emph{Bridging $\cA_{\max}$ and the stacky Brauer--Manin obstruction.} Remark~\ref{rem:brauer-comparison} isolates the exact discrepancy between the canonically finite analytic Selmer subgroup $\cA_{\max}(\bar\pi,A')$ and the algebraic/geometric stacky Brauer group of Loughran--Santens~\cite{LS24}. Characterizing precisely when the Schur multiplier $H^2(A,\overline{k}^\times)$ induces a nontrivial arithmetic obstruction across non-cyclic abelian towers (as in the recent Heisenberg study of Miller--Santens~\cite{MS26}) remains an inviting problem.
+\end{enumerate}
+
+\appendix
+\section{Base-Field Transfer, Artin Lindel\"of Bounds, and Conductor Estimates}\label{app:analytic}
+
+This appendix supplies the complete proofs of Lemma~\ref{lem:base-transfer}, Theorem~\ref{thm:artin-grh}(2)--(3), and Lemma~\ref{lem:conductor-selmer} from Section~\ref{sec:foundation} (Theorem~\ref{thm:artin-grh}(1) having been proved directly in Section~\ref{sec:foundation}).
+
+\begin{proof}[Proof of Lemma~\ref{lem:base-transfer}]
+By the discriminant tower law in $\QQ \subseteq k \subseteq K$ ($[k:\QQ] = d_0$, $[K:k] = m$, $d = d_0 m$),
+\begin{equation}\label{eq:tower-law}
+  |D_{K/\QQ}| \;=\; |D_k|^m \cdot N_{k/\QQ}(\fd_{K/k}).
+\end{equation}
+Parts~(2), (3), and~(5) follow immediately from~\eqref{eq:tower-law} and Theorem~A1(c), (b), and~(e) at degree $d = d_0 m$ with cutoffs $X_\QQ = |D_k|^m X$ and $D_\QQ = |D_k|^m D$.
+
+\emph{Part~(4).} If every prime $v \mid \fd_{K/k}$ divides $M\cO_k$, then every rational prime $p \mid N_{k/\QQ}(\fd_{K/k})$ divides $M$, so by~\eqref{eq:tower-law} every rational prime $p \mid D_{K/\QQ}$ divides $|D_k|M$. Applying Theorem~A1(a) with $m_\QQ = |D_k|M$ gives Part~(4).
+
+\emph{Part~(1) (Block-cycle index inequality, valid for arbitrary non-Galois $k/\QQ$).} Let $K \in \cF_{m,k}(a;X)$. We claim every $\sigma \in G_\QQ$ satisfies either $\ind_{K/\QQ}(\sigma) = 0$ or $\ind_{K/\QQ}(\sigma) \ge a$. Let $\Omega := \Hom_\QQ(K,\overline{\QQ})$ ($|\Omega| = d_0 m$) and $\Omega_k := \Hom_\QQ(k,\overline{\QQ})$ ($|\Omega_k| = d_0$). Restriction $\pi : \Omega \to \Omega_k$ is $G_\QQ$-equivariant with fibers of size $m$. Decompose $\Omega_k$ into $\langle\sigma\rangle$-orbits $\mathcal{O}_1,\dots,\mathcal{O}_s$ of lengths $r_1,\dots,r_s \ge 1$.
+\begin{itemize}
+  \item If some $r_j \ge 2$, then every $\langle\sigma\rangle$-orbit in $\pi^{-1}(\mathcal{O}_j)$ projects onto $\mathcal{O}_j$ and has length $r_j c_i$ ($\sum_{i=1}^t c_i = m$, $t \le m$), contributing $\sum_{i=1}^t(r_j c_i - 1) = r_j m - t \ge (r_j - 1)m \ge m > a$ (since $a \le m - 1$), so $\ind_{K/\QQ}(\sigma) > a$.
+  \item If every $r_j = 1$, then $\sigma$ fixes $\iota(x)$ for every $\iota \in \Omega_k$ and $x \in k$, stabilizing each fiber $\pi^{-1}(\iota)$. If $\sigma$ acts nontrivially on some $\pi^{-1}(\iota)$, extend $\iota$ to $\gamma \in G_\QQ$. Then $\Phi_\gamma : \Hom_k(K,\overline{\QQ}) \xrightarrow{\sim} \pi^{-1}(\iota)$, $\psi \mapsto \gamma \circ \psi$, intertwines $\tau := \gamma^{-1}\sigma\gamma$ with $\sigma|_{\pi^{-1}(\iota)}$. For every $x \in k$, $\tau(x) = \gamma^{-1}(\sigma(\iota(x))) = \gamma^{-1}(\iota(x)) = x$, so $\tau \in G_k$ acts nontrivially on $\Hom_k(K,\overline{\QQ})$, giving $\ind_{K/\QQ}(\sigma) \ge \ind(\sigma|_{\pi^{-1}(\iota)}) = \ind_{K/k}(\tau) \ge a$.
+\end{itemize}
+Applying Theorem~A1(d) at $X_\QQ = |D_k|^m X$ yields Part~(1).
+
+\emph{Part~(6) (Dual Selmer bound via inflation--restriction and global CFT).} From
+\[
+  0 \longrightarrow H^1(\Gal(L/K), A^*) \xrightarrow{\;\infl\;} H^1(G_K, A^*) \xrightarrow{\;\res\;} H^1(G_L, A^*),
+\]
+the kernel has size $\le |A|^{[L:K]}$, and $\res(H^1_{\mathrm{ur},S}(G_K,A^*)) \subseteq \Hom_{\mathrm{ur},S_L}(G_L,A^*)$. Let $J_L$ be the idele group of $L$, $U := \prod_{w \mid \infty} L_w^\times \times \prod_{w \nmid \infty} \cO_{L_w}^\times$, and $V_{S_L} := \prod_{w \notin S_L \cup \infty} \cO_{L_w}^\times$. By global class field theory, $J_L/(L^\times V_{S_L}) \to G_L^{\mathrm{ab},S_L}$ has dense image, so with $A^* \cong \prod_{j=1}^r \ZZ/e_j\ZZ$,
+\[
+  \bigl|\Hom_{\mathrm{ur},S_L}(G_L,A^*)\bigr| \;\le\; \prod_{j=1}^r \bigl|J_L / (L^\times V_{S_L} J_L^{e_j})\bigr|.
+\]
+Applying $M \mapsto M/e_j M$ to $1 \to U/(V_{S_L}(U \cap L^\times)) \to J_L/(L^\times V_{S_L}) \to \Cl(\cO_L) \to 1$ gives
+\[
+  \bigl|J_L/(L^\times V_{S_L} J_L^{e_j})\bigr| \;\le\; \bigl|(U/V_{S_L})/(U/V_{S_L})^{e_j}\bigr| \cdot \bigl|\Cl(\cO_L)[e_j]\bigr|.
+\]
+Each archimedean place contributes at most $2$; each finite place $w \in S_L$ lying over $p$ with local degree $n_w = [L_w:\QQ_p]$ has $\cO_{L_w}^\times \cong \mu_{q_w - 1} \times \mu_{p^{a_w}} \times \ZZ_p^{n_w}$, so with $t_p := v_p(e_j)$ we have
+\[
+  \bigl|\cO_{L_w}^\times/(\cO_{L_w}^\times)^{e_j}\bigr| \;=\; \gcd(q_w-1,e_j)\gcd(p^{a_w},p^{t_p}) p^{t_p n_w} \;\le\; e_j p^{t_p n_w}.
+\]
+Multiplying over $w \in S_L$ (using $\sum_{w \mid p} n_w = [L:\QQ]$) yields $\prod_{w \in S_L}|\cO_{L_w}^\times/(\cO_{L_w}^\times)^{e_j}| \le e_j^{|S_L| + [L:\QQ]}$. Combining over $j = 1,\dots,r$ yields the first inequality of Part~(6), and applying Theorem~A1(e) with $g' = \max(r(g+1)-1,0)$ yields the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:artin-grh}(2)--(3)]
+Part~(1) was established in Section~\ref{sec:foundation}. We now prove Parts~(2) and~(3).
+
+\emph{Step 1 (Convexity bound via functional equation and damped Phragm\'en--Lindel\"of).} By Brauer's induction theorem, $L(s,\rho) = \prod_i L(s,\chi_i)^{m_i}$ ($m_i \in \ZZ$) is a ratio of Hecke $L$-functions of order $\le 1$; being entire by Theorem~A2, Lindel\"of's quotient theorem ensures $L(s,\rho)$ is entire of order $\le 1$ satisfying $\Lambda(s,\rho) := q(\rho)^{s/2}\gamma(s,\rho) L(s,\rho) = \varepsilon(\rho)\Lambda(1-s,\bar\rho)$ ($|\varepsilon(\rho)| = 1$), where $\gamma(s,\rho) = c(\rho)\pi^{-Ns/2}\Gamma(s/2)^{a_+(\rho)}\Gamma((s+1)/2)^{a_-(\rho)}$ ($a_+ + a_- = N$). On $\RePart(s) = \frac{5}{4}$, $|L(\frac{5}{4}+it,\rho)| \le \zeta(\frac{5}{4})^N$; on $\RePart(s) = -\frac{1}{4}$, Stirling's formula gives $|\Gamma(\frac{5}{8}-\frac{it}{2})/\Gamma(-\frac{1}{8}+\frac{it}{2})| \ll (|t|+2)^{3/4}$ and similarly for the shift by $\frac{1}{2}$, yielding $|L(-\frac{1}{4}+it,\rho)| \le A_0^N Q(\rho,t)^{3/4}$. For any $s_0 = \sigma + it_0$ with $\sigma \in [-\frac{1}{4}, \frac{5}{4}]$, applying Phragm\'en--Lindel\"of to $g_{s_0}(s) := L(s,\rho)\exp(N(s-s_0)^2) Q(\rho,t_0)^{-\frac{1}{2}(\frac{5}{4}-s)}$ gives $|g_{s_0}| \le A_1^N$ on both boundary lines, hence at $s = s_0$, and combining with $\sigma > \frac{5}{4}$ yields
+\begin{equation}\label{eq:convexity}
+  \RePart \log L(\sigma + it, \rho) \;\le\; \frac{3}{8}\log Q(\rho,t) + N\log A_2 \qquad \left(\sigma \ge \frac{1}{2},\; t \in \RR\right).
+\end{equation}
+
+\emph{Step 2 (Borel--Carath\'eodory and Hadamard three-circles).} Recall that if $f$ is holomorphic on $|z - z_0| \le R$ with $\RePart f \le M$ on $|z - z_0| = R$, then $|f(z)| \le \frac{2r}{R-r}\max(M,0) + \frac{R+r}{R-r}|f(z_0)|$ for $|z - z_0| \le r < R$ (via Schwarz's lemma on $h = (f - f(z_0))/(2M' - (f - f(z_0)))$). Fix $\eta \in (0,\frac{1}{4})$, $t \in \RR$, $f(z) := \log L(z,\rho)$, $z_0 := 2 + it$, and radii $R_1 := \frac{1}{2}$, $R_2 := \frac{3}{2} - \eta$, $R_3 := \frac{3}{2} - \frac{\eta}{2}$, $R_0 := \frac{3}{2} - \frac{\eta}{4}$. On $|z - z_0| \le R_0$,~\eqref{eq:convexity} and $|f(z_0)| \le N\log\zeta(2) \le N$ give $M_3 := \max_{|z-z_0|=R_3}|f(z)| \le \frac{A_3 N}{\eta}\log Q(\rho,t)$. On $|z - z_0| = R_1$, $M_1 \le N\log\zeta(\frac{3}{2}) \le 2N$. By Hadamard's three-circles theorem, $M_2 := \max_{|z-z_0|\le R_2}|f(z)| \le M_1^{1-\theta} M_3^\theta$ with $\theta = 1 - \frac{\log(R_3/R_2)}{\log(R_3/R_1)} < 1 - \frac{\eta}{5}$ (since $\frac{R_3}{R_2} > 1 + \frac{\eta}{3} \implies \log\frac{R_3}{R_2} > \frac{\eta}{4}$ and $\log\frac{R_3}{R_1} < \log 3 < \frac{5}{4}$). By Minkowski's theorem, either $k \neq \QQ$ ($|D_k| \ge 3$) or $k = \QQ$ ($L^{\ker\rho}/\QQ$ ramifies at some prime $p \ge 2$), so $q(\rho) \ge 2$ and $Q(\rho,t) \ge 4 > e$, giving $\log Q(\rho,t) > 1$ and $(\log Q)^\theta \le (\log Q)^{1-\eta/5}$. This proves~\eqref{eq:logL-bound}; setting $\varepsilon' := \varepsilon/(D_0 d_0)$ and using $\Lambda_0 C_1 u^{1-\eta/5} \le \varepsilon' u + B$ yields~\eqref{eq:lindelof-bound}.
+
+\emph{Step 3 (Part~(3) for $\zeta_k(s)$).} Apply Steps~1--2 to $H_k(z) := \frac{z-1}{z+1}\zeta_k(z)$ (holomorphic on $-\frac{1}{4} \le \RePart(z) \le \frac{5}{4}$, zero-free on $\Omega_{1/2}$ by Theorem~A3, with $|\frac{z-1}{z+1}| < 1$ on $\RePart(z) = \frac{5}{4}$ and $\le 2$ on $\RePart(z) = -\frac{1}{4}$), yielding $|\log H_k(\sigma+it)| \ll_{\eta,k} (\log(|t|+2))^{1-\eta/5}$ on $\sigma \ge \frac{1}{2}+\eta$. On $\Omega_{1/2} \setminus (\frac{1}{2},1]$ with $|s - 1| \ge \frac{\eta}{2}$, $|\log\frac{s-1}{s+1}| \le \log(6/\eta) + \pi \ll_\eta 1$, proving~\eqref{eq:zeta-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:conductor-selmer}]
+\emph{Part~(1).} $M = \widetilde{K}(\zeta_e)$ is Galois over $k$ of degree $\le h\varphi(e)$, and $G_M$ acts trivially on $A^*$, so $N := \ker(\alpha|_{G_M})$ has index $\le |A|$ in $G_M$. For $g \in G_k$ and $h \in G_M$, $\alpha(ghg^{-1}) = \alpha(g) + g\cdot(\alpha(h) + h\cdot\alpha(g^{-1})) = g\cdot\alpha(h)$, so $N \trianglelefteq G_k$, $[E_\alpha:k] \le D_1$, $\alpha$ factors through $\bar\alpha \in Z^1(\Gal(E_\alpha/k), A^*)$, and $E_\alpha/k$ is unramified outside $S_K \cup \infty$.
+
+\emph{Part~(2) (Hensel local different bound).} For any degree-$r$ extension $E/k$ unramified outside $S \cup \infty$ (with $S \supseteq \Sigma$), any finite $v \in S$ over $p$, and any $w \mid v$ in $E$ with ramification index $e_w$, residue degree $f_w$ ($\sum_{w \mid v} e_w f_w = r$), and maximal unramified subextension $T_w/k_v$, the minimal polynomial $f(X) = X^{e_w} + \sum_{j=0}^{e_w-1} c_j X^j \in \cO_{T_w}[X]$ of a uniformizer $\pi_w$ of $E_w$ is Eisenstein, so the terms of $f'(\pi_w)$ have pairwise distinct valuations modulo $e_w$, giving
+\[
+  v_w(\fD_{E_w/k_v}) \;=\; v_w(f'(\pi_w)) \;\le\; e_w - 1 + e_w e(v/p) v_p(e_w).
+\]
+Summing $f_w v_w(\fD_{E_w/k_v})$ over $w \mid v$ yields $v(\fd_{E/k}) \le r - 1$ for $p > r$ and $\le r(1 + d_0\log_2 r)$ for $p \le r$. Multiplying over $v \in S^{\mathrm{fin}}$ (absorbing the finitely many places with $v \in \Sigma$ or $p \le r$ into the implied constant) gives $N_{k/\QQ}(\fd_{E/k}) \ll_{k,r,\Sigma} (\prod_{v \in S^{\mathrm{fin}} \setminus \Sigma} q_v)^{r-1}$ and $|D_{E/\QQ}| \ll_{k,r,\Sigma} (\prod_{v \in S^{\mathrm{fin}} \setminus \Sigma} q_v)^{r-1}$ via the tower law. Specializing to $E = E_\alpha$, $r \le D_1$, and $S = S_K$ yields~\eqref{eq:hensel-disc}.
+
+\emph{Part~(3).} By the conductor--discriminant formula $\fd_{E_\alpha/k} = \prod_{\chi \in \Irr(\Gal(E_\alpha/k))} \ff(\chi)^{\dim\chi}$ and $\dim\chi \le D_1$, every irreducible $\chi$ of $\Gal(E_\alpha/k)$ satisfies $q(\chi) \le |D_{E_\alpha/\QQ}| \le C_{\mathrm{disc}}|D_{K/\QQ}|^{D_1}$. Likewise, for any irreducible representation $\psi$ of $\Gal(E_\alpha/K)$ (resp.\ $\Gal(E_\alpha/\widetilde{K})$), induction invariance of Artin conductors and the conductor--discriminant formula for $E_\alpha/K$ (resp.\ $E_\alpha/\widetilde{K}$) together with the discriminant tower law give $q(\psi) = q(\Ind_{G_K}^{G_k}\psi) \le |D_{E_\alpha/\QQ}| \le C_{\mathrm{disc}}|D_{K/\QQ}|^{D_1}$ (and identically for $\widetilde{K}$).
+
+\emph{Part~(4).} Applying Part~(2) at $\alpha = 0$ bounds $|D_{M/\QQ}| \le C_{\mathrm{disc}}|D_{K/\QQ}|^{D_1}$, hence also $|D_{k(A^*)/\QQ}|$ and $|D_{K(A^*)/\QQ}|$ by $|D_{M/\QQ}|$. Using $|S_K| \le |S_0| + d_0 \omega(N_{k/\QQ}(\fd_{K/k}))$ and $\omega(n) \le \frac{2\log n}{\log\log(n+2)}$ yields $|A|^{[M:k]|S_K|} \ll_\varepsilon N_{k/\QQ}(\fd_{K/k})^{\varepsilon/2}$. Applying Lemma~\ref{lem:base-transfer}(6) with $\frac{D_1}{g+1} \le \frac{\varepsilon}{2}$ gives~\eqref{eq:selmer-eps}.
+\end{proof}
+
+\section{Power-Saving Dirichlet Hyperbola Convolution and Vandermonde Coefficient Decay}\label{app:convolution}
+
+\begin{lemma}[Power-saving Dirichlet hyperbola convolution]\label{lem:hyperbola}
+Let $(a_m)_{m \ge 1}$ and $(b_n)_{n \ge 1}$ be sequences of nonnegative real numbers with partial sums $A(x) := \sum_{m \le x} a_m$ and $B(x) := \sum_{n \le x} b_n$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{(Equal exponents, bilinear error control.)} Suppose that for all $x \ge 1$,
+  \[
+    A(x) = x^\alpha P(\log x) + E_A(x), \qquad B(x) = x^\alpha Q(\log x) + E_B(x),
+  \]
+  where $\alpha > 0$, $P, Q \in \RR[u]$ have degrees $\le r_1 - 1$ and $\le r_2 - 1$ ($r_1, r_2 \ge 1$, allowing $P \equiv 0$ or $Q \equiv 0$) with coefficient sup-norms $\|P\|_\infty, \|Q\|_\infty$, and $|E_A(x)| \le M_A x^{\alpha - \delta_1}$, $|E_B(x)| \le M_B x^{\alpha - \delta_2}$ ($\delta_1, \delta_2 > 0$, $M_A, M_B \ge 0$). Then for every $0 < \delta < \delta_* := \frac{\delta_1\delta_2}{\delta_1+\delta_2}$, there exists $R \in \RR[u]$ of degree $\le r_1 + r_2 - 1$ such that, for all $X \ge 2$,
+  \[
+    \sum_{mn \le X} a_m b_n \;=\; X^\alpha R(\log X) + O_{\alpha,r_1,r_2,\delta_1,\delta_2,\delta}\!\Bigl((\|P\|_\infty + M_A)(\|Q\|_\infty + M_B)\, X^{\alpha - \delta}\Bigr).
+  \]
+  Moreover, if $\deg P = r_1 - 1$ and $\deg Q = r_2 - 1$ with leading coefficients $c_1, c_2 > 0$, then $\deg R = r_1 + r_2 - 1$ with leading coefficient $c_R = \alpha c_1 c_2 \frac{(r_1-1)!(r_2-1)!}{(r_1+r_2-1)!} > 0$; if $P \equiv 0$ or $Q \equiv 0$, then $\deg R \le \max(r_1,r_2) - 1$.
+  \item \emph{(Asymmetric exponents.)} Suppose $A(x) \le M_A x^{\alpha_1}$ ($0 \le \alpha_1 < \alpha$) and $B(x) = x^\alpha Q(\log x) + E_B(x)$ with $\deg Q \le r_2 - 1$ and $|E_B(x)| \le M_B x^{\alpha - \delta_2}$ ($\delta_2 > 0$). Then for every $0 < \delta < \min(\delta_2, \alpha - \alpha_1)$, $\widetilde{Q}(u) := \sum_{m \ge 1} a_m m^{-\alpha} Q(u - \log m)$ converges absolutely to a polynomial of degree $\le r_2 - 1$ satisfying, for all $X \ge 2$,
+  \[
+    \sum_{mn \le X} a_m b_n \;=\; X^\alpha \widetilde{Q}(\log X) + O_{\alpha,\alpha_1,r_2,\delta_2,\delta}\!\Bigl(M_A(\|Q\|_\infty + M_B)\, X^{\alpha - \delta}\Bigr).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Set $\theta := \frac{\delta_2}{\delta_1+\delta_2} \in (0,1)$, $U := X^\theta$, $V := X^{1-\theta}$ (so $\theta\delta_1 = (1-\theta)\delta_2 = \delta_*$). By Dirichlet's hyperbola identity, $\sum_{mn \le X} a_m b_n = \sum_{m \le U} a_m B(X/m) + \sum_{n \le V} b_n A(X/n) - A(U)B(V)$. In the first sum, substituting $B(X/m) = (X/m)^\alpha Q(\log(X/m)) + E_B(X/m)$ yields error $\ll M_B(\|P\|_\infty + M_A) X^{\alpha - \delta_*}(\log X)^{r_1 - 1}$ by partial summation. Writing $A(t) = M_A^{\mathrm{sm}}(t) + E_A(t)$ ($M_A^{\mathrm{sm}}(t) = t^\alpha P(\log t)$ for $t \ge 1$ and $0$ for $t < 1$), Riemann--Stieltjes integration by parts on $\int_{1^-}^U t^{-\alpha} Q(\log(X/t))\, dE_A(t)$ gives
+\begin{align*}
+  \sum_{m \le U} a_m \left(\frac{X}{m}\right)^\alpha Q\!\left(\log\frac{X}{m}\right)
+  &= X^\alpha P(0)Q(\log X) + X^\alpha \int_1^U t^{-\alpha} Q\!\left(\log\frac{X}{t}\right)(M_A^{\mathrm{sm}})'(t)\,dt \\
+  &\quad - X^\alpha \int_1^\infty E_A(t)\frac{d}{dt}\!\left(t^{-\alpha}Q\!\left(\log\frac{X}{t}\right)\right)dt \\
+  &\quad + O\!\bigl(M_A\|Q\|_\infty X^{\alpha-\delta_*}(\log X)^{2r_2-2}\bigr),
+\end{align*}
+where the improper integral is a polynomial in $\log X$ of degree $\le r_2 - 1$. Treating the second sum symmetrically and substituting $u = \log t \in [0,\theta\log X]$ in the first smooth integral and $u = \log X - \log t \in [\theta\log X,\log X]$ in the second glues their top-degree terms into $\alpha c_1 c_2 X^\alpha \int_0^{\log X} u^{r_1-1}(\log X - u)^{r_2-1}\,du = \alpha c_1 c_2 \frac{(r_1-1)!(r_2-1)!}{(r_1+r_2-1)!} X^\alpha (\log X)^{r_1+r_2-1}$. Finally, $A(U)B(V)$ contributes degree $\le r_1 + r_2 - 2$ plus $O((\|P\|_\infty M_B + M_A\|Q\|_\infty + M_A M_B) X^{\alpha-\delta_*}(\log X)^{r_1+r_2-2})$, and if $P \equiv 0$ (or $Q \equiv 0$) both smooth integrals and $P(\theta\log X)Q((1-\theta)\log X)$ vanish identically. Absorbing log factors into $X^{\delta_* - \delta}$ proves~(a).
+
+(b) Expand $\sum_{mn \le X} a_m b_n = X^\alpha \sum_{m \le X} a_m m^{-\alpha} Q(\log X - \log m) + O(M_B X^{\alpha-\delta_2}\sum_{m \le X} a_m m^{-\alpha+\delta_2})$. Partial summation via $A(t) \le M_A t^{\alpha_1}$ bounds $\sum_{m \le X} a_m m^{-\alpha+\delta_2} \ll M_A(1 + \log(2X) + X^{\alpha_1-\alpha+\delta_2})$ and $\sum_{m > X} a_m m^{-\alpha}(\log m)^j \ll M_A X^{\alpha_1-\alpha}(\log X)^j$, yielding~(b).
+\end{proof}
+
+\begin{lemma}[Vandermonde coefficient decay]\label{lem:vandermonde}
+Fix constants $\alpha, \tau, \delta > 0$, $C \ge 0$, $q_0, C_0, K_1 \ge 1$, and $d \in \ZZ_{\ge 1}$. Suppose a family of nonnegative functions $N_F(X)$ indexed by $(r_F, D_F)$ with $r_F \ge 1$ and $1 \le D_F \le C_0 r_F^{q_0}$ satisfies:
+\begin{enumerate}
+  \item $N_F(X) = X^\alpha P_F(\log X) + E_F(X)$ for all $X \ge 2$, where $\deg P_F \le d - 1$ and $|E_F(X)| \le K_1 D_F^C X^{\alpha - \delta}$;
+  \item for every $\varepsilon > 0$, there exists $K_2(\varepsilon)$ (independent of $F$ and $X$) such that
+  \[
+    0 \;\le\; N_F(X) \;\le\; K_2(\varepsilon)\, r_F^\varepsilon \left(\frac{X}{r_F^\tau}\right)^{\alpha+\varepsilon} \qquad (\forall X \ge r_F^\tau).
+  \]
+\end{enumerate}
+Then for every $\varepsilon' > 0$, $\|P_F\|_\infty \ll_{\alpha,\tau,\delta,C,q_0,d,C_0,K_1,K_2,\varepsilon'} r_F^{-\alpha\tau + \varepsilon'}$.
+\end{lemma}
+
+\begin{proof}
+Set $X_0 := \max(2, r_F^\tau, (D_F^C r_F^{\alpha\tau})^{1/\delta}) \in [r_F^\tau, C_1 r_F^\beta]$ with $\beta := \max(\tau, (Cq_0 + \alpha\tau)/\delta)$ and $C_1 := \max(2, C_0^{C/\delta})$. Put $\widetilde{P}_F(v) := P_F(v + \log X_0) = \sum_{m=0}^{d-1} \tilde{c}_m v^m$ and evaluate at $X_j := e^j X_0 \ge r_F^\tau$ ($j = 0,\dots,d-1$): $\widetilde{P}_F(j) = X_j^{-\alpha} N_F(X_j) - X_j^{-\alpha} E_F(X_j)$. By~(2), $0 \le X_j^{-\alpha} N_F(X_j) \ll_\varepsilon r_F^{-\alpha\tau + (\beta+1)\varepsilon}$; by~(1), $|X_j^{-\alpha} E_F(X_j)| \le K_1 D_F^C X_0^{-\delta} \le K_1 r_F^{-\alpha\tau}$. Inverting the fixed $d \times d$ Vandermonde matrix $V = (j^m)$ gives $\max_m |\tilde{c}_m| \ll_\varepsilon r_F^{-\alpha\tau + (\beta+1)\varepsilon}$. Shifting back via $P_F(u) = \widetilde{P}_F(u - \log X_0)$ and setting $\varepsilon := \frac{\varepsilon'}{2(\beta+1)}$ yields $|c_j(P_F)| \ll_{\varepsilon'} r_F^{-\alpha\tau + \varepsilon'}$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. Following extensive verification, the author stands unreservedly behind every result and claim in this paper and takes full responsibility for it.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alb24}
+B.~Alberts, \emph{Power savings for counting (twisted) abelian extensions of number fields}, preprint (2024), \href{https://arxiv.org/abs/2402.03475}{arXiv:2402.03475v2}
+
+\bibitem{AB26}
+B.~Alberts and A.~Bucur, \emph{Counting number fields using multiple Dirichlet series}, preprint (2026), \href{https://arxiv.org/abs/2602.23619}{arXiv:2602.23619v2}
+
+\bibitem{AGMST26}
+B.~Alberts, H.~G.~Grundman, S.~Mandal, A.~Slamen, and A.~Tucker, \emph{On the number of octic $D_8$ fields with bounded discriminant containing $\mathbb{Q}(i)$}, preprint (2026), \href{https://arxiv.org/abs/2612.04705}{arXiv:2612.04705v1}
+
+\bibitem{ALOWW25}
+B.~Alberts, R.~J.~Lemke Oliver, J.~Wang, and M.~M.~Wood, \emph{Inductive methods for counting number fields}, J. Reine Angew. Math. \textbf{835} (2026), 3--61 (published online 2025), \href{https://arxiv.org/abs/2501.18574}{arXiv:2501.18574}
+
+\bibitem{Alp26}
+L.~Alp\"oge, \emph{Lean 4 theorem statement archive} (\texttt{ClassGroupsAndFields.lean}, \texttt{ArtinHolomorphy.lean}, \texttt{ExtendedRiemannHypothesis.lean}; with corroborating \texttt{DedekindConjecture.lean}), December~7, 2026, \url{https://alpo.ge/statements_only.tar.gz}
+
+\bibitem{BBP10}
+K.~Belabas, M.~Bhargava, and C.~Pomerance, \emph{Error estimates for the Davenport--Heilbronn theorems}, Duke Math. J. \textbf{153} (2010), no.~1, 173--210.
+
+\bibitem{Bha14}
+M.~Bhargava, \emph{Rational structures on groups and maps involving global fields}, in \emph{Proceedings of the International Congress of Mathematicians 2014 (Seoul)}, Vol.~I, Kyung Moon Sa, Seoul, 2014, pp.~27--39.
+
+\bibitem{BST13}
+M.~Bhargava, A.~Shankar, and J.~Tsimerman, \emph{On the Davenport--Heilbronn theorems and second order terms}, Invent. Math. \textbf{193} (2013), no.~2, 439--499.
+
+\bibitem{BMPWW25}
+S.~Bose, K.~J.~McGown, I.~Panpaliya, N.~Welling, and L.~Williams, \emph{Counting $C_2 \wr S_4$ fields with a power saving error term}, preprint (2025), \href{https://arxiv.org/abs/2512.21427}{arXiv:2512.21427v1}
+
+\bibitem{Cha25}
+A.~Chakraborty, \emph{A power-saving error term in counting $C_2 \wr H$ extensions of an arbitrary base field parametrized by discriminants}, preprint (2025), \href{https://arxiv.org/abs/2511.19921}{arXiv:2511.19921v1}
+
+\bibitem{CDDO02}
+H.~Cohen, F.~Diaz y Diaz, and M.~Olivier, \emph{Enumerating quartic dihedral extensions of $\mathbb{Q}$}, Compositio Math. \textbf{133} (2002), no.~1, 65--93.
+
+\bibitem{Coh54}
+H.~Cohn, \emph{The density of abelian cubic fields}, Proc. Amer. Math. Soc. \textbf{5} (1954), no.~3, 476--477.
+
+\bibitem{EV05}
+J.~S.~Ellenberg and A.~Venkatesh, \emph{Counting extensions of function fields with bounded discriminant and specified Galois group}, in \emph{Geometric Methods in Algebra and Number Theory}, Progr. Math., vol.~235, Birkh\"auser Boston, 2005, pp.~151--168.
+
+\bibitem{Klu05}
+J.~Kl\"uners, \emph{A counter example to Malle's conjecture on the asymptotics of discriminants}, C. R. Math. Acad. Sci. Paris \textbf{340} (2005), no.~6, 411--414.
+
+\bibitem{KLOST25}
+P.~Koymans, R.~J.~Lemke Oliver, E.~Sofos, and F.~Thorne, \emph{Asymptotics for $6$-torsion and $D_6$-extensions}, preprint (2025), \href{https://arxiv.org/abs/2512.21920}{arXiv:2512.21920}
+
+\bibitem{LS24}
+D.~Loughran and T.~Santens, \emph{Malle's conjecture and Brauer groups of stacks}, preprint (2024, revised 2025), \href{https://arxiv.org/abs/2412.04196}{arXiv:2412.04196v3}
+
+\bibitem{LS26}
+D.~Loughran and T.~Santens, \emph{The leading constant in Malle's conjecture}, preprint (2026), \href{https://arxiv.org/abs/2606.04983}{arXiv:2606.04983v1}
+
+\bibitem{Mal02}
+G.~Malle, \emph{On the distribution of Galois groups}, J. Number Theory \textbf{92} (2002), no.~2, 315--329.
+
+\bibitem{Mal04}
+G.~Malle, \emph{On the distribution of Galois groups, II}, Experiment. Math. \textbf{13} (2004), no.~2, 129--135.
+
+\bibitem{MTTW20}
+R.~Masri, F.~Thorne, W.-L.~Tsai, and J.~Wang, \emph{Malle's conjecture for $G \times A$, with $G = S_3, S_4, S_5$}, preprint (2020, revised 2026), \href{https://arxiv.org/abs/2004.04651}{arXiv:2004.04651v3}
+
+\bibitem{MS26}
+J.~B.~Miller and T.~Santens, \emph{A refined Malle conjecture for Heisenberg groups}, preprint (2026), \href{https://arxiv.org/abs/2607.06476}{arXiv:2607.06476v2}
+
+\bibitem{Mil06}
+J.~S.~Milne, \emph{Arithmetic Duality Theorems}, 2nd ed., BookSurge, LLC, Charleston, SC, 2006.
+
+\bibitem{NSW08}
+J.~Neukirch, A.~Schmidt, and K.~Wingberg, \emph{Cohomology of Number Fields}, 2nd ed., Grundlehren Math. Wiss., vol.~323, Springer-Verlag, Berlin, 2008.
+
+\bibitem{PTBW20}
+L.~B.~Pierce, C.~L.~Turnage-Butterbaugh, and M.~M.~Wood, \emph{An effective Chebotarev density theorem for families of number fields, with an application to $\ell$-torsion in class groups}, Invent. Math. \textbf{219} (2020), no.~2, 701--778.
+
+\bibitem{PTBW21}
+L.~B.~Pierce, C.~L.~Turnage-Butterbaugh, and M.~M.~Wood, \emph{On a conjecture for $\ell$-torsion in class groups of number fields: from the perspective of moments}, Math. Res. Lett. \textbf{28} (2021), no.~2, 575--621.
+
+\bibitem{Ser78}
+J.-P.~Serre, \emph{Une ``formule de masse'' pour les extensions totalement ramifi\'ees de degr\'e donn\'e d'un corps local}, C. R. Acad. Sci. Paris S\'er. A--B \textbf{286} (1978), A1031--A1036.
+
+\bibitem{Ser79}
+J.-P.~Serre, \emph{Local Fields}, Grad. Texts in Math., vol.~67, Springer-Verlag, New York, 1979.
+
+\bibitem{Sha54}
+I.~R.~Shafarevich, \emph{Construction of fields of algebraic numbers with given solvable Galois group} (Russian), Izv. Akad. Nauk SSSR Ser. Mat. \textbf{18} (1954), no.~6, 525--578; English transl., Amer. Math. Soc. Transl. (2) \textbf{4} (1956), 185--237.
+
+\bibitem{ST14}
+A.~Shankar and J.~Tsimerman, \emph{Counting $S_5$-fields with a power saving error term}, Forum Math. Sigma \textbf{2} (2014), e13.
+
+\bibitem{ST25}
+A.~Shankar and J.~Tsimerman, \emph{Secondary terms in the counting functions of quartic fields II}, preprint (2025), \href{https://arxiv.org/abs/2508.08527}{arXiv:2508.08527v1}
+
+\bibitem{TT13}
+T.~Taniguchi and F.~Thorne, \emph{Secondary terms in counting functions for cubic fields}, Duke Math. J. \textbf{162} (2013), no.~13, 2451--2508.
+
+\bibitem{Tur15}
+S.~T\"urkelli, \emph{Connected components of Hurwitz schemes and Malle's conjecture}, J. Number Theory \textbf{155} (2015), 163--201.
+
+\bibitem{VE10}
+A.~Venkatesh and J.~S.~Ellenberg, \emph{Statistics of number fields and function fields}, in \emph{Proceedings of the International Congress of Mathematicians 2010 (Hyderabad)}, Vol.~II, Hindustan Book Agency, New Delhi, 2010, pp.~383--402.
+
+\bibitem{Wan21}
+J.~Wang, \emph{Malle's conjecture for $S_n \times A$ for $n = 3, 4, 5$}, Compositio Math. \textbf{157} (2021), no.~1, 83--121.
+
+\bibitem{Wan25}
+J.~Wang, \emph{Counterexamples for T\"urkelli's modification on Malle's conjecture}, preprint (2025), \href{https://arxiv.org/abs/2502.04261}{arXiv:2502.04261v2}
+
+\bibitem{Woo16}
+M.~M.~Wood, \emph{Asymptotics for number fields and class groups}, in \emph{Directions in Number Theory}, Assoc. Women Math. Ser., vol.~3, Springer, Cham, 2016, pp.~291--339.
+
+\bibitem{Woo22}
+M.~M.~Wood, \emph{Probability theory for random groups arising in number theory}, in \emph{Proceedings of the International Congress of Mathematicians 2022}, Vol.~6, EMS Press, Berlin, 2023, pp.~4476--4508.
+
+\bibitem{Wri89}
+D.~J.~Wright, \emph{Distribution of discriminants of abelian extensions}, Proc. London Math. Soc. (3) \textbf{58} (1989), no.~1, 17--50.
+
+\end{thebibliography}
+
+\end{document}
