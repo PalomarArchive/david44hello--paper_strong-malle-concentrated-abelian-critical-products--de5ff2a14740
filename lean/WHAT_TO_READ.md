@@ -35,8 +35,9 @@ Mathlib and Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.s
 
 ## 2. Companion Library Modules (`StrongMalle/`)
 
-All 30 library modules in `StrongMalle/` compile with zero `sorry` and strictly Lean's three
-standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
+All 28 modules under `StrongMalle/` (29 library modules including root `StrongMalle.lean`; 30
+zero-sorry proof modules with `RegistrySolution.lean`) compile with zero `sorry` and strictly
+Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Unconditional companion results (imported by root `StrongMalle.lean`):**
   - `TraceZero/BlockIndex.lean`: **Lemma 4.1** (`StrongMalle.block_index_le`) — block-action
@@ -76,8 +77,31 @@ Recorded honestly in `CLAIM_MAP.tsv`:
   2.1(1),(5), 2.3, 3.1, 3.4, 4.2, 4.3, B.1(a)**, **Theorem 3.5**, **Propositions 4.4, 5.2,
   6.1**, and **Conjecture 8.1**).
 
-## 4. Verification
+## 4. Verification and Kernel Checking
 
-Pending independent statement audit and cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `scripts/kernel_replay.sh` + standalone `nanoda 0.4.32`, and sandboxed
-`bwrap` `lake comparator`).
+The release was verified cold on Lean `v4.35.0` (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) at
+commit `2c113b6d017c70e6f0da5a1d86f089e30ff044b5` (tree `29277bac2b1584ba95cd4456f98a416b5dd5cd35`;
+all 32 `.lean` files, comparator inputs, claim maps, scripts, and build manifests carry over
+byte-identically to the final commit):
+
+1. `bash scripts/check.sh` — **PASS** (`FROZEN_STATEMENTS_SHA256SUMS` 3/3 OK; source hygiene scan
+   clean; `3,878` + `3,874` build jobs, `0` errors and `0` warnings across all `28` modules under
+   `StrongMalle/`, root `StrongMalle.lean`, and `RegistrySolution.lean`; `20` distinct mapped
+   declarations across `9` mapped rows, `22` unmapped; `AUDIT.md` matches; clean `git status`).
+2. `lake env lean PrintAxioms.lean` & full-library axiom scan — **PASS**: the Comparator target
+   and all `93/93` public theorems (`92` library + `1` `RegistrySolution`) depend strictly on
+   `[propext, Classical.choice, Quot.sound]`.
+3. `bash scripts/kernel_replay.sh` + standalone `nanoda 0.4.32` — **PASS (7/7 kernels)**:
+   - `leanchecker` olean replay: `28` modules under `StrongMalle/` + `1` declaration-free root
+     parent (`StrongMalle.lean`) = `29` inventoried (`354 s`, peak RSS `3.1 GB`).
+   - `leanexport`: `282/282` safe names covered (`missing=0`), `64,856` declaration records
+     (`507,795,617` bytes, SHA-256 `4d7218af61c2fa195282e1d34db66f7815f75fedd5e4e7f30df7b44c7c440952`).
+   - Accepted by all 6 export checkers (`leanchecker --from-export`,
+     `leanchecker-paranoid --from-export`, `lean4lean --import` `64,853` decls, bundled `nanoda`
+     `67,074` decls, `con-leche --verified` `64,856` decls, `con-ron --verified` `64,856` decls)
+     plus standalone `nanoda 0.4.32` (`67,074` declarations, `0` errors).
+4. Sandboxed `lake comparator --config=comparator.json` — **PASS (4/4 runs)**: standard mode
+   (`Lean default`), external `nanoda 0.4.32` mode, `--paranoid` mode (all 6 kernels: `Lean
+   paranoid`, `lean4lean` `10,326` decls, `nanoda`, `con-leche --verified` `10,329` decls,
+   `con-ron --verified` `10,329` decls, `Lean default`), plus a mutated-definition negative control
+   (mutating `permIndex` subtraction `- → +`) rejected cleanly (`exit 1`).

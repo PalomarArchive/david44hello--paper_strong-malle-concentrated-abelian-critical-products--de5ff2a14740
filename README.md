@@ -8,7 +8,9 @@
 
 ## Scope of the Lean 4 Formalization
 
-This branch carries the pure Apache-2.0 Lean 4.35.0 formalization of **Proposition 5.3** (the exact product-action index formula and Cauchy mixed-orbit theorem for transitive product actions) together with a 30-module companion proof library (`lean/StrongMalle/`):
+This branch carries the pure Apache-2.0 Lean 4.35.0 formalization of **Proposition 5.3** (the exact product-action index formula and Cauchy mixed-orbit theorem for transitive product actions) together with a companion
+proof library (`28` modules under `lean/StrongMalle/`, `29` library modules including root
+`lean/StrongMalle.lean`, `30` zero-sorry proof modules with `lean/RegistrySolution.lean`):
 
 - **Standalone Palomar Comparator target (`StrongMalleRegistry.critical_mixed_minimizers`, unconditional, Mathlib-only, 74-line pure term-mode challenge):**
   Formalizes **Proposition 5.3** in full: for any finite group `H` acting faithfully and transitively on a finite set `X` (`m = |X| ≥ 2`) and any finite abelian group `A` acting faithfully and transitively on a finite set `Y` (`n = |Y| ≥ 2`), with `p = minFac |A|`, proves:
@@ -25,7 +27,8 @@ This branch carries the pure Apache-2.0 Lean 4.35.0 formalization of **Propositi
 - **Conditional companion modules (`lean/StrongMalle/Companion/{Prior/*,RelativeTorsion,BaseCounts}.lean`, NEVER imported by `StrongMalle.lean`, `RegistryChallenge.lean`, or `RegistrySolution.lean`):**
   Restate Alpöge's (2026, **UNREFEREED**) three external inputs (`A1` `ClassGroupsAndFields`, `A2` `ArtinHolomorphy`, `A3` `ExtendedRiemannHypothesis`) as explicit named `Prop` hypotheses and deduce **Lemma 2.1(2)–(4)** relative base-field transfer (`relative_class_group_torsion`, `relative_nearly_linear`, `relative_discriminant_multiplicity`, `relative_unramified_outside` given `A1`) and `exists_zeroFree_zeta_continuation` (given `A3`).
 
-All 30 library modules in `lean/StrongMalle/` and `lean/RegistrySolution.lean` build with zero `sorry`, zero custom Lean axioms, and zero `native_decide`, depending strictly on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). `lean/RegistryChallenge.lean` is statement-side Comparator scaffolding containing one deliberate `sorry` placeholder.
+All 28 modules under `lean/StrongMalle/`, root `lean/StrongMalle.lean`, and
+`lean/RegistrySolution.lean` (30 zero-sorry proof modules total) build with zero `sorry`, zero custom Lean axioms, and zero `native_decide`, depending strictly on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). `lean/RegistryChallenge.lean` is statement-side Comparator scaffolding containing one deliberate `sorry` placeholder.
 
 **Not formalized in Lean:** All number-field counting and analytic number theory theorems of the paper — **Theorems 1.1, 1.5, 1.6, 1.7, 1.8**, **Corollaries 1.2, 1.3 (field-counting asymptotic), 1.4, 3.2, 3.6, 7.1**, **Theorem 2.2**, **Lemmas 2.1(1),(5), 2.3, 3.1, 3.4, 4.2, 4.3, B.1(a)**, **Theorem 3.5**, **Propositions 4.4, 5.2, 6.1**, and **Conjecture 8.1** — are NOT formalized in Lean (the paper deduces field-counting asymptotics from these algebraic/analytic engines combined with external analytic number theory and unrefereed Alpöge 2026 inputs).
 
