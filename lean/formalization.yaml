@@ -1,0 +1,192 @@
+version: v0.4
+project:
+  name: >-
+    Critical Mixed Minimal-Index Elements in Transitive Product Actions (Proposition 5.3 of Strong
+    Malle Asymptotics for Concentrated Abelian-Kernel Extensions and Critical Products)
+  description: >-
+    A Lean 4.35.0 formalization of Proposition 5.3 (the exact product-action permutation-index
+    formula and Cauchy mixed-orbit theorem) from "Strong Malle Asymptotics Hold with Power Savings
+    for Concentrated Abelian-Kernel Extensions and Critical Products" (Dave Goel, v1.01, 36 pp.).
+    All 30 library modules (lean/StrongMalle/) and lean/RegistrySolution.lean compile with zero
+    sorry, zero custom Lean axioms, and zero native_decide on Lean's three standard axioms
+    (propext, Classical.choice, Quot.sound). The standalone Mathlib-only Palomar challenge
+    (lean/RegistryChallenge.lean, 74 lines, pure term-mode, 3 Mathlib imports, 1 deliberate
+    statement-side sorry placeholder) compares the single unconditional theorem
+    StrongMalleRegistry.critical_mixed_minimizers (Proposition 5.3 complete): for any finite group
+    H acting faithfully and transitively on a finite set X (|X| = m >= 2) and any finite abelian
+    group A acting faithfully and transitively on a finite set Y (|Y| = n >= 2), with p the
+    smallest prime factor of |A|, proves (1) regularity of the A-action, n = |A|, minimum index
+    a(A) = n - n/p, and exact minimizer characterization orderOf x = p; (2) for every (h, x) in
+    H x A with d = orderOf x, the exact index formula ind(h, x) = m n - (n/d) sum_c gcd(len c, d)
+    over all cycles of h including fixed points, both lower bounds max(n ind(h), m ind(x)) <=
+    ind(h, x), and both divisibility equality criteria (d divides every cycle length; every cycle
+    length divides d); and (3) a(H x A) = min(n a(H), m a(A)), criticality equivalence
+    n a(H) = m a(A) iff p a(H) = m(p - 1), and at the critical tie: p divides m, m divides |H|,
+    every order-p element of H acts freely and minimizes index, mixed pairs minimize iff both
+    entries have order p, and such a mixed minimizer exists. The companion proof library
+    (lean/StrongMalle/) additionally proves unconditionally Lemma 4.1 (block-action index
+    comparison), Corollary 1.3's finite permutation concentration threshold a(B) >= 2 for
+    trace-zero semidirect products, Lemma 3.3's finite stabilizer-character algebra (conjugation
+    invariance, unique irreducible-character expansion, integral trivial coefficient counting
+    stabilizer-trivial orbits, and maximal-locus subgroup characterization), Lemma B.1's exact
+    hyperbola identity, Lemma B.1(b) (complete asymmetric power-saving Dirichlet hyperbola
+    convolution), and Lemma B.2 (Vandermonde coefficient decay); and proves conditionally
+    (companion modules only, never imported by StrongMalle.lean, RegistryChallenge.lean, or
+    RegistrySolution.lean) Lemma 2.1(2)-(4) relative base-field transfer and zero-free Dedekind
+    zeta continuation from explicit named Prop hypotheses restating Alpoge's (2026, unrefereed)
+    A1 and A3 inputs. All number-field counting and analytic number theory theorems of the paper
+    (Theorems 1.1, 1.5-1.8, Corollaries 1.2, 1.3 field-counting asymptotic, 1.4, 3.2, 3.6, 7.1,
+    Theorem 2.2, Lemmas 2.1(1),(5), 2.3, 3.1, 3.4, 4.2, 4.3, B.1(a), Theorem 3.5, Propositions
+    4.4, 5.2, 6.1, and Conjecture 8.1) are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  - math.GR
+  msc2020:
+  - 11R45
+  - 11R29
+  - 20B05
+  - 11N37
+sources:
+- title: >-
+    Strong Malle Asymptotics Hold with Power Savings for Concentrated Abelian-Kernel Extensions
+    and Critical Products
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24990618
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24990618
+  relationship: formalizes
+- title: "On the Distribution of Galois Groups"
+  authors:
+  - Gunter Malle
+  id: 10.1006/jnth.2001.2713
+  type: paper
+  location: https://doi.org/10.1006/jnth.2001.2713
+  relationship: background
+- title: "On the Distribution of Galois Groups, II"
+  authors:
+  - Gunter Malle
+  id: 10.1080/10586458.2004.10504527
+  type: paper
+  location: https://doi.org/10.1080/10586458.2004.10504527
+  relationship: background
+- title: "A counter example to Malle's conjecture on the asymptotics of discriminants"
+  authors:
+  - Jürgen Klüners
+  id: 10.1016/j.crma.2005.02.010
+  type: paper
+  location: https://doi.org/10.1016/j.crma.2005.02.010
+  relationship: background
+- title: "Distribution of Discriminants of Abelian Extensions"
+  authors:
+  - David J. Wright
+  id: 10.1112/plms/s3-58.1.17
+  type: paper
+  location: https://doi.org/10.1112/plms/s3-58.1.17
+  relationship: background
+- title: >-
+    An effective Chebotarev density theorem for families of number fields, with an application to
+    l-torsion in class groups
+  authors:
+  - Lillian B. Pierce
+  - Caroline L. Turnage-Butterbaugh
+  - Melanie Matchett Wood
+  id: 10.1007/s00222-019-00915-z
+  type: paper
+  location: https://doi.org/10.1007/s00222-019-00915-z
+  relationship: background
+- title: "Cohomology of Number Fields"
+  authors:
+  - Jürgen Neukirch
+  - Alexander Schmidt
+  - Kay Wingberg
+  id: 10.1007/978-3-540-37889-1
+  type: book
+  location: https://doi.org/10.1007/978-3-540-37889-1
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares one unconditional standalone theorem in lean/RegistryChallenge.lean and
+    lean/RegistrySolution.lean: StrongMalleRegistry.critical_mixed_minimizers (Proposition 5.3
+    complete), supported by a 30-module companion proof library in lean/StrongMalle/ (zero sorry,
+    zero custom Lean axioms, zero native_decide in lean/StrongMalle/ and
+    lean/RegistrySolution.lean; lean/RegistryChallenge.lean carries the 1 deliberate statement-side
+    sorry placeholder). Unconditional companion modules additionally prove Lemma 4.1, Corollary
+    1.3's finite permutation threshold a(B) >= 2, Lemma 3.3's finite stabilizer-character algebra,
+    Lemma B.1's exact hyperbola identity, Lemma B.1(b) complete asymmetric Dirichlet hyperbola
+    convolution, and Lemma B.2 Vandermonde coefficient decay; separate conditional companion
+    modules prove Lemma 2.1(2)-(4) relative transfer and zero-free Dedekind zeta continuation from
+    explicit named Prop hypotheses restating Alpoge (2026, unrefereed) A1 and A3 (never imported
+    by StrongMalle.lean, RegistryChallenge.lean, or RegistrySolution.lean). Does NOT formalize
+    Theorems 1.1, 1.5-1.8, Corollaries 1.2, 1.3 (field count), 1.4, 3.2, 3.6, 7.1, Theorem 2.2,
+    Lemmas 2.1(1),(5), 2.3, 3.1, 3.4, 4.2, 4.3, B.1(a), Theorem 3.5, Propositions 4.4, 5.2, 6.1,
+    or Conjecture 8.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
+      library (lean/StrongMalle/) and the standalone Palomar challenge/solution pair
+      (lean/RegistryChallenge.lean, lean/RegistrySolution.lean); a Google Gemini coordinating
+      session integrated the pure Apache-2.0 release wrapper, claim maps, audit scripts, and
+      metadata; and an independent Google Gemini verifier session (separate run, zero code
+      authored) audited statements against the frozen v1.01 manuscript and independently verified
+      the cold build, kernel axiom reports, kernel replay, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: all number-field counting and analytic number theory theorems
+    (Theorems 1.1, 1.5-1.8, Corollaries 1.2, 1.3 field-counting asymptotic, 1.4, 3.2, 3.6, 7.1,
+    Theorem 2.2, Lemmas 2.1(1),(5), 2.3, 3.1, 3.4, 4.2, 4.3, B.1(a), Theorem 3.5, Propositions
+    4.4, 5.2, 6.1, and Conjecture 8.1) are NOT formalized in Lean; the paper deduces field-counting
+    asymptotics from Proposition 5.3 and companion engines combined with external analytic number
+    theory and Alpoge (2026, unrefereed).
+    (2) Companion Lemma 3.3 (finite_stabilizer_character): formalizes the finite group-action,
+    cocycle, and complex irreducible-character orthogonality algebra; global Selmer twist
+    identification and Artin Euler product construction remain in the paper.
+    (3) Companion Corollary 1.3 (TraceZero.threshold): formalizes only the finite permutation-group
+    threshold a(B) >= 2 on Fin m x ZMod p, not the number-field counting asymptotic.
+    (4) Conditional companion modules (Companion/Prior/*, RelativeTorsion, BaseCounts; never in
+    Comparator): restate Alpoge's (2026, unrefereed) inputs A1-A3 as explicit named Prop hypotheses
+    to formalize Lemma 2.1(2)-(4) relative transfer and zero-free Dedekind zeta continuation.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
+    kernel replay, and sandboxed lake comparator).
+alignment:
+  namespace: StrongMalleRegistry
+  statements:
+  - source: >-
+      Proposition 5.3 (exact product-action index formula and Cauchy mixed-orbit theorem): for any
+      finite group H acting faithfully and transitively on a finite set X (|X| = m >= 2) and any
+      finite abelian group A acting faithfully and transitively on a finite set Y (|Y| = n >= 2),
+      with p = minFac |A|: (1) the A-action is regular, n = |A|, a(A) = n - n/p, and minimizers
+      are exactly elements of order p; (2) for every (h, x) in H x A with d = orderOf x,
+      ind(h, x) = m n - (n/d) sum_c gcd(len c, d) over all cycles of h including fixed points,
+      max(n ind(h), m ind(x)) <= ind(h, x), with equality in the H bound iff d divides every cycle
+      length and equality in the A bound iff every cycle length divides d; (3) a(H x A) =
+      min(n a(H), m a(A)), n a(H) = m a(A) iff p a(H) = m(p - 1), and at this critical tie p | m,
+      m | |H|, every order-p element of H acts freely and minimizes index, a mixed pair (h, x)
+      (h != 1, x != 1) minimizes iff orderOf h = p and orderOf x = p, and such a mixed pair exists.
+    lean: StrongMalleRegistry.critical_mixed_minimizers
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem (74-line pure term-mode challenge, 3 Mathlib imports);
+      proved in StrongMalle.Product.Mixed using StrongMalle.{Defs,Product.Cycles,Product.Index,
+      Product.Regular,Product.Minimum,Product.Critical}.

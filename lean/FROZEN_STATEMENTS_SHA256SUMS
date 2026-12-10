@@ -1,0 +1,4 @@
+# Paper v1.01 Frozen Statement SHA-256 Checksums
+4c87cb31254a2ea70fd8c6e09714eed490dc484cb98c0d85215d7be672220c71  RegistryChallenge.lean
+47e01d0e7cdf94377ed67bd3d51bb996aad4a24b86c314e291501a8df016ce4a  StrongMalle/Defs.lean
+32fd0efc101c8fd6f086b04bbc5ed9e670cf840c72d397704222f1425fcd61ac  comparator.json
